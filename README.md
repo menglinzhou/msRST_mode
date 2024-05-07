@@ -8,4 +8,4 @@ We provide the code to reproduce the numerical results in Sections 4 of the pape
 
 # Files
 - Functions.R: The functions used to simulation studies.
-- Simulation studies.R: The main code to generate simulation results in Section 4.
+- Section 4.R: The main code to generate simulation results in Section 4.
