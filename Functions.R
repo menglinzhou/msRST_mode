@@ -11,11 +11,13 @@ library(DEoptim)
 
 
 ##############################################################
-#### Modified Hill estimator of Huisman et al.[2001]
-## This function estimate the tail index with method in Huisman et al.[2001]
+## This function estimate the tail index with method in 
+## Huisman et al.[2001]
 ## Inputs: Z: a matrix of data
-##         start: starting value of the sample fraction in  Hill estimator
-##         end: end value of the sample fraction in  Hill estimator
+##         start: starting value of the sample fraction in
+#                 Hill estimator
+##         end: end value of the sample fraction in 
+##              Hill estimator
 ##         weight: return the weight or not
 ##############################################################
 Hill_small = function(Z, start, end, weight = FALSE){
@@ -44,8 +46,8 @@ Hill_small = function(Z, start, end, weight = FALSE){
 
 
 ##############################################################
-#### Kernel mode estimator
-## This function estimate the mode from estimated kernel density
+## This function estimate the mode from estimated 
+## kernel density
 ## Inputs: Y: a matrix or a vector of data
 ##############################################################
 emp_argmax <- function(Y){
@@ -76,17 +78,17 @@ emp_argmax <- function(Y){
       f = dnorm(x-Y, sd = h)
       return(-log(mean(f)))
     }
-    re <- nlm(f = den, p = mean(Y))$estimate
+    re <- optim(par = median(Y), fn = den, lower = min(Y), upper = max(Y), method = "Brent")$par
   }
   
   return(re)
 }
 
 
-
 ##############################################################
 #### GKK estimator
-## This function provides the estimator in Glasserman et al. (2015)
+## This function provides the estimator in 
+## Glasserman et al. (2015)
 ## Inputs: data: a matrix of risk factor changes
 ##         L: a vector of portfolio losses
 ##         boundary: the threshold \ell
@@ -110,8 +112,8 @@ EL_est <- function(data, L, boundary){
 
 
 ##############################################################
-#### EVT mode-based estimator of m(p)
-## This function provides the estimator in Glasserman et al. (2015)
+## This function provides the estimator in 
+## Glasserman et al. (2015)
 ## Inputs: dat: a matrix of (X,Y)
 ##         k: sample fraction for m(k/n)
 ##         p: probability level of upper quantile

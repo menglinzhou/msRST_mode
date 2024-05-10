@@ -11,9 +11,11 @@ source(paste(path, "Functions.R", sep = ""))
 #### Compute true value ############################################
 
 ##############################################################
-#### conditional density of X given Y>=l
-## This function provides the conditional density of X given Y>=l
-## Inputs: rho: vector of (scaled) correlation between X and Y
+## This function provides the conditional density of X 
+## given Y>=l
+## Inputs: x: value of quantile
+##         l: threshold
+##         rho: vector of (scaled) correlation between X and Y
 ##         nu: degrees of freedom
 ##############################################################
 con_den_x <- function(x,l, rho, nu){
@@ -60,9 +62,11 @@ set = cbind(c(1000,3000,3000), c(0.01,3/3000,1/3000))
 
 cl <- parallel::makeCluster(getOption('cl.cores', 10))
 doParallel::registerDoParallel(cl)
-true_d3 <- foreach::foreach(i=1:nrow(set), .export = ls(envir = globalenv()), 
+true_d3 <- foreach::foreach(i=1:nrow(set), 
+                            .export = ls(envir = globalenv()), 
                             .combine = rbind,
-                            .packages = c("mvtnorm"), .errorhandling = "pass") %dopar% 
+                            .packages = c("mvtnorm"), 
+                            .errorhandling = "pass") %dopar% 
   argmax_fun_x(p = set[i,2], d = 3, rho = c(0.6,0.4), nu = 4)
 stopCluster(cl)
 ####################################################################
@@ -71,8 +75,8 @@ stopCluster(cl)
 #### Data generation and estimation ################################
 
 ##############################################################
-#### generate random samples from multivariate t distribution
-## This function provides generate random samples from multivariate t distribution
+## This function provides generate random samples 
+## from multivariate t distribution
 ## Inputs: N: sample size
 ##         d: dimension of (X,Y)
 ##         rho: vector of (scaled) correlation between X and Y
@@ -99,14 +103,19 @@ d = 3
 
 cl <- parallel::makeCluster(getOption('cl.cores', 3))
 doParallel::registerDoParallel(cl)
-out_d3 <- foreach::foreach(i=1:nrow(set), .export = ls(envir = globalenv()), 
-                           .packages = c("mvtnorm"), .errorhandling = "pass") %dopar% {
-                             est = matrix(NA, nrow = B, ncol = (2*d-2))
+out_d3 <- foreach::foreach(i=1:nrow(set), 
+                           .export = ls(envir = globalenv()), 
+                           .packages = c("mvtnorm"), 
+                           .errorhandling = "pass") %dopar% {
+                             est = matrix(NA, nrow = B, 
+                                          ncol = (2*d-2))
                              for(j in 1:B){
                                
-                              sample = generate_points(N = set[i,1], d, 
+                              sample = generate_points(N = set[i,1], 
+                                                       d, 
                                                        rho = rho, 
-                                                       nu = nu, seed = j)
+                                                       nu = nu, 
+                                                       seed = j)
                               est[j,] = EVT_est(dat = sample, 
                                                 k = round(set[i,1]*150/3000), 
                                                 p = set[i,2])
@@ -180,9 +189,11 @@ set = cbind(c(1000,3000,3000), c(0.01,3/3000,1/3000))
 
 cl <- parallel::makeCluster(getOption('cl.cores', 3))
 doParallel::registerDoParallel(cl)
-true_d3 <- foreach::foreach(i=1:nrow(set), .export = ls(envir = globalenv()), 
+true_d3 <- foreach::foreach(i=1:nrow(set), 
+                            .export = ls(envir = globalenv()), 
                             .combine = rbind,
-                            .packages = c("mvtnorm","sn"), .errorhandling = "pass") %dopar% 
+                            .packages = c("mvtnorm","sn"), 
+                            .errorhandling = "pass") %dopar% 
   argmax_fun_x(p = set[i,2], d = 3, rho = c(0.5,0.6), nu = 4, 
                alpha = c(1,5,0.5))
 stopCluster(cl)
@@ -210,13 +221,18 @@ d = 3
 
 cl <- parallel::makeCluster(getOption('cl.cores', 3))
 doParallel::registerDoParallel(cl)
-out_d3 <- foreach::foreach(i=1:nrow(set), .export = ls(envir = globalenv()), 
-                           .packages = c("mvtnorm"), .errorhandling = "pass") %dopar% {
-                             est = matrix(NA, nrow = B, ncol = (2*d-2))
+out_d3 <- foreach::foreach(i=1:nrow(set), 
+                           .export = ls(envir = globalenv()), 
+                           .packages = c("mvtnorm", "sn"), 
+                           .errorhandling = "pass") %dopar% {
+                             est = matrix(NA, nrow = B, 
+                                          ncol = (2*d-2))
                              for(j in 1:B){
                                
-                               sample = generate_points(N = set[i,1], d, 
-                                                        rho = rho, nu = nu, 
+                               sample = generate_points(N = set[i,1], 
+                                                        d, 
+                                                        rho = rho, 
+                                                        nu = nu, 
                                                         alpha = alpha, 
                                                         seed = j)
                                est[j,] = EVT_est(dat = sample, 
@@ -313,14 +329,17 @@ argmax_fun_x <- function(p, d, nu, prob){
 }
 
 
-set = cbind(rep(c(1000,3000,3000),2), rep(c(0.01,3/3000,1/3000),2), 
+set = cbind(rep(c(1000,3000,3000),2), 
+            rep(c(0.01,3/3000,1/3000),2), 
             rep(c(0.3,0.6), each = 3))
 
 cl <- parallel::makeCluster(getOption('cl.cores', 3))
 doParallel::registerDoParallel(cl)
-true_d2 <- foreach::foreach(i=1:nrow(set), .export = ls(envir = globalenv()), 
+true_d2 <- foreach::foreach(i=1:nrow(set), 
+                            .export = ls(envir = globalenv()), 
                             .combine = rbind,
-                            .packages = c("mvtnorm","sn"), .errorhandling = "pass") %dopar% 
+                            .packages = c("mvtnorm","sn"), 
+                            .errorhandling = "pass") %dopar% 
   argmax_fun_x(p = set[i,2], d = 2, nu = 4, prob = set[i,3])
 stopCluster(cl)
 
@@ -349,12 +368,16 @@ d = 2
 
 cl <- parallel::makeCluster(getOption('cl.cores', 3))
 doParallel::registerDoParallel(cl)
-out_d2 <- foreach::foreach(i=1:nrow(set), .export = ls(envir = globalenv()), 
-                           .packages = c("mvtnorm"), .errorhandling = "pass") %dopar% {
-                             est = matrix(NA, nrow = B, ncol = (2*d-2))
+out_d2 <- foreach::foreach(i=1:nrow(set), 
+                           .export = ls(envir = globalenv()), 
+                           .packages = c("mvtnorm","sn"), 
+                           .errorhandling = "pass") %dopar% {
+                             est = matrix(NA, nrow = B, 
+                                          ncol = (2*d-2))
                              for(j in 1:B){
                                
-                               sample = generate_points(N = set[i,1], d, nu, 
+                               sample = generate_points(N = set[i,1], 
+                                                        d, nu, 
                                                         prob = set[i,3], 
                                                         seed = j)
                                est[j,] = EVT_est(dat = sample, 
@@ -377,7 +400,8 @@ con_den_x <- function(x,l, theta, alpha){
     if(length(x) == 1) x = rep(x, length(y))
     else x = matrix(rep(x, length(y)), nrow = length(y), byrow = T)
     dat = cbind(x,y)
-    return(dmvevd(dat, dep = theta, d = d, mar = c(1,1/alpha,1/alpha)))
+    return(dmvevd(dat, dep = theta, d = d, model = "log",
+                  mar = c(1,1/alpha,1/alpha)))
   }
   int = integrate(fun, lower = l, upper = Inf, subdivisions = 1000, 
                   rel.tol = 10^(-5))$value
@@ -398,14 +422,17 @@ argmax_fun_x <- function(p, d, theta, alpha){
 }
 
 
-set = cbind(rep(c(1000,3000,3000),2), rep(c(0.01,3/3000,1/3000),2), 
+set = cbind(rep(c(1000,3000,3000),2), 
+            rep(c(0.01,3/3000,1/3000),2), 
             rep(c(0.35,0.6), each = 3))
 
 cl <- parallel::makeCluster(getOption('cl.cores', 3))
 doParallel::registerDoParallel(cl)
-true_d2 <- foreach::foreach(i=1:nrow(set), .export = ls(envir = globalenv()), 
+true_d2 <- foreach::foreach(i=1:nrow(set), 
+                            .export = ls(envir = globalenv()), 
                             .combine = rbind,
-                            .packages = c("mvtnorm","evd"), .errorhandling = "pass") %dopar% 
+                            .packages = c("mvtnorm","evd"), 
+                            .errorhandling = "pass") %dopar% 
   argmax_fun_x(p = set[i,2], d = 2, theta = set[i,3], alpha = 3)
 stopCluster(cl)
 
@@ -430,11 +457,15 @@ d = 2
 
 cl <- parallel::makeCluster(getOption('cl.cores', 3))
 doParallel::registerDoParallel(cl)
-out_d2 <- foreach::foreach(i=1:nrow(set), .export = ls(envir = globalenv()), 
-                           .packages = c("mvtnorm"), .errorhandling = "pass") %dopar% {
-                             est = matrix(NA, nrow = B, ncol = (2*d-2))
+out_d2 <- foreach::foreach(i=1:nrow(set), 
+                           .export = ls(envir = globalenv()), 
+                           .packages = c("mvtnorm", "evd"), 
+                           .errorhandling = "pass") %dopar% {
+                             est = matrix(NA, nrow = B, 
+                                          ncol = (2*d-2))
                              for(j in 1:B){
-                               sample = generate_points(N = set[i,1], d,
+                               sample = generate_points(N = set[i,1], 
+                                                        d,
                                                         theta = set[i,3], 
                                                         alpha = alpha, 
                                                         seed = j)
