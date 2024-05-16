@@ -10,7 +10,7 @@ source(paste(path, "Functions.R", sep = ""))
 
 ##############################################################
 ## This function provides the conditional density of X 
-## given Y>=l
+## given L>=l
 ## Inputs: x: value of quantile
 ##         l: threshold
 ##         weight: weight vector to determine L
@@ -30,9 +30,7 @@ con_den = function(x,l,weight, rho, nu){
 }
 
 ##############################################################
-#### compute the true value m(p)
-## This function provides the conditional density of X 
-## given Y>=U(1/p)
+#### This function computes the true value m(p)
 ## Inputs: rho: vector of (scaled) correlation between Xi
 ##         and Xj
 ##         weight: weight vector to determine L

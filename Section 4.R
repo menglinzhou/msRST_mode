@@ -36,9 +36,7 @@ con_den_x = function(x,l, rho, nu){
 }
 
 ##############################################################
-#### compute the true value m(p)
-## This function provides the conditional density of X 
-## given Y>=U(1/p)
+#### This function computes the true value m(p)
 ## Inputs: rho: vector of (scaled) correlation between X and Y
 ##         nu: degrees of freedom
 ##         p: probability of the upper quantile
@@ -255,7 +253,6 @@ stopCluster(cl)
 #### Compute true value ############################################
 
 ##############################################################
-#### Find the (1-p)-quantile of Y
 ## This function calculate the p upper quantile of Y
 ## Inputs: p: probability level
 ##         d: dimension of (X,Y)

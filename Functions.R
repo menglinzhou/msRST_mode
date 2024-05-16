@@ -6,6 +6,7 @@ library(evd)
 library(foreach)
 library(doParallel)
 library(DEoptim)
+library(VineCopula)
 
 ##############################################################
 
@@ -111,8 +112,7 @@ GKK_est = function(data, boundary){
 
 
 ##############################################################
-## This function provides the estimator in 
-## Glasserman et al. (2015)
+## This function provides the proposed EVT-based estimator
 ## Inputs: dat: a matrix of (X,Y)
 ##         k: sample fraction for m(k/n)
 ##         p: probability level of upper quantile
@@ -125,6 +125,10 @@ EVT_est =function(dat, k, p){
   
   Y = dat[,d]
   
+  ken = cor(Y, dat[,-d], method = "kendall")
+  dat[,-d] = dat[,-d]*matrix(rep(sign(ken), nrow(dat[,-d])), 
+                             nrow = nrow(dat[,-d]), byrow = T)
+  
   alpha = 1/Hill_small(Z = dat, start = start, end = end)
   
   thred = Y[which(rank(Y) == (n-k))]
@@ -135,5 +139,37 @@ EVT_est =function(dat, k, p){
   
   est = emp*(k/(n*p))^(1/alpha)
   
-  return(c(emp,est))
+  return(c(emp,est*sign(ken)))
 }
+
+
+##############################################################
+#### GPD estimation of upper quantile and extreme probability
+##############################################################
+## Inputs: x: a vector of data
+##         level: probability level of the upper quantile
+##         quantile: the value at which right tail probability
+##                   is calculated
+##############################################################
+
+GPD_VaR = function(x, level){
+  k=.15*length(x) # upper order statistic used as a threshold
+  u=sort(x,decreasing=T)[k+1] # threshold
+  # Fit GPD to threshold excesses
+  GPDfit = ismev::gpd.fit(x,threshold=u,show=F)
+  beta=GPDfit$mle[1]; xi=GPDfit$mle[2] # MLE's of scale and shape parameters
+  qPOT = u + beta/xi*((level/(k/length(x)))^(-xi)-1)
+  return(qPOT)
+}
+
+GPD_prob = function(x, quantile){
+  k=.15*length(x) # upper order statistic used as a threshold
+  u=sort(x,decreasing=T)[k+1] # threshold
+  # Fit GPD to threshold excesses
+  GPDfit = ismev::gpd.fit(x,threshold=u,show=F)
+  beta=GPDfit$mle[1]; xi=GPDfit$mle[2] # MLE's of scale and shape parameters
+  level = ((quantile - u)*xi/beta + 1)^(-1/xi)*(k/length(x))
+  return(level)
+}
+
+##############################################################
