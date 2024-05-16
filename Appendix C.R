@@ -1,5 +1,5 @@
 ####################################################################
-#### Simulation study in Appendix c#################################
+#### Simulation study in Appendix C ################################
 path = ".../"
 source(paste(path, "Functions.R", sep = ""))
 
