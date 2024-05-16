@@ -6,7 +6,7 @@ source(paste(path, "Functions.R", sep = ""))
 
 #### Multivariate t distribution ###################################
 #### Take 3d as example ############################################
-
+#### For 4d, change dimension and model parameters #################
 
 #### Compute true value ############################################
 
@@ -37,10 +37,11 @@ con_den_x <- function(x,l, rho, nu){
 
 ##############################################################
 #### compute the true value m(p)
-## This function provides the conditional density of X given Y>=l
+## This function provides the conditional density of X 
+## given Y>=U(1/p)
 ## Inputs: rho: vector of (scaled) correlation between X and Y
 ##         nu: degrees of freedom
-##         p: probablity of the upper quantile
+##         p: probability of the upper quantile
 ##         d: dimension of (X,Y)
 ##############################################################
 argmax_fun_x <- function(p, d, rho,nu){
@@ -136,7 +137,7 @@ stopCluster(cl)
 
 #### Multivariate skew-t distribution ##############################
 #### Take 3d as example ############################################
-
+#### For 4d, change dimension and model parameters #################
 
 #### Compute true value ############################################
 con_den_x <- function(x,l, rho, nu, alpha){

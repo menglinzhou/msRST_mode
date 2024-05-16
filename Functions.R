@@ -90,10 +90,9 @@ emp_argmax <- function(Y){
 ## This function provides the estimator in 
 ## Glasserman et al. (2015)
 ## Inputs: data: a matrix of risk factor changes
-##         L: a vector of portfolio losses
 ##         boundary: the threshold \ell
 ##############################################################
-EL_est <- function(data, L, boundary){
+EL_est <- function(data, boundary){
   n <- nrow(data)
   d <- ncol(data)
   gamma_hill <- Hill_small(data, start = 10, end = round(0.5*n))
@@ -107,7 +106,7 @@ EL_est <- function(data, L, boundary){
   
   EL = MEL*(1-gamma_hill)
   
-  return(c(EL, MEL, gamma_hill))
+  return(c(EL, gamma_hill))
 }
 
 
