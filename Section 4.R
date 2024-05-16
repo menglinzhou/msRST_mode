@@ -252,9 +252,7 @@ stopCluster(cl)
 
 #### Mixture of skew-t #############################################
 
-
 #### Compute true value ############################################
-
 
 ##############################################################
 #### Find the (1-p)-quantile of Y
@@ -389,10 +387,12 @@ out_d2 = foreach::foreach(i=1:nrow(set),
                              return(est)
                            }
 stopCluster(cl)
+####################################################################
+
+
 
 
 #### Bivariate logistic model ######################################
-
 
 #### Compute true value ############################################
 con_den_x = function(x,l, theta, alpha){

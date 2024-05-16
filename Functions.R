@@ -33,7 +33,7 @@ Hill_small = function(Z, start, end, weight = FALSE){
   
   W = as.matrix(Matrix::Diagonal(n=Num, x=sqrt(v_temp$x)))
   Z = cbind((rep(1,Num)),v_temp$x)
-  WW <- solve(t(Z)%*%t(W)%*%W%*%Z) %*% t(Z)%*%t(W)%*%W
+  WW = solve(t(Z)%*%t(W)%*%W%*%Z) %*% t(Z)%*%t(W)%*%W
   b = WW%*%gamma
   est_v = 1/b[1]
   if(!weight){
@@ -50,35 +50,35 @@ Hill_small = function(Z, start, end, weight = FALSE){
 ## kernel density
 ## Inputs: Y: a matrix or a vector of data
 ##############################################################
-emp_argmax <- function(Y){
-  n <- nrow(Y)
-  d <- ncol(Y)
+emp_argmax = function(Y){
+  n = nrow(Y)
+  d = ncol(Y)
   
   if(!is.null(d)){
     ### Rule of thumb
-    SD <- apply(Y, MARGIN = 2, FUN = sd)
-    A <- apply(Y,MARGIN = 2, FUN = quantile, probs = 0.75)/1.34 - apply(Y,MARGIN = 2, FUN = quantile, probs = 0.25)/1.34
-    A <- apply(rbind(SD, A), MARGIN = 2, FUN = min)
-    H <- (diag((4/(d+2))^(1/(d+4))*n^(-1/(d+4))*A))^2
+    SD = apply(Y, MARGIN = 2, FUN = sd)
+    A = apply(Y,MARGIN = 2, FUN = quantile, probs = 0.75)/1.34 - apply(Y,MARGIN = 2, FUN = quantile, probs = 0.25)/1.34
+    A = apply(rbind(SD, A), MARGIN = 2, FUN = min)
+    H = (diag((4/(d+2))^(1/(d+4))*n^(-1/(d+4))*A))^2
     
-    den <- function(x) {
-      X <- matrix(rep(x, n),nrow = n, byrow = T)
+    den = function(x) {
+      X = matrix(rep(x, n),nrow = n, byrow = T)
       f = apply((X-Y), MARGIN = 1, dmvnorm, sigma = H)
       return(-log(mean(f)))
     }
     
-    re <- optim(par = apply(Y, MARGIN = 2, median), fn = den, method = "Nelder-Mead")$par}
+    re = optim(par = apply(Y, MARGIN = 2, median), fn = den, method = "Nelder-Mead")$par}
   
   else {
     n = length(Y)
     sd = min(sd(Y), IQR(Y))
     h = sqrt(1.06*sd*n^(-1/5))
     
-    den <- function(x) {
+    den = function(x) {
       f = dnorm(x-Y, sd = h)
       return(-log(mean(f)))
     }
-    re <- optim(par = median(Y), fn = den, lower = min(Y), upper = max(Y), method = "Brent")$par
+    re = optim(par = median(Y), fn = den, lower = min(Y), upper = max(Y), method = "Brent")$par
   }
   
   return(re)
@@ -92,15 +92,15 @@ emp_argmax <- function(Y){
 ## Inputs: data: a matrix of risk factor changes
 ##         boundary: the threshold \ell
 ##############################################################
-EL_est <- function(data, boundary){
-  n <- nrow(data)
-  d <- ncol(data)
-  gamma_hill <- Hill_small(data, start = 10, end = round(0.5*n))
+GKK_est = function(data, boundary){
+  n = nrow(data)
+  d = ncol(data)
+  gamma_hill = Hill_small(data, start = 10, end = round(0.5*n))
   
   L = data[,d]
-  ind <- which(L >= boundary)
+  ind = which(L >= boundary)
   if(length(ind) > 0){
-    MEL <- colMeans(matrix(data[ind,-d], ncol = d-1))}
+    MEL = colMeans(matrix(data[ind,-d], ncol = d-1))}
   
   if(length(ind) == 0){MEL = rep(NA, d-1)}
   
@@ -117,7 +117,7 @@ EL_est <- function(data, boundary){
 ##         k: sample fraction for m(k/n)
 ##         p: probability level of upper quantile
 ##############################################################
-EVT_est <-function(dat, k, p){
+EVT_est =function(dat, k, p){
   n = nrow(dat)
   start = 10
   end = round(0.5*n)
@@ -127,13 +127,13 @@ EVT_est <-function(dat, k, p){
   
   alpha = 1/Hill_small(Z = dat, start = start, end = end)
   
-  thred <- Y[which(rank(Y) == (n-k))]
+  thred = Y[which(rank(Y) == (n-k))]
   
   sub_dat = dat[which(Y > thred),-d]
   
-  emp <- emp_argmax(sub_dat)
+  emp = emp_argmax(sub_dat)
   
-  est <- emp*(k/(n*p))^(1/alpha)
+  est = emp*(k/(n*p))^(1/alpha)
   
   return(c(emp,est))
 }
