@@ -75,14 +75,14 @@ emp_argmax = function(Y){
   else {
     n = length(Y)
     sd = min(sd(Y), IQR(Y))
-    h = sqrt(1.06*sd*n^(-1/5))
+    h = 1.06*sd*n^(-1/5)
     
     den = function(x) {
       f = dnorm(x-Y, sd = h)
       return(-log(mean(f)))
     }
-    re = optim(par = median(Y), fn = den, lower = min(Y), 
-               upper = max(Y), method = "Brent")$par
+    re = optim(par = median(Y), fn = den, lower = quantile(Y, 0.25), 
+               upper = quantile(Y, 0.75), method = "Brent")$par
   }
   
   return(re)
@@ -134,7 +134,9 @@ EVT_est =function(dat, k, p){
   
   alpha = 1/Hill_small(Z = dat, start = start, end = end)
   
-  thred = Y[which(rank(Y) == (n-k))]
+  thred = Y[which(rank(Y) == n-k)]
+  if(is_empty(thred))
+    thred = quantile(Y, 1-k/n)
   
   sub_dat = dat[which(Y > thred),-d]
   
@@ -199,7 +201,7 @@ GPD_prob = function(x, quantile){
 ##         scale: scale the data before test or not
 ##         alpha: significance level
 ##############################################################
-test_R <- function(data, k = 0.1, eta = 0.5, scale = T, alpha){
+test_R = function(data, k = 0.1, eta = 0.5, scale = T, alpha){
   if(scale) data = apply(data, MARGIN = 2, FUN = scale)
   if(is.null(ncol(data))) R = data
   if(!is.null(ncol(data))) R = sqrt(rowSums(data^2))
@@ -208,18 +210,20 @@ test_R <- function(data, k = 0.1, eta = 0.5, scale = T, alpha){
   #hist(R, breaks = 50)
   n = length(R)
   if(k < 1) k = round(k*n)
-  R_k <- sort(R, decreasing = F)[n-k]
-  ind <- which(R > R_k)
-  gamma_all <- sum(log(R[ind]) - log(R_k))/k
-  int_t <- function(t){
-    R_kt <- sort(R, decreasing = F)[n-round(k*t)]
+  R_k = sort(R, decreasing = F)[n-k]
+  ind = which(R > R_k)
+  gamma_all = sum(log(R[ind]) - log(R_k))/k
+  int_t = function(t){
+    R_kt = sort(R, decreasing = F)[n-round(k*t)]
     ((log(R_kt) - log(R_k))/gamma_all + log(t))^2*(t^eta)
   }
-  Qn <- k*integrate(int_t, lower = 0, upper = 1, subdivisions = 1000)$value
-  if(alpha == 0.975) reject <- ifelse(Qn > 1.792, 1, 0) ## 0.975
-  if(alpha == 0.95) reject <- ifelse(Qn > 1.515, 1, 0) ## 0.95
-  if(alpha == 0.99) reject <- ifelse(Qn > 2.145, 1, 0) ## 0.99
-  return(c(Qn, reject))
+  Qn = k*integrate(int_t, lower = 0, upper = 1, subdivisions = 1000)$value
+  if(alpha == 0.975) reject = ifelse(Qn > 1.792, 1, 0) ## 0.975
+  if(alpha == 0.95) reject = ifelse(Qn > 1.515, 1, 0) ## 0.95
+  if(alpha == 0.99) reject = ifelse(Qn > 2.145, 1, 0) ## 0.99
+  re = c(Qn, reject)
+  names(re) = c("Qn", "reject")
+  return(re)
 }
 
 ##############################################################
@@ -233,7 +237,7 @@ test_R <- function(data, k = 0.1, eta = 0.5, scale = T, alpha){
 ##         final_subsets: list used to store final subsets
 ##############################################################
 
-subset_bycol <- function(data, colnum, nsplit, final_subsets){
+subset_bycol = function(data, colnum, nsplit, final_subsets){
   break_points = quantile(data[,colnum], seq(0,1,1/nsplit))
   res = list()
   for (i in 1:nsplit) {
@@ -250,7 +254,7 @@ subset_bycol <- function(data, colnum, nsplit, final_subsets){
   }
   if (colnum == (ncol(data) -1)) { # splitted at the last column
     for (sub_data in res) {
-      final_subsets[[length(final_subsets)+1L]] <- sub_data
+      final_subsets[[length(final_subsets)+1L]] = sub_data
     }
     return(final_subsets)
   }
@@ -266,8 +270,8 @@ subset_bycol <- function(data, colnum, nsplit, final_subsets){
 ## Inputs: data: matrix of data to split
 ##         nsplit: number of splits for each column
 ##############################################################
-subset_main <- function(data, nsplit) {
-  res <- list()
+subset_main = function(data, nsplit) {
+  res = list()
   final_res = subset_bycol(data, 1, nsplit, res)
   return(final_res)
 }
@@ -276,7 +280,7 @@ subset_main <- function(data, nsplit) {
 ## This function transform a dataset to polar coordinate
 ## Inputs: data: matrix of data to transform
 ##############################################################
-polar_trans <- function(data){
+polar_trans = function(data){
   d = ncol(data)
   psi = matrix(NA, nrow = nrow(data), ncol = (d-1))
   for(i in 1:(d-1)){
@@ -294,7 +298,7 @@ polar_trans <- function(data){
 ##         m: number of disjoint parts
 ##         scale: scale the data before testing or not
 ##############################################################
-test_A <- function(data, k = 0.1, m, scale = F){
+test_A = function(data, k = 0.1, m, scale = F){
   if(scale) data = apply(data, MARGIN = 2, FUN = scale)
   
   dim = ncol(data)
@@ -305,7 +309,7 @@ test_A <- function(data, k = 0.1, m, scale = F){
   if(k < 1) k = round(k*n)
   R_k = sort(R, decreasing = F)[n-k]
   ind = which(R > R_k)
-  gamma_all <- sum(log(R[ind]) - log(R_k))/k
+  gamma_all = sum(log(R[ind]) - log(R_k))/k
   
   sub = data.frame(cbind(psi[ind,], R[ind]))
   re = subset_main(data = sub, nsplit = m)
@@ -314,7 +318,7 @@ test_A <- function(data, k = 0.1, m, scale = F){
     gamma[i] = sum(log(re[[i]][,ncol(sub)]) - log(R_k))/nrow(re[[i]])
   }
   Tn = (k/m^(dim-1))*sum((gamma/gamma_all - 1)^2)
-  pvalue = pchisq(Tn, data = (m^(dim-1)-1), lower.tail = F)
+  pvalue = pchisq(Tn, df = (m^(dim-1)-1), lower.tail = F)
   reject = ifelse(pvalue < 0.025, 1,0)
   return(list(subset = re, test = data.frame(Tn = Tn, 
                                              pvalue = pvalue, 
@@ -326,8 +330,8 @@ test_A <- function(data, k = 0.1, m, scale = F){
 #### Estimation of upper tail dependence coefficient using 
 #### tail-weighted dependence measure in Lee et al. (2018)
 ##############################################################
-source("semicor.R") 
-source("zeta-twdm.R") 
+source(paste(path, "/semicor.R", sep = ""))
+source(paste(path, "/zeta-twdm.R", sep = ""))
 ## this two R scripts are from Joe Harry
 ##############################################################
 
@@ -339,7 +343,7 @@ source("zeta-twdm.R")
 ##         y: vector of data
 ##         B: number of bootstrapping replications
 ##############################################################
-boot_se <- function(x, y, B = 5000){
+boot_se = function(x, y, B = 5000){
   lambda_est = rep(0, B)
   est = tailDep(u1 = x, u2 = y, alpha = 10:30, 
                 rank = FALSE, eps = 0.2,iprint = F)
@@ -351,4 +355,33 @@ boot_se <- function(x, y, B = 5000){
   }
   se = sd(lambda_est)
   return(c(est, se))
+}
+
+
+##############################################################
+## This function implement the block bootstrap
+## Inputs: data: matrix of data
+##         c: parameter to determine the probability of 
+##         geometric distribution
+##         seed: seed of generation
+##############################################################
+block_boot = function(data, c = 1, seed = 100){
+  N = nrow(data)
+  set.seed(seed)
+  start_point = sample.int(n = N, size = N, replace = TRUE)
+  b_size = rgeom(n = N, prob = N^(-1/3)*c) + 1
+  boot_dat = matrix(rep(NA, ncol(data)), nrow = 1)
+  colnames(boot_dat) = colnames(data)
+  j = 1
+  while(nrow(boot_dat)-1 < N){
+    end_point = start_point[j] + b_size[j] - 1
+    ee = min(N, end_point)
+    boot_dat = rbind(boot_dat, data[start_point[j]:ee,])
+    if(end_point > N) {
+      end_point = end_point %% N
+      boot_dat = rbind(boot_dat, data[1:end_point,])
+    }
+    j = j + 1
+  }
+  return(boot_dat[2:(N+1),])
 }

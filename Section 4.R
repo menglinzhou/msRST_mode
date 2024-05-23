@@ -104,7 +104,7 @@ cl = parallel::makeCluster(getOption('cl.cores', 3))
 doParallel::registerDoParallel(cl)
 out_d3 = foreach::foreach(i=1:nrow(set), 
                            .export = ls(envir = globalenv()), 
-                           .packages = c("mvtnorm"), 
+                           .packages = c("mvtnorm","purrr"), 
                            .errorhandling = "pass") %dopar% {
                              est = matrix(NA, nrow = B, 
                                           ncol = (2*d-2))
@@ -222,7 +222,7 @@ cl = parallel::makeCluster(getOption('cl.cores', 3))
 doParallel::registerDoParallel(cl)
 out_d3 = foreach::foreach(i=1:nrow(set), 
                            .export = ls(envir = globalenv()), 
-                           .packages = c("mvtnorm", "sn"), 
+                           .packages = c("mvtnorm", "sn","purrr"), 
                            .errorhandling = "pass") %dopar% {
                              est = matrix(NA, nrow = B, 
                                           ncol = (2*d-2))
@@ -366,7 +366,7 @@ cl = parallel::makeCluster(getOption('cl.cores', 3))
 doParallel::registerDoParallel(cl)
 out_d2 = foreach::foreach(i=1:nrow(set), 
                            .export = ls(envir = globalenv()), 
-                           .packages = c("mvtnorm","sn"), 
+                           .packages = c("mvtnorm","sn","purrr"), 
                            .errorhandling = "pass") %dopar% {
                              est = matrix(NA, nrow = B, 
                                           ncol = (2*d-2))
@@ -457,7 +457,7 @@ cl = parallel::makeCluster(getOption('cl.cores', 3))
 doParallel::registerDoParallel(cl)
 out_d2 = foreach::foreach(i=1:nrow(set), 
                            .export = ls(envir = globalenv()), 
-                           .packages = c("mvtnorm", "evd"), 
+                           .packages = c("mvtnorm", "evd","purrr"), 
                            .errorhandling = "pass") %dopar% {
                              est = matrix(NA, nrow = B, 
                                           ncol = (2*d-2))
