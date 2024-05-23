@@ -87,8 +87,11 @@ PA_all = foreach(i=1:length(p_seq),
                   }
 stopCluster(cl)
 colnames(PA_all) = colnames(PA_scale)[-1]
+#################################################
 
-#########Confidence region#####################
+
+#########Confidence region#######################
+
 ############################################
 ## This function implement the bootstrap 
 ## estimation
@@ -211,7 +214,7 @@ CR_EVT = function(boot = NULL, len = 200, ind = NA,
 ##         plot1: name of first rf to plot
 ##         plot1: name of first rf to plot
 ###########################################
-plot_CR_EVT <- function(L, rf, boot_b, boot_m, 
+plot_CR_EVT = function(L, rf, boot_b, boot_m, 
                         boot_s, len = 200, ind = NA, 
                         plot1, plot2, 
                         alpha = 0.05, 
@@ -248,7 +251,7 @@ plot_CR_EVT <- function(L, rf, boot_b, boot_m,
           levels = qchisq(1-0.05,2), add = T,
           drawlabels = FALSE, lty = "dotted", lwd = 2)              
   if(legend) {
-    level_c <- paste(as.character((1-alpha)*100), "% CR", sep = "")
+    level_c = paste(as.character((1-alpha)*100), "% CR", sep = "")
     legend(loc, legend = c("losses", "estimate at p = 0.01", 
                            "estimate at p = 0.005", 
                            "estimate at p = 0.001 "),
@@ -294,5 +297,113 @@ plot_CR_EVT(L = PA_scale$PnL, rf = PA_scale[,-1],
             boot_m = PA_boot_m_ind, 
             boot_s = PA_boot_s_ind, len = 200, 
             ind = "HKD", plot1 = "AUD", plot2 = "HKD")
+#################################################
 
 
+#########Calibration analysis####################
+
+############################################
+## This function finds the top-r closest 
+## observations to the estimate
+## Inputs: dat: matrix of observations
+##         ken: vector of Kendall's tau
+##         coefficient between rf and L
+##         r: number of observations to find
+###########################################
+test_topr_dist = function(dat, estimate, 
+                           ken = NULL, 
+                           r = 5){
+  estimate = matrix(rep(estimate, nrow(dat)), 
+                    nrow = nrow(dat), byrow = T)
+  diff = dat - estimate
+  if(is.null(ken)) dist = sqrt(rowSums(diff^2))
+  if(!is.null(ken)){
+    ## weighted distance
+    weight = ken
+    weight = matrix(rep(weight, nrow(dat)), 
+                    nrow = nrow(dat), byrow = T)
+    dist = sqrt(rowSums(diff^2*weight))
+  }
+  
+  ind = which(rank(dist) <= r)
+  re = cbind(ind, dist[ind])
+  re = re[order(re[,2],decreasing=FALSE),]
+  return(re)
+}
+
+
+############################################
+## This function calculates the inverted 
+## distance-weighted mean of y
+## Inputs: y: a vector of values
+##         dist: a vector of distances for 
+##         each component in y
+##         p: parameter in the distance-weight
+###########################################
+### Invert distance weighting
+weighted_ave = function(y, dist, p = 4){
+  weight = 1/dist
+  weight = weight^p/sum(weight^p)
+  return(sum(weight*y))
+}
+
+
+
+##### estimate the 0.99 and 0.999 quantiles pf L
+est_up = matrix(NA, nrow = 5000, ncol = 2)
+for(i in 1:5000){
+  sample = block_boot(data = PA_scale, seed = i)
+  est_up[i,1] = GPD_VaR(x = sample[,1], 
+                          level = 0.01)
+  est_up[i,2] = GPD_VaR(x = sample[,1], 
+                          level = 0.001)
+}
+
+
+##### find the top-5 nearest observations
+
+ken = abs(cor(PA_scale$PnL, PA_scale[,-1], 
+              method = "kendall"))
+
+A_near_b_ind = test_topr_dist(dat = as.matrix(PA_scale[,-1]), 
+                              estimate = PA_boot_b_ind$point, 
+                              ken = ken)
+A_near_s_ind = test_topr_dist(dat = as.matrix(PA_scale[,-1]), 
+                              estimate = PA_boot_s_ind$point,
+                              ken = ken)
+
+###### linear regression model
+lm_model = lm(PnL~.+0, data =PA_scale)
+
+
+###### Figure 9
+for(i in 1:4){
+  plot(PA_scale[,i+1], PA_scale$PnL, pch = 20, col = "gray",
+       xlab = colnames(PA_scale)[i+1], 
+       ylab = "Portfolio Losses", cex.lab = 1.3)
+  points(PA_boot_b_ind$point[i], 
+         weighted_ave(PA_scale$PnL[A_near_b_ind[,1]], A_near_b_ind[,2]), 
+         pch = 15, cex = 1.3, lwd = 1.5)
+  points(PA_boot_s_ind$point[i],
+         sum(lm_model$coefficients*PA_boot_s_ind$point), 
+         pch = 17, cex = 1.3, lwd = 1.5)
+  x = c(rep(min(PA_scale[,i+1]),2), rep(max(PA_scale[,i+1]),2))*1.5
+
+  CL = c(GPD_VaR(PA_scale$PnL, 0.01) - qnorm(0.975)*sd(est_up[,1]),
+         GPD_VaR(PA_scale$PnL, 0.01) + qnorm(0.975)*sd(est_up[,1]))
+  y = c(CL,CL[2:1])
+  polygon(x,y, border = NA, col = adjustcolor("pink", alpha.f=0.2))
+  abline(h = GPD_VaR(PA_scale$PnL, 0.01), lty = 1, lwd = 1.5)
+  
+  CL = c(GPD_VaR(PA_scale$PnL, 0.001) - qnorm(0.975)*sd(est_up[,2]),
+         GPD_VaR(PA_scale$PnL, 0.001) + qnorm(0.975)*sd(est_up[,2]))
+  y = c(CL,CL[2:1])
+  polygon(x,y, border = NA, col = adjustcolor("skyblue", alpha.f=0.2))
+  abline(h = GPD_VaR(PA_scale$PnL, 0.001), lty = 2, lwd = 1.5)
+  if(i == 1){
+    legend("bottomleft", legend = c("estimated scenario at p = 0.01", 
+                                    "estimated scenario at p = 0.001  "),
+           col = c(rep(1,2)), lty = c(0,0),
+           pch = c(15, 17), cex = 1.3, lwd = 1.5)
+  }
+}
