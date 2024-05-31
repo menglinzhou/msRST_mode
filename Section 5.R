@@ -200,7 +200,7 @@ CR_EVT = function(boot = NULL, len = 200, ind = NA,
 }
 
 ############################################
-## This function generates points of CR
+## This function plots the CR
 ## Inputs: L: vector of Portfolio losses
 ##         rf: matrix of risk factors
 ##         boot_b: a list from RST_boot with
