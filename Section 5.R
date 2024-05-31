@@ -213,6 +213,7 @@ CR_EVT = function(boot = NULL, len = 200, ind = NA,
 ##         ind: name of independent rf
 ##         plot1: name of first rf
 ##         plot1: name of second rf
+##         alpha: 1 - confidence level
 ##         legend: plot legend or not
 ##         loc: location of the legend
 ###########################################
@@ -243,13 +244,13 @@ plot_CR_EVT = function(L, rf, boot_b, boot_m,
          pch = 17, cex = 1.3, lwd = 1.5)
   
   contour(CR_list_b$x,CR_list_b$y,CR_list_b$test_stat, 
-          levels = qchisq(1-0.05,2), add = T,
+          levels = qchisq(1-alpha,2), add = T,
           drawlabels = FALSE, lwd = 2, lty = "dashed")
   contour(CR_list_m$x,CR_list_m$y,CR_list_m$test_stat, 
-          levels = qchisq(1-0.05,2), add = T,
+          levels = qchisq(1-alpha,2), add = T,
           drawlabels = FALSE, lty = "solid", lwd = 2)
   contour(CR_list_s$x,CR_list_s$y,CR_list_s$test_stat, 
-          levels = qchisq(1-0.05,2), add = T,
+          levels = qchisq(1-alpha,2), add = T,
           drawlabels = FALSE, lty = "dotted", lwd = 2)              
   if(legend) {
     level_c = paste(as.character((1-alpha)*100), "% CR", sep = "")
