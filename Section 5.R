@@ -159,8 +159,8 @@ PA_boot_s_ind = RST_boot(L = PA_scale$PnL, rf = PA_scale[,-1],
 ## Inputs: boot: a list from RST_boot
 ##         len: length of x-seq/y-seq
 ##         ind: name of independent rf
-##         plot1: name of first rf to plot
-##         plot1: name of first rf to plot
+##         plot1: index of first rf to plot
+##         plot1: index of second rf to plot
 ###########################################
 CR_EVT = function(boot = NULL, len = 200, ind = NA,
                    plot1, plot2){
@@ -211,8 +211,8 @@ CR_EVT = function(boot = NULL, len = 200, ind = NA,
 ##                 p = 0.001
 ##         len: length of x-seq/y-seq
 ##         ind: name of independent rf
-##         plot1: index of first rf
-##         plot1: index of second rf
+##         plot1: name of first rf
+##         plot1: name of second rf
 ##         legend: plot legend or not
 ##         loc: location of the legend
 ###########################################
