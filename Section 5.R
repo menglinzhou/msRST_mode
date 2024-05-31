@@ -156,18 +156,11 @@ PA_boot_s_ind = RST_boot(L = PA_scale$PnL, rf = PA_scale[,-1],
 
 ############################################
 ## This function generates points of CR
-## Inputs: L: vector of Portfolio losses
-##         rf: matrix of risk factors
-##         boot_b: a list from RST_boot with
-##                 p = 0.01
-##         boot_m: a list from RST_boot with
-##                 p = 0.005
-##         boot_s: a list from RST_boot with
-##                 p = 0.001
+## Inputs: boot: a list from RST_boot
 ##         len: length of x-seq/y-seq
 ##         ind: name of independent rf
-##         plot1: index of first rf
-##         plot1: index of second rf
+##         plot1: name of first rf to plot
+##         plot1: name of first rf to plot
 ###########################################
 CR_EVT = function(boot = NULL, len = 200, ind = NA,
                    plot1, plot2){
@@ -208,16 +201,24 @@ CR_EVT = function(boot = NULL, len = 200, ind = NA,
 
 ############################################
 ## This function generates points of CR
-## Inputs: boot: a list from RST_boot
+## Inputs: L: vector of Portfolio losses
+##         rf: matrix of risk factors
+##         boot_b: a list from RST_boot with
+##                 p = 0.01
+##         boot_m: a list from RST_boot with
+##                 p = 0.005
+##         boot_s: a list from RST_boot with
+##                 p = 0.001
 ##         len: length of x-seq/y-seq
 ##         ind: name of independent rf
-##         plot1: name of first rf to plot
-##         plot1: name of first rf to plot
+##         plot1: index of first rf
+##         plot1: index of second rf
+##         legend: plot legend or not
+##         loc: location of the legend
 ###########################################
 plot_CR_EVT = function(L, rf, boot_b, boot_m, 
                         boot_s, len = 200, ind = NA, 
                         plot1, plot2, 
-                        alpha = 0.05, 
                         legend = T, loc = "topleft"){
   plot1 = which(colnames(rf) == plot1)
   plot2 = which(colnames(rf) == plot2)
