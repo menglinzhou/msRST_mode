@@ -81,7 +81,8 @@ emp_argmax = function(Y){
       f = dnorm(x-Y, sd = h)
       return(-log(mean(f)))
     }
-    re = nlm(f = den, p = mean(Y))$estimate
+    re = optim(par = median(Y), fn = den, lower = quantile(Y,0.25), 
+               upper = quantile(Y,0.75), method = "Brent")$par
   }
   
   return(re)

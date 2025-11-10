@@ -1,7 +1,7 @@
 ####################################################################
 #### Simulation study in Section 4##################################
-path = ".../"
-source(paste(path, "Functions.R", sep = ""))
+path = getwd()
+source(paste(path, "/Functions.R", sep = ""))
 
 #### Multivariate t distribution ###################################
 

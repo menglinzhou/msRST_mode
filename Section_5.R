@@ -1,6 +1,6 @@
 ##############################################################
 ############## Dynamic forecast ########################
-path = "..."
+path = getwd()
 source(paste(path, "/Functions.R", sep = ""))
 ##############################################################
 library(tidyverse)
@@ -43,21 +43,21 @@ test_A(data = PA_scale, scale = F, m = 3,
 #################################################
 
 
-####### Tail dependence #########################
+####### Upper tail dependence coefficient ########
 cl = parallel::makeCluster(getOption('cl.cores', 5))
 doParallel::registerDoParallel(cl)
-conf_boot = foreach(j = 2:ncol(PA_scale), 
+tail_boot = foreach(j = 2:ncol(PA_scale), 
                             .export = ls(envir = globalenv()), 
                             .combine = rbind,
                             .packages=c('rugarch'), 
                             .errorhandling = "pass") %dopar% 
-  boot_se(x = -PA_scale[,j], y = PA_scale$PnL, B = 2)
+  boot_se(x = -PA_scale[,j], y = PA_scale$PnL, B = 1000)
 stopCluster(cl)
 #################################################
 
 
 #########Point estimation#######################
-####### Table 4
+####### Table 3
 ####### Treat HKD as independent
 p_seq = seq(0.01, 0.001, length.out = 10)
 
@@ -74,19 +74,19 @@ stopCluster(cl)
 PA_ind = cbind(PA_ind, rep(emp_argmax(PA_scale$HKD), length(p_seq)))
 colnames(PA_ind) = colnames(PA_scale)[-1]
 
-####### Table 5
+
 ####### Treat HKD as dependent and tail dependent
-cl = parallel::makeCluster(getOption('cl.cores', 5))
-PA_all = foreach(i=1:length(p_seq), 
-                  .export = ls(envir = globalenv()), 
-                  .packages = c("mvtnorm", "ismev","purrr"), 
-                  .combine = rbind, 
-                  .errorhandling = "pass") %dopar% {
-                    est = EVT_est(dat = cbind(PA_scale[,2:5], PA_scale$PnL),
-                                  k = 350, p = p_seq[i])[5:8]
-                  }
-stopCluster(cl)
-colnames(PA_all) = colnames(PA_scale)[-1]
+#cl = parallel::makeCluster(getOption('cl.cores', 5))
+#PA_all = foreach(i=1:length(p_seq), 
+#                  .export = ls(envir = globalenv()), 
+#                  .packages = c("mvtnorm", "ismev","purrr"), 
+#                  .combine = rbind, 
+#                  .errorhandling = "pass") %dopar% {
+#                    est = EVT_est(dat = cbind(PA_scale[,2:5], PA_scale$PnL),
+#                                  k = 350, p = p_seq[i])[5:8]
+#                  }
+#stopCluster(cl)
+#colnames(PA_all) = colnames(PA_scale)[-1]
 #################################################
 
 
@@ -219,8 +219,8 @@ CR_EVT = function(boot = NULL, len = 200, ind = NA,
 ###########################################
 plot_CR_EVT = function(L, rf, boot_b, boot_m, 
                         boot_s, len = 200, ind = NA, 
-                        plot1, plot2, 
-                        legend = T, loc = "topleft"){
+                        plot1, plot2, alpha = 0.05,
+                        legend = FALSE, loc = "topleft"){
   plot1 = which(colnames(rf) == plot1)
   plot2 = which(colnames(rf) == plot2)
   
@@ -263,12 +263,13 @@ plot_CR_EVT = function(L, rf, boot_b, boot_m,
 }
 
 
-####### Figure 8
+####### Figure 6
 plot_CR_EVT(L = PA_scale$PnL, rf = PA_scale[,-1], 
             boot_b = PA_boot_b_ind, 
             boot_m = PA_boot_m_ind, 
             boot_s = PA_boot_s_ind, len = 200, 
-            ind = "HKD", plot1 = "CAD", plot2 = "GBP")
+            ind = "HKD", plot1 = "CAD", plot2 = "GBP",
+            legend = TRUE)
 
 plot_CR_EVT(L = PA_scale$PnL, rf = PA_scale[,-1], 
             boot_b = PA_boot_b_ind, 
@@ -378,7 +379,7 @@ A_near_s_ind = test_topr_dist(dat = as.matrix(PA_scale[,-1]),
 lm_model = lm(PnL~.+0, data =PA_scale)
 
 
-###### Figure 9
+###### Figure 7
 for(i in 1:4){
   plot(PA_scale[,i+1], PA_scale$PnL, pch = 20, col = "gray",
        xlab = colnames(PA_scale)[i+1], 
