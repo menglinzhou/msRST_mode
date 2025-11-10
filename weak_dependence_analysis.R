@@ -1,5 +1,5 @@
 ####################################################################
-#### Simulation study in Supplementary S1 ##########################
+#### Analysis for weakly dependent cases ###########################
 path = ".../"
 source(paste(path, "Functions.R", sep = ""))
 
