@@ -1,5 +1,5 @@
 ####################################################################
-#### Simulation study in Appendix C ################################
+#### Simulation study: Stress scenario estimation ##################
 path = ".../"
 source(paste(path, "Functions.R", sep = ""))
 
