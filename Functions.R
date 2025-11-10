@@ -81,8 +81,7 @@ emp_argmax = function(Y){
       f = dnorm(x-Y, sd = h)
       return(-log(mean(f)))
     }
-    re = optim(par = median(Y), fn = den, lower = quantile(Y, 0.25), 
-               upper = quantile(Y, 0.75), method = "Brent")$par
+    re = nlm(f = den, p = mean(Y))$estimate
   }
   
   return(re)
@@ -144,7 +143,7 @@ EVT_est =function(dat, k, p){
   
   est = emp*(k/(n*p))^(1/alpha)
   
-  return(c(emp,est*sign(ken)))
+  return(c(emp, est*sign(ken)))
 }
 
 
