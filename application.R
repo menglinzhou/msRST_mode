@@ -1,7 +1,18 @@
 ##############################################################
-############## Dynamic forecast ########################
+############## Dynamic forecast ##############################
 path = getwd()
 source(paste(path, "/Functions.R", sep = ""))
+
+##############################################################
+#### Estimation of upper tail dependence coefficient using 
+#### tail-weighted dependence measure in Lee et al. (2018)
+##############################################################
+source(paste(path, "/semicor.R", sep = ""))
+source(paste(path, "/zeta-twdm.R", sep = ""))
+## this two R scripts are from Joe Harry
+##############################################################
+
+
 ##############################################################
 library(tidyverse)
 library(data.table)

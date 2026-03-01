@@ -119,6 +119,7 @@ GKK_est = function(data, boundary){
 ## Inputs: dat: a matrix of (X,Y)
 ##         k: sample fraction for m(k/n)
 ##         p: probability level of upper quantile
+## Return: [estimated m(k/n), estimated m(p)]
 ##############################################################
 EVT_est =function(dat, k, p){
   n = nrow(dat)
@@ -324,16 +325,6 @@ test_A = function(data, k = 0.1, m, scale = F){
                                              pvalue = pvalue, 
                                              reject = reject)))
 }
-
-
-##############################################################
-#### Estimation of upper tail dependence coefficient using 
-#### tail-weighted dependence measure in Lee et al. (2018)
-##############################################################
-source(paste(path, "/semicor.R", sep = ""))
-source(paste(path, "/zeta-twdm.R", sep = ""))
-## this two R scripts are from Joe Harry
-##############################################################
 
 
 ##############################################################
