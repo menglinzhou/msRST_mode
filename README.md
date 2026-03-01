@@ -10,6 +10,7 @@ We provide the code to reproduce the numerical results in the paper.
 - `Functions.R`: The functions used to simulation studies.
 - `simulation.R`: The main code to generate simulation results in Section 4.
 - `application.R`: The main code to conduct application studies in Section 5.
+- `sensitivity_analysis.R`: The main code to explore selection of k.
 - `stress_scenario_estimation.R`: The main code to generate simulation results of stress scenario estimation in Appendix/Supplementary material.
 - `weak_dependence_analysis.R`: The main code to generate simulation results for weakly dependent cases analysis.
 - `FX_shocks.csv`: The values of all the risk factors (currency rate against the US dollar). For each currency, the values for the currency exchange rates (against the US dollar) have been scaled by the value on June 30, 2020.
