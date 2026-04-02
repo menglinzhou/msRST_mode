@@ -1,0 +1,961 @@
+\documentclass[11pt,letterpaper]{article}
+%\usepackage[nolists,nomarkers]{endfloat}
+%\renewcommand{\processdelayedfloats}{} % check page number without figures and tables
+\usepackage{amsmath,latexsym,amsfonts,amssymb}
+%\usepackage[notref, notcite] {showkeys}
+\usepackage{wrapfig}
+\usepackage{amscd,array,epic,eepic,calc,bbm,float}
+\usepackage{ifthen,psfrag,verbatim,epsfig,graphicx,enumerate} 
+\usepackage{makeidx}
+\usepackage{amsthm}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{ulem}
+
+%\usepackage{environ}
+%\RenewEnviron{figure}{}
+%\RenewEnviron{table}{}
+
+\usepackage{sidecap}
+\usepackage{xcolor}
+\usepackage{subfigure}
+\usepackage{booktabs} % For better table formatting
+\usepackage{enumitem}
+
+\usepackage{lscape}
+
+\usepackage[titletoc,title]{appendix}
+
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+%
+
+
+\def\nt{\noindent}
+
+%\def\thesection{\arabic{section}}
+%\def\thesubsection{\arabic{section}.\arabic{subsection}}
+%\def\theequation{\arabic{section}.\arabic{equation}}
+%\def\thetheorem{\arabic{section}.\arabic{theorem}}
+%\def\komment#1{\marginpar{\footnotesize  #1}}
+
+\usepackage[margin = 1in]{geometry} %set all four margins to 1
+
+
+%\def\theequation{\arabic{section}.\arabic{equation}}
+%\def\thetheorem{\arabic{section}.\arabic{theorem}}
+\newtheorem{theorem}{Theorem}[section]
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+
+
+\def\alb{{\boldsymbol{\alpha}}}
+\def\beb{{\boldsymbol{\beta}}}
+\def\epb{{\boldsymbol{\epsilon}}}
+\def\tb{{\boldsymbol{\theta}}}
+\def\xib{{\boldsymbol{\xi}}}
+\def\zerob{{\boldsymbol{0}}}
+\def\etab{{\boldsymbol{\eta}}}
+\def\mub{{\boldsymbol{\mu}}}
+\def\lab{{\boldsymbol{\lambda}}}
+\def\gab{{\boldsymbol{\gamma}}}
+\def\nub{{\boldsymbol{\nu}}}
+\def\phb{{\boldsymbol{\phi}}}
+\def\zeb{{\boldsymbol{\zeta}}}
+\def\oneb{{\boldsymbol{1}}}
+\def\delb{{\boldsymbol{\delta}}}
+\def\aleb{{\boldsymbol{\aleph}}}
+
+\def\to{{\rightarrow}}
+\def\rmd{\,{\rm d}}
+
+\def\xb{{\mathbf{x}}}
+\def\ab{{\mathbf{a}}}
+\def\cb{{\mathbf{c}}}
+\def\Ab{{\mathbf{A}}}
+\def\Bb{{\mathbf{B}}}
+\def\Db{{\mathbf{D}}}
+\def\bb{{\mathbf{b}}}
+\def\vb{{\mathbf{v}}}
+\def\Xb{{\mathbf{X}}}
+\def\Yb{{\mathbf{Y}}}
+\def\Ub{{\mathbf{U}}}
+\def\Sb{{\mathbf{S}}}
+\def\Ib{{\mathbf{I}}}
+\def\Hb{{\mathbf{H}}}
+\def\Gb{{\mathbf{G}}}
+\def\rb{{\mathbf{r}}}
+\def\pb{{\mathbf{p}}}
+\def\Zb{{\mathbf{Z}}}
+\def\zb{{\mathbf{z}}}
+\def\Kb{{\mathbf{K}}}
+\def\kb{{\mathbf{k}}}
+\def\wb{{\mathbf{w}}}
+\def\mb{{\mathbf{m}}}
+\def\Mb{{\mathbf{M}}}
+\def\yb{{\mathbf{y}}}
+\def\lb{{\mathbf{l}}}
+\def\Hb{{\mathbf{H}}}
+\def\kb{{\mathbf{k}}}
+\def\sb{{\mathbf{s}}}
+\def\ub{{\mathbf{u}}}
+\def\Nb{{\mathbf{N}}}
+\def\Vb{{\mathbf{V}}}
+
+
+
+\def\rbb{{\mathbb R}}
+\def\nbb{{\mathbb N}}
+\def\pbb{{\mathbb P}}
+\def\ebb{{\mathbb E}}
+\def\onebb{{\mathbbm 1}}
+\def\ibb{{\mathbbm I}}
+
+\DeclareMathOperator{\VaR}{VaR}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\ERV}{ERV}
+\DeclareMathOperator{\RV}{RV}
+\DeclareMathOperator{\argmax}{argmax}
+\DeclareMathOperator{\RST}{RST}
+
+
+\def\XC{{\cal X}}
+\def\DC{{\cal D}}
+\def\OC{{\cal O}}
+\def\SC{{\cal S}}
+\def\CC{{\cal C}}
+\def\HC{{\cal H}}
+\def\FC{{\cal F}}
+\def\RC{{\cal R}}
+\def\kC{{\mathscr k}}
+\def\LC{{\cal L}}
+\def\VC{{\cal V}}
+\def\BC{{\cal B}}
+\def\AC{{\cal A}}
+\def\EC{{\cal E}}
+
+
+\newenvironment{dis}{\begin{displaymath}}{\end{displaymath}}
+\newenvironment{eqq}{\begin{equation}}{\end{equation}}
+\newenvironment{eao}{\begin{eqnarray*}}{\end{eqnarray*}}
+\newenvironment{eam}{\begin{eqnarray}}{\end{eqnarray}}
+
+\usepackage{framed}
+\usepackage{comment}
+\definecolor{shadecolor}{gray}{0.9}
+%\specialcomment{extra}{\begin{shaded}}{\end{shaded}}
+
+\numberwithin{equation}{section}
+
+
+\usepackage{authblk}
+
+\newcommand{\blind}{1}
+
+\makeindex
+%\usepackage{multibib}
+%\usepackage{bibunits}
+%\usepackage{chapterbib}
+%\usepackage{natbib}
+\usepackage[
+    style=authoryear, 
+    natbib=true, 
+    backend=biber,
+    uniquename=false, 
+    uniquelist=false
+]{biblatex}
+
+% Your bibliography file (ensure it ends in .bib)
+\addbibresource{biblio.bib} 
+
+% Redefine parentheses to brackets for the [Year] and [Author Year] look
+\renewcommand{\bibopenparen}{[}
+\renewcommand{\bibcloseparen}{]}
+
+\addbibresource{biblio.bib}
+
+% Create a second bibliography database
+%\newcites{supp}{References}
+
+\newcommand{\change}[1]{\textcolor{magenta}{#1}}
+
+\begin{document}
+
+
+\def\spacingset#1{\renewcommand{\baselinestretch}%
+{#1}\small\normalsize} \spacingset{1}
+
+\if0\blind
+{
+ \title{\bf Multivariate conditional density mode estimation when the conditioning event is extreme}
+  \author[1]{Natalia Nolde}
+\author[1]{Menglin Zhou}
+
+\affil[1]{Department of Statistics, University of British Columbia, Canada}
+  \maketitle
+} \fi
+
+\if1\blind
+{
+  \bigskip
+  \bigskip
+  \bigskip
+  \begin{center}
+  
+{\LARGE\bf Multivariate conditional density mode estimation when the conditioning event is extreme}
+\end{center}
+  \medskip
+} \fi
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bigskip
+\begin{abstract}
+The paper considers the problem of the conditional density mode estimation on $\rbb^d$ when the conditioning event is extreme. We propose an estimator based on techniques from multivariate extreme value theory under the assumption of multivariate regular variation and tail dependence. The method effectively addresses data scarcity in the joint tail regions while allowing for more flexible model assumptions focusing on extremes. We study the asymptotic behaviour of the proposed estimator, investigate its finite-sample performance in simulation studies and apply it to real data in a case study. This work is motivated by the problem of estimating stress scenarios in the context of reverse stress testing in finance. 
+
+\end{abstract}
+
+\nt{\it Key words:} 
+multivariate conditional density mode estimation, multivariate regular variation, stress scenarios
+\vfill
+
+\newpage
+
+\spacingset{1.8}
+
+\makeatletter
+\newcommand{\leqnomode}{\tagsleft@true\let\veqno\@@leqno}
+\newcommand{\reqnomode}{\tagsleft@false\let\veqno\@@eqno}
+\makeatother
+
+\begin{refsection}
+
+\section{Introduction}
+
+In the paper, we consider the question of the mode estimation for a multivariate conditional density when the conditioning event is extreme. The original motivation for this work comes from the problem of reverse stress testing in finance which involves estimation of scenarios for risk factor changes that are plausible yet lead to a specified extreme adverse outcome for an investment portfolio. Stress scenarios are also relevant in other application areas including climate risk management to support planning of mitigation and adaptation measures against extreme weather events and in structural engineering by identifying extreme yet plausible loads (e.g., of wind speeds) to ensure safety of physical structures such as bridges. Mathematically, the criterion on stress scenarios of interest can be expressed as estimating the mode of the conditional density function of a random vector of "risk factors" (e.g., changes in values of portfolio assets) given that a related focal or structure variable (e.g., the associated portfolio loss) exceeds a large threshold. 
+
+
+Let $\Xb$ be a $d$-dimensional random vector and $Y$ be a univariate random variable. For a given large threshold $\ell$, we aim to estimate
+\begin{equation}
+   \widetilde\mb(\ell) = \argmax_{\xb\in\rbb^d} f(\xb|Y\geq \ell),
+\label{eq::argmax_l}
+\end{equation}
+where $f(\cdot |Y\geq \ell)$ denotes the conditional density of $\Xb$ given $Y\geq \ell$, assumed to exist with respect to the Lebesgue measure. In order to quantify how large or extreme threshold~$\ell$ is, we re-define it in terms of the upper quantile function of variable $Y$ by setting $\ell=U_Y(1/p)$ for $p\in(0,1)$, where $U_Y$ is the left-continuous inverse of $1/(1-F_Y)$ and $F_Y$ is the cumulative distribution function (cdf) of $Y$. We will henceforth use the following definition of the conditional mode or stress scenario at level $p$: 
+\begin{equation}
+    \mb(p) = \argmax_{\xb \in \rbb^d} f\big(\xb|Y\geq U_Y(1/p)\big).
+    \label{eq::argmax_p}
+\end{equation}
+
+
+In applications, it is possible to encounter situations in which $Y$ (e.g., portfolio loss) may or may not be fully determined by $\Xb$ (e.g., risk factor changes). The former setting is typical in the reverse stress testing context. However, when some risk factor changes are only weakly associated with $Y$, it may be reasonable to exclude them from joint modelling as a dimension reduction strategy, in which case $Y$ would not be a deterministic function of $\Xb$. One may also encounter situations where not all risk factors are known or available. Figure~\ref{fig:con_den} illustrates contour plots of the conditional density of random vector $(X_1,X_2)$ given $Y\geq U_Y(1/p)$ for $p = 0.001$. In the left panel, $(X_1, X_2, Y)$ is assumed to follow a trivariate skew-t distribution with a non-singular scale matrix, while in the right panel, $(X_1, X_2)$ follows a bivariate skew-t distribution with $Y=0.7 X_1 + 0.3 X_2$. The plots also indicate the conditional mode $\mb(p)$, which is unique in each of these scenarios. We will develop our methodology for estimation of stress scenarios $\mb(p)$ in a more general case where $Y$ is not necessarily a function of $\Xb$ by making assumptions on the joint behaviour of random vector $(\Xb,Y)$. The theoretical developments and simulation studies in this framework will be presented in Sections~\ref{sec::method} and~\ref{sec::sim}. The situation where $Y$ is fully determined by $\Xb$ with $Y=\LC(\Xb)$ for some real-valued function $\LC$ can then be viewed as a special case of the general framework under suitable assumptions on function~$\LC$. A theoretical justification for this is provided in the Application (Section~\ref{sec::app}), where we focus on the problem of reverse stress testing in finance. 
+
+
+
+\begin{figure}[h]
+\centering
+\subfigure{\includegraphics[scale=0.35]{msRST_simplot/contour_st_not_g.pdf}} % remove this from the paper but keep in the thesis
+\subfigure{\includegraphics[scale=0.35]{msRST_simplot/contour_st_g.pdf}}
+\caption{Contour plots of conditional densities of random vector $(X_1,X_2)$ given $Y\geq U_Y(1/p)$ for $p=0.001$. Left panel: $(X_1, X_2, Y)$ follows a trivariate skew-t distribution; right panel: $(X_1,X_2)$ follows a bivariate skew-t distribution and $Y=0.7 X_1 + 0.3 X_2$. The "$\bullet$" symbol indicates the mode $\mb(p)$ of the conditional density in each case. }
+\label{fig:con_den}
+\end{figure}
+
+
+To estimate the multivariate mode of the conditional density in~\eqref{eq::argmax_l}, it is possible to directly employ one of the existing multivariate mode estimators on the subset of the data for which observations of the $Y$ component exceed threshold~$\ell$. These methods include multivariate extensions of the kernel mode estimator of~\citet{Parzen1962}; see, e.g., \citet{KonakovDmitrievich1973}, \citet{Samanta1973} and \citet{MokkademPelletier2003}. \citet{HsuWu2013} advocate a parametric method using the multivariate Box-Cox transform, building upon a univariate idea by \citet{Bickel2003}; this approach is shown to perform well under small and moderate sample sizes. Rather than estimating the mode by optimizing the estimated density function, the mode can also be obtained using the gradient ascent method with the gradient estimated via the mean shifted algorithm (see \citet{FukunagaHostetler1975} and \citet{Cheng1995}). There exist also iterative non-parametric procedures for multivariate mode estimation as in \citet{Sager1979} and \citet{Ruzankin2022}.
+
+In situations where the interest is in an extreme conditioning event corresponding to a large value of threshold $\ell$, as would be the case in the reverse stress testing application, the above methods would not perform well due to a very limited sample of observations in the conditioning event. It may also be necessary to extrapolate beyond observed historical values in the data, in which case the above approaches would not even be applicable. 
+
+To address such settings, we propose a methodology based on asymptotic results from extreme value theory (EVT). Taking into consideration the fact that financial data typically exhibit heavy-tailed behaviour, we utilize the classical framework of multivariate regular variation which allows for extrapolation into joint tail regions. In particular, we will show that if $p$ and $\tilde p$ are two probability levels, then the corresponding conditional modes (stress scenarios) satisfy the following asymptotic relation: 
+$$\mb(p)\sim \Big(\dfrac{\tilde p}{p} \Big)^\gamma \mb(\tilde p),\qquad p\to0,\quad\tilde p\to0,$$
+where parameter $\gamma>0$ governs the rate of the tail decay. This relation justifies an extrapolation from a less extreme probability level $\tilde p$ to a more extreme probability level $p$, taking $\tilde p>p$, and motivates our conditional mode estimator.
+The proposed estimator comprises two components: an estimator of the conditional mode for a lower threshold and an extrapolation factor that depends on the tail decay of the data (parameter $\gamma$). For a lower (intermediate) threshold, one can adopt any of the above-mentioned multivariate mode estimation methods using the subsample of the data for which observations on variable $Y$ exceed this lower threshold.  We adopted the kernel mode estimator of~\citet{MokkademPelletier2003} in our analysis of the asymptotic properties of the proposed conditional mode estimator as well as in numerical illustrations.
+
+Large sample properties of the proposed conditional mode estimator are studied in the setting of random samples. In the application, we apply block bootstrap for inference to address the presence of short range temporal dependence in the data. Steps for theoretical extensions under serial dependence are discussed in Section~\ref{sec::conclu}.
+
+The rest of the paper is organized as follows. Section~\ref{sec::back} reviews relevant background on extreme value theory and kernel mode estimation. In Section~\ref{sec::method}, we detail our estimator of the conditional mode $\mb(p)$ in~\eqref{eq::argmax_p} and study its asymptotic behaviour. Results of a simulation study are summarized in Section~\ref{sec::sim}, assessing finite sample behaviour of the proposed estimator. Section~\ref{sec::app} applies the proposed methodology to the problem of reverse stress testing in financial risk management for a real-life portfolio of currencies. Conclusions and a discussion are given in Section~\ref{sec::conclu}. Proofs and additional numerical results are delegated to the Supplementary Material.  {\color{blue} The data and R code to reproduce numerical results of the paper are available on GitHub \href{https://github.com/menglinzhou/msRST_mode}{https://github.com/menglinzhou/msRST\_mode}.}
+
+\section{Background}
+\label{sec::back}
+\subsection{Extreme value theory for heavy-tailed data}
+
+
+Throughout the paper, we assume observations $\{(\Xb_i,Y_i), i=1,...,n\}$ exhibit a heavy-tailed behaviour. This is typical for financial data, as well as in other applications; see \citet{Resnick2007} and references therein. Mathematically, heavy-tailed distributions are often characterized by the condition of regular variation. Below we recall main definitions and results on regular variation that will be used in the sequel.
+
+
+\begin{definition}
+\label{RV_func}
+A positive measurable function $h$ on $\rbb_+$ is called regularly varying (at infinity) with index~$\alpha\in\rbb$ (written as $h\in RV_{\alpha}$) if, for all $x>0$,
+$$\lim_{t\to \infty}\frac{h(tx)}{h(t)} = x^{\alpha}.$$
+\end{definition}
+
+%To define a heavy-tailed random variable, it is assumed that the tail of its distribution function (df) varies regularly.
+\begin{definition}
+\label{RV_uni}
+A nonnegative random variable $X$ with cdf $F$ is said to be regularly varying with index $\alpha > 0$ if $1-F\in RV_{-\alpha}$.
+\end{definition}
+Examples of regularly varying random variables include random variables with Pareto and Student's t distributions. The upper tails of their cdfs exhibit a slow, power-law decay determined by parameter~$\alpha$, the index of regular variation. Smaller values of $\alpha$ imply a heavier tail. 
+
+Definition \ref{RV_uni} is equivalent to the existence of a function $b(t)$ and a Radon measure $\nu_{\alpha}$ such that for any relatively compact set $A$ in $(0,\infty]$ with $\nu_{\alpha}(\partial A) = 0$
+\begin{equation}
+    \lim_{t\to\infty}t\ \pbb\left(\frac{X}{b(t)}\in A\right)= \nu_{\alpha}(A),
+    \label{eq::RV}
+\end{equation}
+where $b(\cdot)\in RV_{1/\alpha}$ and $\nu_{\alpha}(x,\infty] = x^{-\alpha}$ (Theorem 3.6 in~\citet{Resnick2007}). The scaling function $b(t)$ can be taken to be the upper quantile function of $X$.
+
+The definition of regular variation can be extended to random variables on $\rbb$. A random variable $X$ on $\rbb$ is said to be regularly varying with index $\alpha > 0$ if there exists a function $b(t)\in RV_{1/\alpha}$ and a Radon measure $\nu$ such that for any relatively compact set $A$ in $[-\infty,\infty]\backslash \{0\}$ with $\nu(\partial A)$ = 0
+\begin{equation}
+    \lim_{t\to\infty}t\ \pbb\left(\frac{X}{b(t)}\in A\right)= \nu(A),
+    \label{eq::RV_uni}
+\end{equation}
+where $\nu(x,\infty] = c^{+}x^{-\alpha}, c^+\geq 0$ and $\nu[-\infty,-x) = c^{-}x^{-\alpha}, c^{-}\geq 0$ for $x > 0$. Equation~\eqref{eq::RV_uni} indicates that if $X$ is regularly varying on $\rbb$ with index $\alpha$, then
+$$\pbb\big(|X| > x\big)\in RV_{-\alpha},$$
+$$\lim_{t\to \infty}\frac{\pbb(X > t)}{\pbb(|X| > t)} = \frac{c^+}{c^+ + c^-}\text{ and } \lim_{t\to \infty}\dfrac{\pbb(X < -t)}{\pbb(|X| > t)} = \frac{c^-}{c^+ + c^-}.$$
+The above two limits are known as the tail-balance condition (for details, see \citet{Resnick2007}).
+
+\begin{definition}[Theorem 6.1 in~\citet{Resnick2007}]
+\label{def::MRV}
+A $d$-dimensional random vector $\Xb$ and its cdf are said to be multivariate regularly varying with index $\alpha > 0$ if there exist a function $b(t)\in RV_{1/\alpha}$ and a nonzero Radon measure $\nu$, putting zero mass on the lines through infinity, such that
+\begin{equation}
+   \lim_{t\to\infty}t\ \pbb\left(\frac{\Xb}{b(t)}\in A\right)= \nu(A)
+   \label{eq::MRV}
+\end{equation}
+for every relatively compact set $A$ in $[-\infty, \infty]^d\backslash\{\zerob\}$ satisfying $\nu(\partial A) = 0$. The limit measure $\nu$ is homogeneous of degree $-\alpha$.
+\end{definition}
+
+When $\lim_{t\to \infty}\dfrac{\pbb(X_j > t)}{\pbb(|X_j| > t)} > 0$ for $j\in \{1,...,d\}$, one possible choice of the scaling function is $b(t) = U_j(t)$, where $U_j$ is the upper quantile function of the $j$-the component $X_j$ (\citet{KulikSoulier2015}). The use of a single scaling function in~\eqref{eq::MRV} indicates that the marginals of $\Xb$ are tail equivalent: {\color{blue}
+$\lim_{t\to \infty}\dfrac{\pbb(X_i > t)}{\pbb(X_j > t)}\to c_{i,j} \in [0, \infty]$ for $i,j\in\{1,\ldots,d\}$. 
+}
+
+An important aspect of multivariate extreme value analysis is the tail dependence structure among the marginal components. We next review the definition of asymptotic independence (see, e.g., Section 6.5 in~\citet{Resnick2007}). 
+
+\begin{definition}[Asymptotic independence]
+    Suppose $\Xb$ is a $d$-dimensional random vector satisfying \eqref{eq::MRV} with a scaling function $b(t)\in RV_{1/\alpha}$ and a non-degenerate measure $\nu$ on $[-\infty,\infty]^d\backslash\{\zerob\}$. The random vector $\Xb$ (or its distribution) is asymptotically independent if
+    \begin{equation}
+        \nu\big\{\xb\in [-\infty,\infty]^d\backslash\{\zerob\}: |x_i|\wedge |x_j| > 0, \text{ for any }1\leq i<j\leq d\big\} = 0,
+        \label{eq:asymp_ind}
+    \end{equation}
+    where $x_i$ is the $i$-th component of $\xb$ ($i = 1,...,d$).
+\end{definition}
+
+Equation~\eqref{eq:asymp_ind} indicates that under asymptotic independence, the mass of the limit measure $\nu$ concentrates on the axes. Let random variables $X_1$ and $X_2$ have continuous cdfs $F_1$ and $F_2$, respectively, with upper quantile functions $U_1$ and $U_2$. When $d = 2$, from~\eqref{eq:asymp_ind}, we have
+\begin{equation}\label{qTDC}
+\lambda:= \lim_{u\to 0} \pbb\big(F_2(X_2) > 1-u \mid F_1(X_1) > 1-u\big) = 0.
+\end{equation}
+This shows that under asymptotic independence, the probability of both components being large simultaneously is asymptotically negligible relative to the marginal probability of one of the components being large. When $\lambda > 0$, random vector $(X_1, X_2)$ is said to be (upper) tail dependent. {\color{blue}The coefficient $\lambda$ defined in \eqref{qTDC} is known as the tail dependence coefficient and its estimate can be used to assess the presence of tail dependence in the data.} 
+
+Finally, we review estimation of the index of regular variation~$\alpha$ or rather of its reciprocal $\gamma=1/\alpha$, which is known as the tail index. Larger values of $\gamma$ imply a heavier tail. A commonly used estimator of the tail index is the Hill estimator (\citet{Hill1975}). Let $Z_1, Z_2,...,Z_n$ be i.i.d.~random variables with common cdf $F$ with $1 - F\in \RV_{-1/\gamma}$. The Hill estimator of $\gamma$ is given by
+\begin{equation}
+    \hat{\gamma} = \frac{1}{\tilde{k}} \sum_{i=1}^{\tilde{k}} \log Z_{n-i+1,n}-\log Z_{n-\tilde{k},n},
+    \label{eq::hill}
+\end{equation}
+where $Z_{1,n}\leq Z_{2,n} \leq ... \leq Z_{n,n}$ are the order statistics and $\tilde{k}\in \{1,...,n\}$. When $\tilde{k} = \tilde{k}_n$ is an intermediate sequence, i.e., $\tilde{k}\to \infty$ and $\tilde{k}/n\to 0$ as $n\to \infty$, the Hill estimator can be shown to be consistent and asymptotically normally distributed. The sample fraction $\tilde{k}$ determines how many of the largest (tail) observations are to be used in estimation of~$\gamma$. Its value induces the bias-variance trade-off, and various methods have been suggested to assist with selection of $\tilde k$, which are discussed further in Section~\ref{sGuide}.
+
+\subsection{Kernel mode estimation}
+
+\label{sec::back_KME}
+
+As part of the proposed method to estimate stress scenario $\mb(p)$, we rely on a well-known kernel mode estimator (see, e.g., \citet{Parzen1962}, \citet{MokkademPelletier2003}), which we briefly review here.
+
+Let $\Zb_1,\Zb_2,...,\Zb_n \in \rbb^d$ be a sequence of i.i.d.~random vectors with unknown density~$f$, which has a unique mode $\tb$. The kernel estimator of $f$ is given by
+\begin{equation}
+    \hat{f}_{\Hb}(\xb)= \frac{1}{n|\Hb|^{1/2}}\sum_{i = 1}^n K\left(\Hb^{-1/2}(\xb - \Zb_i)\right),
+    \label{KDE}
+\end{equation}
+where $\Hb$ is the bandwidth (or smoothing) $d\times d$ symmetric and positive-definite matrix, and $K$ is the kernel function, which typically is chosen as the density function of a symmetric multivariate distribution. The choice of the kernel function $K$ tends to have only minor effect on the accuracy of the kernel density estimator, while choosing matrix $\Hb$ to ensure a good performance of the estimator is notoriously challenging. 
+
+In~\citet{MokkademPelletier2003}, the bandwidth matrix is chosen as $h_n^2\ibb_d$, where $\ibb_d$ is the $d$-dimensional identity matrix. With this choice of $\Hb$, the kernel estimator can be expressed as
+\begin{equation}
+    \hat{f}_{n}(\xb)= \frac{1}{nh_n^d}\sum_{i = 1}^n K\left(\frac{\xb - \Zb_i}{h_n}\right).
+    \label{KDE_2}
+\end{equation}
+Using the kernel density estimator $\hat{f}_{n}(\xb)$, the mode $\tb$ of $f$ can be estimated as 
+\begin{equation}
+    \hat{\tb} = \argmax_{\xb\in \rbb^d}\hat{f}_n(\xb).
+    \label{KDE_mode}
+\end{equation}
+Under suitable conditions on the underlying density function~$f$ and kernel function $K$, \citet{MokkademPelletier2003} show that $\hat{\tb}$ is strongly consistent and asymptotically normal.
+
+
+\section{Methodology}
+\label{sec::method}
+
+\subsection{Preliminaries}
+
+Before we introduce the EVT-based estimator of the conditional mode defined in~\eqref{eq::argmax_p}, we establish two propositions, which provide a theoretical basis for the proposed estimator.
+
+\begin{proposition}
+\label{key_argmax}
+Let $\{F_n\}$ be a sequence of distribution functions defined on $\rbb^d$ and let $f_n$ be the corresponding density function of $F_n$. Suppose $\{F_n\}$ converges pointwise to a cdf $F$ and $\{f_n\}$ converges uniformly to a function $f$ on $\rbb^d$. Then $\{F_n\}$ converges to $F$ uniformly and $$f = \dfrac{\partial ^dF}{\partial x_1...\partial x_d}$$ on all bounded hyper-rectangles in $\rbb^d$. If furthermore the functions $\{f_n\}$ and $f$ are upper semi-continuous, then
+\begin{equation}
+\label{eq::key_argmax}
+   \lim_{n\to \infty} \argmax_{\xb\in \rbb^d} f_n(\xb) =  \argmax_{\xb\in \rbb^d} f(\xb). 
+\end{equation}
+\end{proposition}
+
+The proof of Proposition~\ref{key_argmax} is given in Supplementary Material Section~\ref{proof:key_argmax}. Combining the definition of MRV and Proposition~\ref{key_argmax}, we establish the next result, which plays the key role in the formulation of our estimator of~$\mb(p)$. 
+
+\begin{proposition}
+\label{key_prop}
+Let $\Xb\in \rbb^d$ be a random vector and $Y$ be a random variable with upper quantile function~$U_Y$. Assume that $(\Xb, Y)$ is multivariate regularly varying with index $1/\gamma > 0$ such that 
+\begin{equation}
+   \lim_{t\to\infty} t\ \pbb\left\{\left(\frac{\Xb}{b(t)},\frac{Y}{b(t)}\right)\in B\right\}=\tilde{\nu}(B),\quad t\to\infty, 
+   \label{eq:key_prop}
+\end{equation}
+for some nonzero Radon measure $\tilde{\nu}$ and any relatively compact set $B$ in $[-\infty, \infty]^{d+1}\backslash\{\zerob\}$ satisfying $\tilde{\nu}(\partial B) = 0$ and $b(t)\in RV_{\gamma}$. If the limit measure $\tilde{\nu}$ puts mass on shifted orthants $(x_j,\infty]\times (y,\infty]$ for any $x_j, y > 0$ and $j\in\{1,...,d\}$, then the following limit results hold.
+\begin{enumerate}[label=(\alph*)]
+    \item There exists a multivariate cdf $G$ on $\rbb^d$ such that
+    \begin{equation}
+    \begin{aligned}
+       F_{p}(\zb) := \pbb\left(\frac{X_1}{U_Y(1/p)}\leq z_1,..., \frac{X_d}{U_Y(1/p)}\leq z_d \Big| Y\geq U_Y(1/p) \right) \to G(\zb),\quad p\to 0.
+    \end{aligned}
+        \label{eq::con_p}
+    \end{equation}
+    \item Let $f_{p}$ be the density function of $F_{p}$, $p\in (0,1)$. If, as $p\to0$, $f_{p}$ converges uniformly to a function $g$ on a bounded hyper-rectangle $\AC$ in $\rbb^d$, then $g(\zb) = \dfrac{\partial ^dG(\zb)}{\partial z_1...\partial z_d}$ on $\AC$. If, furthermore, $f_{p}$ and $g$ are upper semi-continuous and have a unique maximizer contained in $\AC$, then
+    \begin{equation}
+       \tb_p:=\argmax_{\zb\in\AC} f_{p}(\zb) \to \argmax_{\zb\in\AC} g(\zb)=: \tb^*,\quad p\to 0.
+        \label{eq::con_argmax}
+    \end{equation}
+\end{enumerate}
+\end{proposition}
+See Supplementary Material, Section~\ref{proof:key_prop} for the proof.
+
+
+\subsection{Construction of the estimator}
+\label{sec::construction}
+Proposition~\ref{key_prop} leads to the following estimation procedure for stress scenario $\mb(p)$ based on a random sample $\big\{(\Xb_i, Y_i);\ i = 1,...,n\big\}$ from a distribution satisfying the assumptions of Proposition~\ref{key_prop}. 
+
+Let $k = k_n\in \{1,...,n\}$ be an intermediate sequence of integers. 
+From Proposition~\ref{key_prop}(a), we have
+\begin{equation}
+F_{k/n}(\zb) = \pbb\left(\frac{X_1}{U_Y(n/k)}\leq z_1,..., \frac{X_d}{U_Y(n/k)}\leq z_d \Big| Y\geq U_Y(n/k) \right) {\to} G(\zb),\quad n\to \infty.
+\label{eq::con_n}
+\end{equation}
+Combining~\eqref{eq::con_p} and \eqref{eq::con_n} with Proposition~\ref{key_prop}(b), we have the following asymptotic equality:
+\begin{equation}
+    \frac{\mb(k/n)}{U_Y(n/k)}=\argmax_{\zb\in\rbb^d} f_{k/n}(\zb) \sim \argmax_{\zb\in\rbb^d} f_{p}(\zb) = \frac{\mb(p)}{U_Y(1/p)}, \quad p\to 0,\quad n\to \infty,
+\end{equation}
+where $a_n\sim b_n$ means $\lim_{n\to\infty} a_n/b_n = 1$. Hence, for all $j\in\{1,..,d\}$, 
+\begin{equation}
+\frac{m_j(k/n)}{U_Y(n/k)}\sim \frac{m_j(p)}{U_Y(1/p)},\quad p\to 0,\quad n\to \infty.
+\label{eq::sim_argmax}
+\end{equation}
+Noting that $Y$ is regularly varying with index $1/\gamma$, its upper quantile function $U_Y(\cdot)$ is regularly varying with index $\gamma$ (Proposition 0.8(v) in \citet{Resnick1987}). We then have
+\begin{equation}
+  \frac{U_Y(1/p)}{U_Y(n/k)}\sim \left(\frac{k}{np}\right)^{\gamma}, \quad p\to 0,\quad n \to \infty.
+  \label{eq::U_L}
+\end{equation}
+Combining~\eqref{eq::sim_argmax} and \eqref{eq::U_L}, we can write
+\begin{equation}
+   m_j(p) \sim \frac{U_Y(1/p)}{U_Y(n/k)}m_j(k/n) \sim \left(\frac{k}{np}\right)^{\gamma} m_j(k/n),\quad p\to 0,\quad n\to \infty,\quad \frac{k}{np}\to \infty.
+\label{eq::est_known}
+\end{equation}
+In the vector form, the above asymptotic equalities can be written as
+\begin{equation}
+    \mb(p) \sim \left(\frac{k}{np}\right)^{\gamma}\mb(k/n).
+\end{equation}
+The above arguments suggest the following estimator of the conditional mode in~\eqref{eq::argmax_p}:
+\begin{equation}
+    \widehat{\mb}(p) = \left(\frac{k}{np}\right)^{\hat{\gamma}} \widehat{\mb}(k/n),
+    \label{eq::est}
+\end{equation}
+for some tail index estimator $\hat{\gamma}$ and conditional mode estimator $\widehat{\mb}(k/n)$ at a lower probability level~$k/n$ than~$p$. We adopt the Hill estimator in~\eqref{eq::hill} to estimate the tail index parameter $\gamma$. {\color{blue} Since $(\Xb, Y)$ is multivariate regularly varying, we estimate the tail index based on the sample $\big\{\|(\mathbf{X}_i,Y_i)\|_2;\ i = 1,...,n \big\}$, where $\|\cdot\|_2$ denotes the Euclidean norm }. The conditional mode~$\mb(k/n)$ is estimated using the kernel mode estimator applied on the subset of the data~$\{\Xb_i: Y_i\geq Y_{n-k,n}\}$:
+\begin{equation}
+    \widehat{\mb}_{K}(k/n) = Y_{n-k,n}\cdot \argmax_{\zb\in\rbb^d}\hat{f}_{k/n}(\zb),
+    \label{eq::m_nk_hat}
+\end{equation}
+where 
+\begin{equation}
+    \hat{f}_{k/n}(\zb)= \frac{1}{kh_k^d}\sum_{i=1}^nK\left(\frac{\zb - \Xb_i/Y_{n-k,n}}{h_k}\right)\cdot \onebb\{Y_i\geq Y_{n-k,n}\},
+\label{eq::f_nk_hat}
+\end{equation}
+for a given bandwidth $h_k$ and kernel function $K$.
+
+\subsection{Asymptotic results}
+\label{sec::asym}
+
+In this section, we prove consistency and asymptotic normality for the proposed estimator in~\eqref{eq::est}. Let us start by stating the conditions that will be used in the proof of the asymptotic results. For simplicity, we prove the results under the assumption that the bandwidth $h_k$ in the kernel mode estimator in~\eqref{eq::m_nk_hat} is fixed so it is treated as non-random. For the cases where $h_k$ is a statistic, a similar proof can be constructed by following~\citet{Romano1988}.
+
+The first set of conditions is based on the requirements of Proposition~\ref{key_prop}, guaranteeing the convergence of the scaled conditional mode $\mb(p)/U_Y(1/p)$.
+
+\begin{enumerate}[label=\textbf{Condition} \arabic{enumi}.,ref=\arabic{enumi}, wide=0pt]
+\item \label{ass_FH}
+    \begin{enumerate}
+        \item The random vector $(\Xb, Y)$ is multivariate regularly varying with a nonzero Radon measure $\tilde{\nu}$ and $(X_j, Y)$ is upper tail dependent for all $j\in\{1,...,d\}$.
+        \item The functions $f_{p}$ for all $p\in (0,1)$ and $g$ have unique maximizers and are upper semi-continuous.
+        \item Let $\AC$ be a hyper-rectangle containing all maximizers of functions $\{f_{p}\}$ and $g$. The sequence of functions $\{f_p\}$ converges uniformly to $g$ on $\AC$.
+    \end{enumerate}
+\end{enumerate}
+
+{\color{blue} To illustrate the above conditions, let us consider a random vector $(X,Y)$ from a bivariate centred t distribution with $\nu$ degrees of freedom and scale matrix $\Sigma$, where $\Sigma_{ii}=1$ ($i\in\{1,2\}$) and $\Sigma_{ij}=\rho\in(-1,1)$ ($i\neq j$). This is a multivariate regularly varying distribution \citep{Resnick1987} with density of the form:
+$$f(x,y) = c_{\nu,\rho}\left(1 + \frac{x^2 - 2\rho xy + y^2}{\nu(1-\rho^2)}\right)^{-(\nu+2)/2},\qquad (x,y)\in\rbb^2,$$
+where $c_{\nu,\rho} = \dfrac{\Gamma\big((\nu+2)/2\big)}{\sqrt{1-\rho^2}\nu\pi\Gamma(\nu/2)}$. To keep notation simpler, let $u_p=U_Y(1/p)$. Then, $f_p(\cdot)$, the conditional density of $X/u_p$ given $Y\ge u_p$, is given by
+$$f_p(z) = \frac{c_{\nu,\rho}}{pu_p^{\nu}}\int_1^{\infty} \left(u_p^{-2} + \frac{z^2 - 2\rho zy + y^2}{\nu(1-\rho^2)}\right)^{-(\nu+2)/2}\rmd y,\qquad z\in\rbb.$$
+Note that from the tail properties of a Student t distribution $u_p\sim (c/p)^{1/\nu}$ for $p\to0$, where $c = \dfrac{\Gamma\big((\nu+1)/2\big)\nu^{\nu/2}}{2\Gamma\big((\nu+2)/2\big)\sqrt{\pi}}$. Letting $p\to0$, we obtain the limit density
+$$g(z) = \frac{c_{\nu,\rho}}{c}\big(\nu(1-\rho^2)\big)^{(\nu+2)/2}\int_1^{\infty} (z^2 - 2\rho zy + y^2)^{-(\nu+2)/2}\rmd y,\qquad z\in\rbb.$$
+These functions are illustrated in Figure~\ref{fig:con_to_limit} for $\nu=2$ and $\rho=0.5$. The functions are unimodal with unique maximizers falling into an interval $\AC=[0.5,1]$. 
+
+\begin{figure}[h]
+\centering
+\includegraphics[scale=0.6]{msRST_simplot/con_den_to_limit.pdf}
+\caption{Conditional densities $f_p(z)$ at different values of $p$ and limit density $g(z)$ (dashed line) for a bivariate centred t distribution.}
+\label{fig:con_to_limit}
+\end{figure}
+
+}
+
+The following condition puts restrictions on sample fractions $\tilde{k}$ in~\eqref{eq::hill} and $k$ in~\eqref{eq::est}, respectively, in the Hill estimator of the tail index~$\gamma$ and intermediate conditional mode $\mb(k/n)$.
+
+\begin{enumerate}[label=\textbf{Condition} \arabic{enumi}.,ref=\arabic{enumi}, wide=0pt]
+\addtocounter{enumi}{+1}
+    \item \label{ass_k} Let $\tilde{k}$ and $k$ be intermediate sequences satisfying $k, \tilde{k}\to \infty$ and $(k + \tilde{k})/n\to 0$ as $n\to \infty$.
+\end{enumerate}
+
+{\color{blue} The next three sets of conditions are necessary for consistency and asymptotic normality of the kernel mode estimator adopted from~\citet{MokkademPelletier2003}. The first one puts asymptotic restrictions on the sample size  and bandwidth $h_k$ to estimate intermediate conditional mode $\mb(k/n)$.} 
+
+
+\begin{enumerate}[label=\textbf{Condition} \arabic{enumi}.,ref=\arabic{enumi}, wide=0pt]
+\addtocounter{enumi}{+2}
+     \item \label{ass_mk_hk}
+     \begin{enumerate}
+     \item As $n\to \infty$, $h_k\to 0$ and $kh_k^d(\log k)^{-1}\to \infty$.
+     \item As $n\to \infty$, $kh_k^{d+4}\to \infty$.
+      \end{enumerate}
+\end{enumerate}
+
+{\color{blue} The second set of conditions controls the second and third order properties of functions $f_p$ and $g$, guaranteeing the connection between modes of $\hat{f}_{k/n}$, $f_{k/n}$ and $g$.}
+\begin{enumerate}[label=\textbf{Condition} \arabic{enumi}.,ref=\arabic{enumi}, wide=0pt]
+\addtocounter{enumi}{+3}
+     \item \label{ass_mk_func}
+     \begin{enumerate}
+     \item The density functions $f_{p}$ for all $p\in(0,1)$ and $g$ are continuous in $\AC$.
+     \item Let $B_{\delta}(\zb_0) = \{\zb: ||\zb - \zb_0||<\delta\}$. For all $\delta >0$, $\sup_{\zb\notin B_{\delta}(\tb_{p})}f_{p}(\zb) < f_{p}(\tb_{p})$ and $\sup_{\zb\notin B_{\delta}(\tb^*)}g(\zb) < g(\tb^*)$.
+      \item The density functions $f_{p}$ and $g$ are twice continuously differentiable in some neighbourhood of their maximizers. For any $i,j\in \{1,...,d\}$, $\dfrac{\partial^2 f_{p}}{\partial z_i\partial z_j}$ converges uniformly to $\dfrac{\partial^2 g}{\partial z_i\partial z_j}$ as $p\to 0$ on $B_{\delta}(\tb^*)$ for some $\delta > 0$.
+     \item Let $D^2g$ be the matrix of second-order partial derivatives of function $g$. $D^2g$ is bounded in $B_{\delta}(\tb^*)$ and $D^2g(\tb^*)$ is non-singular.
+     \item The function $g$ is triple differentiable at $\tb^*$, that is $\left|\dfrac{\partial^3 g}{\partial z_i \partial z_j \partial z_s}(\tb^*) < \infty\right|$ for any $i,j,s\in\{1,...,d\}$.
+      \end{enumerate}
+\end{enumerate}
+
+{\color{blue} For the bivariate t distribution used for illustration above, there exists $\delta > 0$ such that $B_{\delta}(\tb_p), B_{\delta}(\tb^*)\subset \AC=[0.5, 1]$. Here all functions are triple differentiable on $\AC$, and $f_p(z)$ converge uniformly on $\AC$ for $p\to0$.
+}
+
+{\color{blue} The third set of conditions is for the kernel function $K$, and come from~\citet{Romano1988} and~\citet{MokkademPelletier2003}.}
+
+\begin{enumerate}[label=\textbf{Condition} \arabic{enumi}.,ref=\arabic{enumi}, wide=0pt]
+\addtocounter{enumi}{+4}
+     \item \label{ass_mk_ker}
+     \begin{enumerate}
+         \item The kernel $K$ is a continuous and square-integrable density function on $\rbb^d$ satisfying the covering number condition (for details, see Supplementary Material Section~\ref{proof::m_nk}).
+        \item  $K$ is twice continuously differentiable on $\rbb^d$. For any $i,j\in \{1,...,d\}$, $$\displaystyle{\dfrac{1}{h_k^2}\int_{{\zb:||\zb|| > \delta/h_k}}\left|\frac{\partial^2 K(\zb)}{\partial z_i \partial z_j}\right|\rmd \zb \to 0}$$ as $n\to\infty$ for all $\delta > 0$ and $\displaystyle{\int_{\rbb^d}\left[\dfrac{\partial^2 K(\zb)}{\partial z_i \partial z_j}\right]^q\rmd \zb} < \infty$ for $q \in \{1,2\}$.
+        \item For any $j\in\{1,...,d\}$, $\displaystyle{\int_{\rbb} z_j K(\zb) \rmd z_j = 0}$ and $\displaystyle{\int_{\rbb^d} \big|z_j^2 K(\zb)\big| \rmd \zb < \infty}$.
+        \item For any $j\in\{1,...,d\}$, $\displaystyle{\int_{\rbb^d}\left|\frac{\partial K(\zb)}{\partial z_j}\right|^q \rmd \zb <\infty}$ for $q \in \{1,2,2+\epsilon\}$ with some $\epsilon >0$.
+      \end{enumerate}
+\end{enumerate}
+
+{\color{blue}
+\begin{remark}
+{\rm According to \citet{MokkademPelletier2003}, examples of multivariate kernels satisfying the covering number condition include:
+\begin{enumerate}[label=(\alph*), itemsep=0pt, topsep=-5pt]
+    \item $K(\xb) = h(||\xb||)$, where $h$ is a real-valued function with bounded variation.
+    \item $K(\xb) = \prod_{j=1}^d K_j(x_j)$, where $K_j, 1\leq j\leq d$, are real-valued functions with bounded variation.
+\end{enumerate}}
+\end{remark}
+}
+
+The next two conditions justify the approximation in~\eqref{eq::est_known}. {\color{blue} The first one is the classical second-order condition for regularly varying random variables, governing the speed of convergence for tail index estimators like the Hill estimator. This condition gives the asymptotic bias of zero by assuming that the speed of convergence is sufficiently fast. In practice, in finite sample situations, if convergence is slow, one is likely to encouter a bias.} The second condition controls the speed of convergence in~\eqref{eq::con_argmax}. 
+
+\begin{enumerate}[label=\textbf{Condition} 
+ \arabic{enumi}.,ref=\arabic{enumi}, wide=0pt]
+\addtocounter{enumi}{+5}
+    \item \label{ass_soc} Let $U_Y$ denote the quantile function of random variable $Y$.
+    \begin{enumerate}
+        \item  There exist $\rho < 0$ and an eventually positive or negative function $A$ such that $|A|$ is regularly varying with index $\rho$ and
+    $$\lim_{t\to \infty}\frac{U_Y(xt)/U_Y(t) - x^{\gamma}}{A(t)} = x^{\gamma}\frac{x^{\rho} - 1}{\rho}.$$
+        \item As $n\to \infty$, $\sqrt{k}A(n/k)\to 0$ and $\sqrt{\tilde{k}}A(n/\tilde{k})\to 0$.
+    \end{enumerate}
+\end{enumerate}
+
+%\begin{mdframed}[backgroundcolor=red!20]
+\begin{enumerate}[label=\textbf{Condition} \arabic{enumi}.,ref=\arabic{enumi}, wide=0pt]
+\addtocounter{enumi}{+6}
+\item \label{ass_conHF}
+     For all $j\in\{1,..,d\}$, there exist $\tau >0$ and a positive function $\xi(\zb)$ which is finite at $\tb^*$ such that as $p\to 0$
+     $$\sup_{\zb\in\rbb^d}\frac{\big|\partial (f_{p} - g)/\partial z_j(\zb)\big|}{\xi(\zb)} = O\left(U^{-\tau}(1/p)\right)$$
+     and
+     $$\lim_{n\to \infty}\sqrt{kh_k^{d+2}} U^{-\tau}(n/k) = 0,$$
+     $$\lim_{n\to\infty} \int_{\rbb^d}K(\yb)\cdot \xi(\tb^* - h_k\yb)\rmd \yb < \infty.$$
+    \end{enumerate}
+%\end{mdframed}
+
+{\color{blue} With the above conditions, we establish the asymptotic properties of the proposed estimator in~\eqref{eq::est}. For proof, see Supplementary Material, Section~\ref{proof::main_thm}.} For all results below, we interpret mathematical operations between vectors as done component-wise.
+
+\begin{theorem}[Consistency and asymptotic normality]
+\label{theorem::asymp}
+Let $\{(\Xb_i,Y_i);\ i=1,\ldots,n\}$ denote a sample of i.i.d. copies of random vector $(\Xb,Y)$ satisfying Condition~\ref{ass_FH}.
+Let Conditions~\ref{ass_k}, \ref{ass_mk_hk}(a),  \ref{ass_mk_func}(a)(b), \ref{ass_mk_ker}(a) and \ref{ass_soc} hold. If $\lim_{n\to \infty} \log\left(\dfrac{k}{np}\right)/\sqrt{\tilde{k}} = 0$, then the stress scenario estimator $\widehat{\mb}(p)$ in \eqref{eq::est} is consistent: 
+$$\frac{\widehat{\mb}(p)}{\mb(p)}\stackrel{\pbb}{\to} \oneb,\quad n\to \infty,\quad p\to 0,\quad \frac{k}{np}\to \infty.$$
+Moreover, suppose Conditions~\ref{ass_mk_hk}(b), \ref{ass_mk_func}(c)(d)(e), \ref{ass_mk_ker}(b)(c)(d), \ref{ass_conHF} hold and $\lim_{n\to\infty}kh_k^{d+6} =  0$. Define 
+$$r =  \lim_{n\to\infty} \sqrt{kh_k^{d+2}}\dfrac{\log\left(k/(np)\right)}{\sqrt{\tilde{k}}}.$$ 
+As $n\to\infty$, $p\to 0$ and $k/(np)\to \infty$,
+\begin{itemize}
+    \item if $r < \infty$, we have
+    $$\sqrt{kh_k^{d+2}}\left(\frac{\widehat{\mb}(p)}{\mb(p)} - \oneb\right)\stackrel{d}{\to} \Gb_{\theta} + r\Gb_{\gamma};$$
+    \item if $r = \infty$, we have
+    $$\frac{\sqrt{\tilde{k}}}{\log\left(k/(np)\right)}\left(\frac{\widehat{\mb}(p)}{\mb(p)} - \oneb\right)\stackrel{d}{\to} \Gb_{\gamma},$$
+\end{itemize}
+where 
+\begin{equation}
+    \Gb_{\theta}\sim \mathcal{N}_d\left(\zerob, g(\tb^*)\left[D^2g(\tb^*)\text{diag}(\tb^*)\right]^{-1}M\left[\text{diag}(\tb^*)D^2g(\tb^*)\right]^{-1}\right)
+\label{def::theta}
+\end{equation}
+with matrix $M$ defined in~\eqref{qG}
+and 
+\begin{equation}
+   \Gb_{\gamma} \sim \mathcal{N}_d(\zerob, \Phi)
+\label{def::gamma}
+\end{equation}
+with $\Phi_{ij} = \gamma^2$ for $i, j\in \{1,...,d\}$.
+\end{theorem}
+
+
+\begin{remark}
+{\rm The covariance matrix of $\Gb_{\theta}$ and the cross-covariance matrix of $\Gb_{\theta}$ and $\Gb_{\gamma}$ are, in general, difficult to calculate analytically or unknown. In practice, they can be estimated using resampling techniques. {\color{blue}Note that since the data are assumed to be heavy-tailed, if inference is conducted using bootstrap, one has to exercise caution when selecting the bootstrap sample size to ensure that bootstrap asymptotics work as intended; see \citet{Resnick2007} for a discussion of this issue. In our case, a simulation study showed  that using resampling with the same sample size~$n$ to only estimate the covariance matrices leads to reasonable coverage probabilities of confidence intervals based on the asymptotic normality result above.}}
+\end{remark}
+
+{\color{blue}
+\subsection{Practical implementation guide}\label{sGuide}
+
+The proposed estimator of the conditional mode in~\eqref{eq::est} requires a user to make choices with regards to the sample fraction $\tilde k$ for the Hill estimator of tail index parameter~$\gamma$, sample fraction~$k$ which determines the threshold for the conditional mode estimator itself, as well as for the bandwidth {\color{red} matrix $\Hb$} of the kernel density estimator in~\eqref{KDE}.
+
+One common way to choose $\tilde k$ is via a visual examination of the Hill plot, looking for a region of $\tilde k$ values where estimates $\hat \gamma$ appear to be stable. There have also been proposed a variety of approaches to guide an optimal selection of $\tilde k$. These include, for example,  \citet{DreesKauffman1998}, \citet{Beirlant_etal1999} and \citet{Danielsson_etal2001}. \citet{Huisman_etal2001} propose a modified Hill estimator, which works better in smaller samples and avoids the problem of selecting $\tilde{k}$.
+
+Selecting $k$ is a more challenging problem as even if hypothetically we could find an 'optimal' value of $k$ that minimizes the mean squared error 
+of the conditional mode for one marginal component, it may not lead to optimal values for the other components. Similarly, an optimal choice across all components simultaneously does not guarantee optimality for each individual component. The choice of $k$ evokes the bias-variance tradeoff with smaller values of $k$ leading to smaller bias but larger variance. In practice, one can choose $k$ by considering sensitivity plots of the components of $\widehat\mb(p)$ over a range of $k$ values, and pick a value of $k$ where the estimates are stable.  We illustrate this procedure in the Application (Section~\ref{sec::app_stress}).
+
+{\color{blue} Finally, the kernel bandwidth matrix {\color{red}$\Hb$} can be selected according to the Silverman's rule-of-thumb \citep{Silverman1986}:  
+$$\sqrt{\Hb_{i,i}} = \Big(\dfrac{4}{d+2}\Big)^\frac1{d+4}\ n^{-\frac1{d+4}}\ a,\quad \Hb_{i,j} = 0,\; i\neq j,\qquad i,j\in\{1,\ldots,d\},$$ 
+where $a=\min(\sigma_i,\text{IQR}_i/1.34)$ with $\sigma_i$ and $\text{IQR}_i$ being the standard deviation and interquartile range of the $i$-th component.
+}
+}
+
+\section{Simulation study}
+\label{sec::sim}
+
+We conducted simulation studies to  examine the finite-sample performance of the proposed estimator of the conditional mode in~\eqref{eq::est}. 
+
+{\color{blue}
+\subsection{Univariate setting}
+
+We first consider a setting where $(X,Y)$ is a bivariate random vector, so that the conditional mode in~\eqref{eq::argmax_p} is a scalar. We draw 500 random samples of size $n=3000$ from four bivariate centred t distributions with correlation coefficient $\rho=0.7$ and degrees of freedom $\nu\in\{2,3,4,5\}$. The proposed EVT estimator is compared against the kernel mode estimator (KME) based on the subsample $\{X_i:\ Y_i\ge \widehat U_Y(1/p),\ i=1,\ldots,n\}$ with $\widehat U_Y(1/p)$ obtained using the empirical quantile. We set a moderately extreme value of $p=30/3000=0.01$ so the KME can produce reasonable estimates. In order to avoid selecting the sample fraction $\tilde{k}$ in each simulation run to estimate tail index $\gamma$ using the Hill estimator in~\eqref{eq::hill}, we adopt here the modified Hill estimator proposed in \citet{Huisman_etal2001}.
+
+Figure~\ref{fig:point_est_d2} presents results of point estimation, including relative empirical squared bias, variance and mean squared error (MSE) of the conditional mode estimators  as a function of relative sample fraction~$k/n$. Each row of plots corresponds to different values of parameter~$\nu\in\{2,3,4,5\}$, starting with $\nu=2$ in the top row and up to $\nu=5$ in the bottom row. The EVT estimator is influenced by the choice of $k$ in the usual way for extreme value methods evoking a bias-variance trade-off: larger values of $k$ lead to increased bias but smaller variance, resulting in a smile-shaped MSE that in this simulation set-up tends to be stable in the range $k/n\in [0.04,0.06]$.
+
+When comparing the EVT estimator to the KME, we see a substantial reduction in variance. The bias comparisons, however, depend on the value of $\nu$. In the heaviest-tailed case ($\nu=2$), the bias (in absolute value) of the EVT estimator is lower than that of the KME for the entire range of considered $k/n$ values. For the other three values of $\nu$, the bias of the EVT estimator is comparable to the KME when $k/n<0.05$ but becomes larger when $k/n$ exceeds 0.05. The need for smaller $k$ values in these cases can be related to the properties of the Student t distribution for which the second-order parameter in Condition~6 is $\rho=-2/\nu$. Values of $\rho>-1$ (or $\nu>2$ here) are known to lead to slower convergence. We remark that overall the EVT estimator possesses a reduced MSE relative to the KME over most of the considered range of $k/n$ values. 
+
+Finally, we look at the empirical coverage probabilities of the confidence intervals for the conditional mode based on the asymptotic normality result in Theorem~\ref{theorem::asymp}. As remarked earlier, due to lack of an explicit form for the asymptotic covariance matrix (or variance in the univariate setting), we resort to resampling.  Figure~\ref{fig:coverage} shows the coverage probabilities for approximate 95\% confidence intervals based on 200 resamples of size $n_{boot}=n=3000$ as a function of $k/n$. The coverage is close to the nominal level over a range of smaller values of $k/n$, but eventually begins to drop. A suitable range of $k/n$ values becomes shorter for larger values of $\gamma$, which can be attributed to the bias behaviour of the EVT estimator. 
+
+}
+
+\begin{figure}[h]
+\centering
+\includegraphics[scale=0.6]{msRST_simplot/plot_sim_d2_coverage.pdf}
+\caption{Empirical coverage probabilities of approximate 95\% confidence intervals for conditional mode $m(p)$ with $p=0.01$ as a function of~$k/n$ in the simulation study based on 500 replications of random samples of size $n=3000$ from centred bivariate t distributions with correlation $\rho=0.7$ and degrees of freedom $\nu$. The asymptotic variance is estimated via the bootstrap based on $200$~resamples. Horizontal dotted lines indicate the nominal level of 0.95.}
+\label{fig:coverage}
+\end{figure}
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[scale=0.5]{msRST_simplot/plot_sim_d2_m_hat_rel.pdf}
+\caption{Relative values of the empirical squared bias, variance and MSE of the conditional mode estimators (dotted curves for the EVT estimator and dashed lines for the kernel mode estimator) with $p=0.01$ as a function of~$k/n$ in the simulation study based on 500 replications of random samples of size $n=3000$ from centred bivariate t distributions with correlation $\rho=0.7$ and degrees of freedom $\nu\in\{2,3,4,5\}$; each row corresponds to a different value of $\nu$ (top row: $\nu=2$, bottom row: $\nu=5$). } 
+\label{fig:point_est_d2}
+\end{figure}
+
+
+
+
+\clearpage
+\subsection{Multivariate setting}
+
+We next consider a multivariate setting with the following two probability distributions, both multivariate regularly varying but with different dependence structures and asymmetry properties, used to generate random samples:
+
+\begin{itemize}
+
+\item  multivariate t distribution (\citet{Fang_etal1990}) on $\rbb^4$ with mean vector $\mub = \zerob$, degrees of freedom parameter $\nu = 4$ and scale matrix $\Sigma$, where we set $$\Sigma = \left(\begin{matrix}
+   1 & 0.5 & 0.5 & 0.5 \\
+   0.5 & 1 & 0.5 & 0.3 \\
+   0.5 & 0.5 & 1 & 0.2 \\
+   0.5 & 0.3 & 0.2 & 1 \\
+   \end{matrix} \right);$$
+
+\item multivariate skew-t distribution (\citet{AzzaliniCapitanio2003}) on $\rbb^4$ with location parameter $\zerob$, degrees of freedom parameter $\nu = 4$, shape parameter $\alb = (1,3,-1,0)^\top $ and scale matrix $\Omega$ with $$\Omega = \left(\begin{matrix}
+   1 & 0 & 0 & 0.5 \\
+   0 & 1 & 0 & 0.6 \\
+   0 & 0 & 1 & 0.6 \\
+   0.5 & 0.6 & 0.6 & 1 \\
+   \end{matrix} \right).$$
+
+\end{itemize} 
+
+For each setting, we generate 1000 random samples of size $n=3000$. We consider two probability levels for the conditioning event: $p\in \{3/3000, 1/3000\}$.  As in the univariate setting above, the tail index is estimated using the modified Hill estimator of \citet{Huisman_etal2001} to avoid selection of~$\tilde k$ in each simulation run.
+To select sample fraction~$k$ in the estimator of the conditional mode~\eqref{eq::est}, we have explored the behaviour of the bias and MSE of the marginal components of $\widehat{\mb}(p)$ as a function of $k$, which suggested $k=150$ as a reasonable choice. 
+
+Figures~\ref{fig:t_d4} and~\ref{fig:st_d4} display sampling densities of the univariate components of the conditional mode over 1000 replications under the two data generating processes. All of the sampling densities are roughly centred over the true values of the conditional mode marginal components. This is further supported by small relative biases reported in Table~\ref{tab:sim_d4}. While there is little pattern in the behaviour of both relative bias and standard deviation (SD) across values of probability level $p$ and marginal components, the relative MSE tends to increase for smaller (more extreme) values of~$p$. This is mostly driven by increases in variability of the estimates as the conditioning event becomes more extreme. Overall, we observe better performance (in terms of the relative MSE) for components which have stronger dependence with the conditioning variable, the first component under the multivariate t distribution and the second and third components under the multivariate skew-t distribution. 
+
+In Supplementary Material Section~\ref{appen::RST_sim}, we include results of additional simulations carried out in the setting where conditioning variable $Y$ is a function of the components of random vector $\Xb$. This corresponds to the set-up of what is known in finance as reverse stress testing for risk factors of financial portfolios. We consider this application in the next section providing an illustration of practical utility of the proposed estimator of the conditional mode.
+
+\begin{figure}[h]
+\centering
+\subfigure[$p = 3/3000$] {\includegraphics[scale=0.4]{msRST_simplot/t_d4_m.pdf}}
+\subfigure[$p = 1/3000$] 
+{\includegraphics[scale=0.4]{msRST_simplot/t_d4_s.pdf}}
+\caption{Sampling densities for the three components of conditional mode $\mb(p)$ over 1000 replications based on random samples of size $n=3000$  simulated from a 4-dimensional t distribution. The vertical lines represent true values of the mode components.}
+\label{fig:t_d4}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\subfigure[$p = 3/3000$] {\includegraphics[scale=0.4]{msRST_simplot/st_d4_m.pdf}}
+\subfigure[$p = 1/3000$] 
+{\includegraphics[scale=0.4]{msRST_simplot/st_d4_s.pdf}}
+\caption{Sampling densities for the three components of conditional mode $\mb(p)$ over 1000 replications based on random samples of size $n=3000$  simulated from a 4-dimensional skew-t distribution. The vertical lines represent true values of the mode components.}
+\label{fig:st_d4}
+\end{figure}
+
+
+\begin{table}[h]
+\centering
+\caption{Summary of the simulation results for the EVT mode-based estimator of conditional mode ${\mb}(p)$ in~\eqref{eq::est} for random samples of size $n=3000$ simulated from multivariate t and skew-t distributions on~$\rbb^4$. }
+\begin{tabular}{ccccccccccccc}
+%\hline
+\toprule
+             & \multicolumn{3}{c}{True values} & \multicolumn{3}{c}{Relative bias} & \multicolumn{3}{c}{Relative SD} & \multicolumn{3}{c}{Relative MSE} \\ \hline
+     $p$        & ${m}_1$     & ${m}_2$     & ${m}_3$     & $\widehat{m}_1$     & $\widehat{m}_2$    & $\widehat{m}_3$     & $\widehat{m}_1$    & $\widehat{m}_2$   & $\widehat{m}_3$    & $\widehat{m}_1$     & $\widehat{m}_2$     & $\widehat{m}_3$    \\  \midrule
+             & \multicolumn{12}{c}{\underline{4-dimensional t distribution}}                                                                                        \\
+$3/3000$ & 4.05   & 2.43   & 1.62   & -0.049 & -0.049 & -0.031 & 0.215 & 0.399 & 0.599 & 0.049 & 0.161 & 0.354 \\
+$1/3000$ & 5.39   & 3.23   & 2.15   & -0.030 & -0.046 & -0.037 & 0.237 & 0.418 & 0.609 & 0.057 & 0.176 & 0.372  \\ \midrule
+             & \multicolumn{12}{c}{\underline{4-dimensional skew-t distribution}}                                                                                       \\
+$3/3000$ & 4.44   & 5.33   & 5.31   & -0.007 & 0.034 & -0.049 & 0.218 & 0.169 & 0.175 & 0.047 & 0.029 & 0.033  \\
+$1/3000$ & 5.89   & 7.08   & 7.06   & 0.012 & 0.059 & -0.031 & 0.226 & 0.182 & 0.186 & 0.051 & 0.037 & 0.035 \\ \bottomrule
+\end{tabular}
+\label{tab:sim_d4}
+\end{table}
+
+\clearpage
+
+\section{Application}
+\label{sec::app}
+
+Reverse stress testing (RST) has gained importance in financial risk management in the aftermath of the global financial crisis of 2007-2009 (see, e.g., \citet{Basel2009}, \citet{Committee2009} and \citet{FSA2009}). The aim of RST is to identify scenarios for risk factor changes that lead to a specified adverse portfolio outcome, typically a portfolio loss in excess of a high threshold. We will refer to these scenarios as stress scenarios. Financial institutions can use stress scenarios to identify their vulnerabilities to various investment strategies and thus mitigate their risk. 
+
+In the context of reverse stress testing, let $\Xb$ be a $d$-dimensional random vector representing risk factor changes, a set of variables that directly influence the value of a given portfolio (e.g., daily changes in stock prices for a portfolio comprising these stocks). Let $L = \LC(\Xb)$ denote the corresponding portfolio loss for some real-valued function $\LC$ on $\rbb^d$, and assume existence of the conditional density of $\Xb$ given $L\geq \ell$, denoted as $f(\cdot | L\geq \ell)$. A commonly used form of function $\LC$ is a linear function: $\LC(\xb) = \wb^\top\xb$, where $\wb\in\rbb^d$ denotes portfolio weights. Further examples of function~$\LC$ for stock and bond portfolios can be found in~\citet{McNeil_etal2005} (Chapter 2.1.3). It should be noted, however, that in practice function~$\LC$ may not always be available in an explicit form but rather can only be evaluated numerically using financial institutions' internal valuation models.
+
+\citet{Glasserman_etal2015} study the problem of reverse stress testing and define what they call the most likely scenario for a threshold $\ell$ as 
+$$\widetilde\mb(\ell) = \argmax_{\xb \in \rbb^d} f(\xb|L\geq \ell).$$
+This is analogous to the conditional mode in~\eqref{eq::argmax_l} with random component $Y$ replaced by the portfolio loss $L = \LC(\Xb)$. Assuming that random vector $\Xb$ is elliptically distributed and $L$ is a linear function of~$\Xb$, \citet{Glasserman_etal2015} derive an asymptotic  scaling factor which allows to connect $\widetilde\mb(\ell)$ and the conditional expectation of $\Xb$ given $L\ge\ell$, $\mub(\ell) = \ebb(\Xb|L\geq \ell)$. The conditional expectation is estimated empirically by the sample conditional expectation. This estimator may not perform well when the number of observations for which the portfolio loss exceeds threshold $\ell$ is not sufficiently large to reliably estimate $\mub(\ell)$, or when the assumptions of elliptical distribution for $\Xb$ and linearity for $L$ do not hold, which would lead to inaccuracy in the scaling factor. Note that this estimator cannot be applied in situations where $L$ is not a deterministic function of $\Xb$, as was the setting of the simulation study in Section~\ref{sec::sim}.
+
+
+The proposed estimator of the conditional mode in~\eqref{eq::est} provides an alternative solution to the problem of reverse stress testing. 
+By assuming that the vector of risk factor changes $\Xb$ is multivariate regularly varying and portfolio function $\LC$ is homogeneous of order one, 
+Corollary~\ref{coro:MRV_joint} below guarantees convergence in~\eqref{eq::con_p} for random vector $(\Xb, L)$. If, furthermore, the assumptions in Proposition~\ref{key_prop}(b) are satisfied, stress scenario $\mb(p)$ can be estimated using the estimator of the conditional mode in~\eqref{eq::est}.
+
+\begin{corollary}
+\label{coro:MRV_joint}
+Let $\Xb\in\rbb^d$ be a random vector that is multivariate regularly varying with index $1/\gamma > 0$ and $L = \LC(\Xb)$ for some continuous function $g:\rbb^d\to \mathbf{E}$ with $\mathbf{E}\subseteq\rbb$. Let $U_L$ denote the upper quantile function of $L$. Assume that $\LC$ is (positively) homogeneous of order 1 and $\LC(\zerob) = 0$. Then the following statements hold:
+\begin{enumerate}[label=(\alph*)]
+    \item random variable $L$ is regularly varying with index $1/\gamma$;
+    \item there exists a multivariate cdf $G$ on $\rbb^d$ such that
+    $$\pbb\left(\frac{X_1}{U_L(1/p)}\leq z_1,...,\frac{X_d}{U_L(1/p)}\leq z_d\Big|L \geq U_L(1/p)\right)\to G(z_1,...,z_d),\quad p\to 0.$$
+\end{enumerate}
+\end{corollary}
+The proof is given in Supplementary Material, Section~\ref{proof::cor_appl}.
+
+An additional simulation study involving several probability models for $\Xb$ is conducted to examine the performance of the proposed estimator in settings where $L=\LC(\Xb)$. The loss is set to be a linear function $L = \wb^\top \Xb$ for a vector of portfolio weights~$\wb$. The proposed methodology is compared with the method in \citet{Glasserman_etal2015}, which we refer to as the GKK method. The details of the simulation settings and results are given in Supplementary Material, Section~\ref{appen::RST_sim}. We found that the proposed estimator shows a better performance than the GKK method with a lower variance when the value of probability level $p$ is small and lower bias when the assumption of an elliptical distribution for risk factor changes is not fulfilled.
+
+In the remainder of this section, we apply the proposed stress scenario estimation method to a real life financial portfolio. 
+
+
+\subsection{Data description}
+
+
+We analyze a real life portfolio of currencies, which includes Canadian dollar (CAD), British pound (GBP), Australian dollar (AUD) and Hong Kong dollar (HKD). The data, spanning the period from August 1, 2008 to June 29, 2020, {\color{blue}consisting
+of 3078 daily observations}, has been provided by a bank and portfolio values were computed using the bank's internal valuation model. For modelling purposes, in risk management literature, it is typical to consider day-to-day changes in the portfolio value, or what is known as the profit-and-loss random variable. Let $V_t$ denote the portfolio value at time $t$. Since our interest is in large losses, we define the (daily) loss random variable at time $t$ as 
+$$L_t=-(V_t-V_{t-1}),\qquad t\in\mathbb{Z},$$ 
+and focus on its upper tail. For risk factor changes, we consider daily relative changes in exchange rates, denoted by $\Xb_t=(X_{t,1},...,X_{t,d})$ at time $t$, where $d$ is the number of currencies in the portfolio. The values of portfolio losses were scaled in order to anonymize the data. The scatter plots between (scaled) portfolio daily losses and risk factor changes for each currency are given in Figure~\ref{fig:scatter_org}. As can be seen from these plots, portfolio losses exhibit very different strength of dependence with each of the four currencies. There is an extremely strong (negative) linear association with the CAD exchange rates (Kendall's tau of $-0.96$), whereas changes in HKD display essentially no association (Kendall's tau of $-0.10$). Kendall's tau estimates are $-0.30$ and $-0.48$ for GBP and AUD currencies, respectively. Due to negative association of risk factor changes with portfolio losses, we re-orient the data on risk factor changes by multiplying their values by $-1$ so that stress scenarios fall into the upper joint tails to align the problem with the earlier methodology.
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[scale=0.4]{msRST_dataplot/scatter_A_org.pdf}
+\caption{Scatter plots of (scaled) portfolio daily losses against relative daily changes in exchange rates for the four currencies.}
+\label{fig:scatter_org}
+\end{figure}
+
+
+\subsection{Assessment of model assumptions}
+
+Before applying the proposed methodology to estimate stress scenarios for the given portfolio of currencies, we assess validity of the underlying model assumptions.
+
+The main premise of our methodology is that the data come from a probability distribution that is multivariate regularly varying. To  validate this key  assumption, we used the combined test proposed in \citet{Einmahl_etal2021}. The test involves two steps. The first step is to test that the radial component (radius) is regularly varying and the second step tests constancy of the extreme indices of the radii across different directions. At significance level $\alpha = 5\%$, the null hypothesis of multivariate regular variation is rejected if the hypothesis in either of the two steps is rejected at level $1-\sqrt{1-\alpha}\approx 2.5\%$. Neither of the hypotheses are rejected for our data. In the first step, using the test of regular variation proposed in \citet{HuslerLi2006}, we obtained the test statistic value of 1.39 against the critical value of 1.79. In the second step, the p-value is 0.23 based on the asymptotic chi-square distribution.
+
+A further condition stemming from Proposition~\ref{key_prop} is that risk factor changes are (upper) tail dependent with portfolio losses. Visually, tail dependence, a tendency for extremes in several variables to occur simultaneously, is best assessed for data transformed to light-tailed marginals. Figure~\ref{fig:scatter_ns} shows scatter plots of the normal scores for the re-oriented risk factor changes against portfolio losses. There is clear evidence of jointly large values for the three of the four currencies, namely, CAD, GBP and AUD. However, as expected from the earlier analysis, the assumption of tail dependence is unreasonable in the case of HKD. This is further supported by values of the estimates of the upper tail dependence coefficient $\lambda$ in~\eqref{qTDC} reported in Table~\ref{tab:tau_lambda_est} based on the tail-weighted estimator of \citet{Lee_etal2018}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[scale=0.45]{msRST_dataplot/scatter_A_ns.pdf}
+\caption{Scatter plots of normal scores of portfolio daily losses against relative daily changes in exchange rates for the four currencies.}
+\label{fig:scatter_ns}
+\end{figure}
+
+\begin{table}[h]
+\centering
+
+\caption{Estimates of the upper tail dependence coefficient ($\hat{\lambda}$) with standard errors given in parentheses. }
+\begin{tabular}{ccccc}
+\hline
+                     & CAD           & GBP           & AUD           & HKD                \\ \hline
+ $\hat{\lambda}$ (SE) & 0.849 (0.036) & 0.264 (0.038) & 0.413 (0.038) & 0.000 (0.023) \\ \hline
+\end{tabular}
+\label{tab:tau_lambda_est}
+\end{table}
+
+While the proposed methodology is not designed to work in situations where at least some of the risk factors are tail independent with portfolio losses, for the considered portfolio, the risk factor based on HKD appears to be essentially independent of portfolio losses. In such circumstances, it seems natural to simply exclude it from the joint stress scenario estimation and issue its marginal mode as the most likely/stress scenario. From additional simulations that explored effects of removing weakly dependent risk factors from the joint estimation {\color{blue}(see Supplementary Material, Section~\ref{supp::weakly_dep_analysis} for details)}, we found that there is little impact on stress scenario estimates of the remaining (tail dependent) risk factors with marginal estimates of stress scenarios for weakly dependent risk factors, showing both lower bias and variance. Another consequence of this hybrid approach is reduction in dimensionality of the reverse stress testing problem which alleviates the computational complexity of multivariate kernel mode estimation.
+
+
+\subsection{Stress scenarios estimation}
+\label{sec::app_stress}
+In this section we present results of stress scenario estimation using the proposed estimator of the conditional mode in~\eqref{eq::est}. We discuss how the asymptotic results of Section~\ref{sec::asym} could be utilized to construct approximate confidence regions as well as look at the obtained stress scenario estimates from the practical point of view. 
+
+To evaluate the estimator in~\eqref{eq::est}, one has to select two sample fraction parameters $\tilde k$ and $k$. Based on the Hill plot, we chose $\tilde k = 100$ for the tail index estimation; this also results in a value close to the estimate of $\gamma$ under the modified Hill estimator of \citet{Huisman_etal2001}. To select $k$ we conducted a sensitivity analysis of estimates $\widehat{\mb}(p)$ over a range of values of $k$. While naturally the choice of $k$ evokes a bias-variance trade-off, we selected $k=350$ based on the range where stress scenario estimates show stability for the three risk factors; {\color{blue}see Figure~\ref{fig:est_vs_k}.}
+
+\begin{figure}[h]
+\centering
+\includegraphics[scale=0.6]{msRST_dataplot/k_A_org.pdf}
+\caption{Stress scenario estimates for $p= 0.001$ as a function of $k$}
+\label{fig:est_vs_k}
+\end{figure}
+
+
+Table~\ref{tab:est_p_ind} gives the point estimates of stress scenarios $\mb(p)$ for different values of $p$; these values are back-transformed to align with the original data. Due to monotonicity of the relationship between risk factor changes and portfolio losses, increasing the ``stress level" (i.e., taking smaller values of $p$) leads to progressively more extreme values of stress scenarios. Note that here we are treating HKD as an independent factor and the stress scenario values correspond to marginal (unconditional) mode estimates and hence are unaffected by values of $p$. 
+
+
+\begin{table}[ht]
+\centering
+\caption{Stress scenario estimates at different probability levels $p$ for the financial portfolio of currencies. The risk factor based on HKD is excluded from the joint estimation due to its statistical independence from the portfolio losses. The scenarios for HKD are determined using the marginal kernel mode estimation and hence are not influenced by the value of $p$.}
+\begin{tabular}{c|cccc}
+\hline
+$p$  & CAD    & GBP    & AUD    & HKD ($\times 10^{-7}$)   \\ \hline
+0.010  & -0.0148 & -0.0065 & -0.0120 & 5.1420 \\
+0.009 & -0.0152 & -0.0067 & -0.0124 & 5.1420 \\
+0.008 & -0.0157 & -0.0069 & -0.0128 & 5.1420 \\
+0.007 & -0.0163 & -0.0072 & -0.0133 & 5.1420 \\
+0.006 & -0.0171 & -0.0075 & -0.0139 & 5.1420 \\
+0.005 & -0.0180 & -0.0079 & -0.0146 & 5.1420 \\
+0.004 & -0.0191 & -0.0084 & -0.0156 & 5.1420 \\
+0.003 & -0.0207 & -0.0091 & -0.0169 & 5.1420 \\
+0.002 & -0.0232 & -0.0102 & -0.0189 & 5.1420 \\
+0.001 & -0.0282 & -0.0125 & -0.0230 & 5.1420 \\ \hline
+\end{tabular}
+\label{tab:est_p_ind}
+\end{table}
+
+
+
+Estimation uncertainty of the proposed EVT estimator can be quantified using the asymptotic normality result from Theorem~\ref{theorem::asymp}. In particular, Theorem~\ref{theorem::asymp} indicates that $\widehat{\mb}(p) - \mb(p)$ is asymptotically normally distributed with mean $\zerob$ and an unknown covariance matrix $\Sigma$. This unknown covariance matrix can be estimated with a resampling scheme. The resulting $(1-\beta)100\%$ confidence region for $\mb(p)$ is given by
+\begin{equation}
+  C_{1-\beta} = \left\{\mb(p)\in\rbb^d: \big(\widehat{\mb}(p) - \mb(p)\big)^\top \hat{\Sigma}^{-1}\big(\widehat{\mb}(p) - \mb(p)\big)\leq c_{\beta}\right\}, 
+  \label{eq::evt_cr}
+\end{equation}
+where $c_{\beta}$ is the $(1-\beta)$-quantile of $\chi^2_d$ distribution and $d$ is the dimension of $\mb(p)$. Figures~\ref{fig:cr_ACMIPO_removing} illustrates the approximate 95\% confidence regions for each pair of risk factor changes at stress scenario levels $p\in\{ 0.01, 0.005,0.001\}$. The covariance matrix $\Sigma$ was estimated using 1000  block bootstrap resamples. We adopted the bootstrap algorithm proposed in~\citet{PolitisRomano1994}, where the block sizes are randomly generated from a geometric distribution. As expected, the confidence regions become larger as the stress level $p$ decreases and stress scenarios move towards the edge of the data cloud. 
+The standard errors for the HKD risk factor are much smaller than those of the other risk factors involved in the joint stress scenario estimation, making the confidence regions involving HKD appear compressed. 
+
+
+\begin{figure}[ht]
+\centering
+\subfigure{\includegraphics[scale=0.28]{msRST_dataplot/removing_cr_A_12.pdf}}
+\subfigure{\includegraphics[scale=0.28]{msRST_dataplot/removing_cr_A_13.pdf}}
+\subfigure{\includegraphics[scale=0.28]{msRST_dataplot/removing_cr_A_14.pdf}}
+\subfigure{\includegraphics[scale=0.28]{msRST_dataplot/removing_cr_A_23.pdf}}
+\subfigure{\includegraphics[scale=0.28]{msRST_dataplot/removing_cr_A_24.pdf}}
+\subfigure{\includegraphics[scale=0.28]{msRST_dataplot/removing_cr_A_34.pdf}}
+\caption{Pair-wise scatter plots of risk factor changes for the four currencies in the portfolio along with stress scenario estimates at three different stress levels $p$ and approximate 95\% confidence regions displayed using dashed lines for $p=0.01$, solid lines for $p=0.005$ and dotted lines for $p=0.005$.}
+\label{fig:cr_ACMIPO_removing}
+\end{figure}
+
+
+Based on the criteria set by the regulatory bodies of financial institutions, stress scenarios need to be extreme yet plausible. Visualizations in Figure~\ref{fig:cr_ACMIPO_removing} demonstrate plausibility of the estimated scenarios as they are clearly positioned within the data clouds. However, the estimation procedure by its nature does not guarantee that the portfolio loss at the estimated stress scenario is at or above the pre-specified threshold. Since the portfolio function $\LC$ is unknown in this application, we estimate its value. 
+
+
+A simple non-parametric way to estimate $\LC\big(\widehat{\mb}(p)\big)$ is via an interpolation using a sub-sample consisting of observations closest to the estimated stress scenario. As a distance measure, we use the weighted Euclidean distance given by $d_{E}(\xb,\yb) = \sqrt{\sum_{j=1}^d w_j (x_j - y_j)^2}$ for some points $\xb,\yb\in\rbb^d$ and weights $w_j$ ($j=1,\ldots,d$). For a sample $\big\{(\Xb_i,L_i): i = 1,...,n\big\}$ of copies of random vector $(\Xb,L)$, let $I_r$ denote the index set of $r$ observations with the smallest weighted Euclidean distance between $\Xb_i$ and $\widehat{\mb}(p)$ for $i=1,\ldots,n$, where the weights $w_j$ are set to the sample Kendall's tau correlation coefficients between the $j^{th}$ component of $\Xb$ and $L$ ($j=1,\ldots,d$). This choice of weights gives greater influence to those risk factors that have stronger dependence with portfolio losses. For simplicity of notation, write $d_i := d_E(\Xb_i, \widehat{\mb}(p))$, $i=1,\ldots,n$. If no observation in the sample coincides with $\widehat{\mb}(p)$, then we estimate the portfolio loss at the stress scenario by: 
+$$\widehat{\LC}\Big(\widehat{\mb}(p)\Big) = \dfrac1{\sum_{s\in I_r} d_s^{-q}} \sum_{i \in I_r} d_i^{-q}L_i$$
+for some $q>0$. Larger values of $q$ assign greater weight to the points $\Xb_i$ that are closest to $\widehat{\mb}(p)$. For illustration we take $r = 5$ and $q = 4$.
+
+
+The interpolation method above is expected to work only when there are several closely located observations in the neighbourhood of the estimated stress scenario. When the stress probability level $p$ is very small, the estimated stress scenario $\widehat{\mb}(p)$ is likely to be positioned at or beyond the edge of the data cloud, in which case the interpolation method will not be reliable. In such situations, a regression model between the portfolio loss and risk factor changes can be developed. 
+
+
+Figure~\ref{fig:pred_L_ACMIPO} illustrates estimated portfolio losses at stress scenario estimates for two probability levels $p$. For $p=0.01$, we used the interpolation method above, while for $p=0.001$, a linear regression model was deployed. These estimates are compared to the pre-specified thresholds for the portfolio loss in the definition of stress scenarios. As in our modeling framework the threshold is quantified by the probability level $p$ and set to the $(1-p)$-quantile of portfolio loss random variable $L$, we specify the thresholds using the peaks-over-threshold (POT) method for high quantile estimation (e.g., \citet{McNeil_etal2005}). The results show that the selected stress scenarios lie just above the desired thresholds, thus validating their severity at the set probability level. 
+
+
+\begin{figure}[h]
+\centering
+\subfigure{\includegraphics[scale=0.35]{msRST_dataplot/pred_L_A_cad.pdf}}
+\subfigure{\includegraphics[scale=0.35]{msRST_dataplot/pred_L_A_gbp.pdf}}
+\subfigure{\includegraphics[scale=0.35]{msRST_dataplot/pred_L_A_aud.pdf}}
+\subfigure{\includegraphics[scale=0.35]{msRST_dataplot/pred_L_A_hkd.pdf}}
+\caption{Scatter plots of risk factor changes against portfolio losses overlaid with stress scenario estimates and the estimates of corresponding portfolio losses. The solid and dashed lines indicate the POT estimates of, respectively, 0.99- and 0.999-quantiles of portfolio losses. The pink and blue shaded bands are the 95\% confidence intervals (based on block bootstrap resampling) for the 0.99 and 0.999-quantiles of portfolio losses.}
+\label{fig:pred_L_ACMIPO}
+\end{figure}
+
+
+\section{Discussion}
+\label{sec::conclu}
+
+The paper develops an EVT-based method for estimating the mode of the conditional distribution given that one of the components of a multivariate regularly varying random vector exceeds a high threshold. The method is applied to estimation of stress scenarios in the context of reverse stress testing in finance. The idea of the methodology is to use an extrapolation of a conditional mode at a sub-extreme level of the threshold with the conditioning event being $Y\geq U_Y(n/k)$ to a conditional mode or stress scenario at an extreme threshold with the conditioning event $Y\geq U_Y(1/p)$ for probability level $p$ close to zero. The main advantage of this approach is that it allows to conduct estimation of stress scenarios even when there are few or even no observations satisfying the conditioning event without imposing strong parametric assumptions on the underlying distribution. The proposed estimator is validated both theoretically, as it is shown to be consistent and asymptotically normal, and in finite sample situations demonstrating a good performance on the basis of simulation studies and producing well-calibrated results in the real data empirical analysis.
+
+The asymptotic behaviour of the proposed stress scenario estimator in~\eqref{eq::est} is established assuming that the observations are i.i.d. However, the results may be extended to allow for weak temporal dependence. The proposed estimator is built upon the kernel mode estimator and the extrapolation factor involving the Hill estimator of the tail index. \citet{HwangShin2016} study kernel mode estimation for $\psi$-weakly dependent processes with \citet{Nze_etal2002} arguing that $\psi$-weakly dependent processes include most classes of stationary processes. Consistency and asymptotic normality of the Hill estimator for weakly dependent data have been established (see, e.g., \citet{Hsing1991}, \citet{Resnick1998}, \citet{Drees2000}) by assuming the $\beta$-mixing conditions. In financial applications, historical portfolio losses tend to be modelled using GARCH processes, which are $\psi$-weakly dependent (\citet{NzeDoukhan2004}) and $\beta$-mixing under some mild conditions (\citet{CarrascoChen2002}).
+
+There remain several areas that would warrant further study to broaden applicability of the proposed stress scenario estimation methodology in practice. The use of the kernel mode estimator of~\citet{MokkademPelletier2003} to estimate $\mb(k/n)$ would present numerical challenges for financial portfolios whose value is determined by a large number $d$ of risk factors. {\color{blue} We note that the computational burden of the multivariate kernel mode estimation increases fast with the dimension~$d$.  Each multivariate kernel density evaluation requires $\mathcal{O}(kd)$ operations, and the optimization procedure (we used the Nelder-Mead method) involves repeated evaluations of the density which also grow with $d$.} In such situations, a more computationally efficient approach for mode estimation that scales well with dimension would be beneficial. Alternatively, one can consider dimension reduction techniques or utilizing conditional independence.  
+
+High dimensional portfolios are also more likely to lead to model misspecification, as the assumption of multivariate regular variation and tail dependence may not be reasonable across many risk factors. {\color{blue}Multivariate regular variation necessitates the tails of the marginal components to decay at the same rate. In order to relax this assumption, one may consider separating the behaviour of the marginals from that of the tail dependence structure. A common approach in multivariate extreme value theory to characterizing and modelling of tail dependence is via the (stable) tail dependence function, also known as the tail copula, which for a $(d+1)$-dimensional random vector $(\Xb,Y)$ is defined as the limit
+$$R(z_1,\ldots,z_d,y):=\lim_{p\downarrow 0}\dfrac1{p} \pbb(X_1>F_1^{-1}(1-pz_1),\ldots,X_d>F_d^{-1}(1-pz_d), Y>F_Y^{-1}(1-py))$$
+for $(z_1,\ldots,z_d,y)\in[0,\infty)^{(d+1)}$. Note that multivariate regular variation implies existence of the tail dependence function \citep{Resnick2007}. The limit above would justify the following approximation:
+$$\pbb(X_1>F_1^{-1}(1-pz_1),\ldots,X_d>F_d^{-1}(1-pz_d)\mid Y>F_Y^{-1}(1-p)))\approx R(z_1,\ldots,z_d,1)$$
+for $p$ close to zero, from which under suitable regularity conditions one can obtain an approximation for the conditional density of $\Xb$ given that $Y$ exceeds a large threshold:
+$$f(\xb\mid Y > U_Y(1/p))\approx  \prod_{i=1}^d \dfrac{f_i(x_i)}{p}\ (-1)^d\ \partial_{1,\ldots,d} R\Big(\dfrac{1-F_1(x_1)}{p},\ldots,\dfrac{1-F_d(x_d)}{p},1\Big),$$ 
+provided $\xb$ lies in a joint tail region. This approximation shows how one can separate modelling of the marginal extremes from extremal dependence. As the expression involves derivatives of $R$, parametric models for the tail dependence function may be considered, although flexibility of this approach would be restricted by the availability of a limited number of such models for $d>2$ and naturally come with increased model risk.
+}
+
+{\color{blue} We now turn to the requirement of tail dependence. The exploratory analysis of the dataset used in the application with one risk factor showing very little association with portfolio losses suggested a hybrid approach of treating that risk factor separately and estimating associated stress scenarios via the marginal mode. This approach has been assessed through a simulation study reported in Section~\ref{supp::weakly_dep_analysis} of the Supplementary Material. The results showed that the strategy is indeed viable in cases of very weak dependence between a risk factor and portfolio losses, but its efficacy diminishes with increases in the strength of (tail) dependence and decreases in risk level $p$ corresponding to more extreme conditioning events. A future line of research would call for a more flexible probabilistic framework that allows for a wider range of tail dependence structures. This may include the use of conditional extreme value models pioneered by \citet{HeffernanTawn2004}, or extreme value models that span tail dependence and tail independence (e.g., \citet{Wadsworth_etal2017}). From the applied perspective, risk factors exhibiting strongest dependence with portfolio losses are the main drivers of the portfolio risk and arguably are of the main concern. Nevertheless, one would like to strive for accuracy in estimation for all components and this would require further extensions of the existing work in settings where mixed extremal dependence structures arise.   
+}
+
+\section*{Supplementary Material}
+In the Supplementary Material, Section~\ref{appen::proofs} provides proofs to the lemmas and theorems illustrated in Section~\ref{sec::asym}. Section~\ref{appen::RST_sim} reports results of a simulation study conducted to investigate the finite sample performance of the proposed conditional mode estimator in \eqref{eq::est} in estimating stress scenarios in the context of reverse stress testing. {\color{blue}Section~\ref{suppl:hybrid_approach} provides results of a simulation study on the performance of the hybrid approach to stress scenario estimation when some of the risk factors have weak association with portfolio losses.}
+ 
+
+%\section*{Acknowledgements} We are grateful to the two reviewers and the Associate Editor for providing constructive feedback and valuable comments. The authors acknowledge financial support of the Natural Sciences and Engineering Research Council of Canada and the UBC-Scotiabank Risk Analytics Initiative. 
+
+
+\printbibliography[title={References}] % Prints only citations from this refsection
+\end{refsection}
+%\bibliographystyle{plainnat} 
+%\bibliography{biblio_main}{}
+
+% main bibliography
+%\bibliography{biblio}
+%\bibliographystyle{plainnat}
+
+\clearpage
+%\begin{bibunit}[plain]
+\include{msRST_supp}
+%\end{bibunit}
+
+% Supplementary bibliography
+%\bibliographysupp{biblio}
+%\bibliographystylesupp{plain}
+
+
+\end{document}

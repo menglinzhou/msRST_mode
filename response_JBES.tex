@@ -36,7 +36,7 @@
 
 \noindent\textbf{Manuscript number:} JBES-RA-2025-0201\\
 \textbf{Title:} Multivariate conditional density mode estimation when the conditioning event is extreme\\
-\textbf{Authors:} Natalia Nolde and Menglin Zhou
+%\textbf{Authors:} Natalia Nolde and Menglin Zhou
 \begin{center}
 {\Large \textbf{Response to Reviewers}}
 \end{center}
@@ -66,7 +66,7 @@ In addition, the current approach simply excludes weakly dependent factors (as d
 is ad hoc. A robust hybrid approach (joint mode for dependent factors, marginal mode for independent
 ones) or a simulation study on misclassified variables would make the contribution more robust.} 
 
-Thank you, this is indeed an important point. Tail dependence is typically assessed via the tail dependence coefficient, which we now explicitly define in Section~2, eq.~(2.5). In Section~5.2 ('Assessment of model assumptions'), we illustrate how to validate the assumption of tail dependence graphically and using estimates of the tail dependence coefficient. The main revisions include a separate section (S3) in the Supplementary Material where we report results of a simulation study that investigates validity of the hybrid approach, and an expanded discussion in Section~6 (the last paragraph) on limitations of the current methodology with regards to tail dependence properties and suggestions for potential future lines of research to address them.
+Thank you, this is indeed an important point. Tail dependence is typically assessed via the tail dependence coefficient, which we now explicitly define in Section~2, eq.~(2.5). In Section~5.2 ('Assessment of model assumptions'), we illustrate how to validate the assumption of tail dependence graphically and using estimates of the tail dependence coefficient. The main revisions include a separate section (S3) in the Supplementary Material where we report results of a simulation study that investigates validity of the hybrid approach, and an expanded discussion in Section~6 (the last paragraph) on limitations of the current methodology with regard to tail dependence properties and suggestions for potential future lines of research to address them.
 
 \item {\it  Practical Implementation Guidance
 
@@ -82,13 +82,12 @@ or providing practical default choices for applied use.
 
 We have added a new section (Section~3.4 'Practical implementation guide'), where we discuss how to select these tuning parameters and practical choices that could be utilized. 
 
-{\color{red}Menglin: 
-\begin{itemize}
-\item please add an expression for the bandwidth matrix/parameter that you used in the code: added to Section 3.4.
-\item In Application, you mentioned that you chose $k=350$ based on "range where stress
-scenario estimates show stability for the three risk factors". Do you still have those plots: added that plot in Figure 7.
-
-\end{itemize}}
+%{\color{red}Menglin: 
+%\begin{itemize}
+%\item please add an expression for the bandwidth matrix/parameter that you used in the code: added to Section 3.4.
+%\item In Application, you mentioned that you chose $k=350$ based on "range where stress
+%scenario estimates show stability for the three risk factors". Do you still have those plots: added that plot in Figure 7.
+%\end{itemize}}
 
 %{\color{red} 
 %In simulation and application studies, we utilized the modified Hill estimator in Huisman et al. [2001] as we mentioned in Page 17 and 25, where the selection of sample fraction can be omitted. And for kernel bandwidth $h$, we simply adopt rule-of-thumb (mentioned in Page 17).
@@ -119,13 +118,17 @@ We are not aware of the papers that propose estimators for the conditional mode 
 and the empirical application uses block bootstrap. It is well-know that bootstrap does not work well
 for inference about tail features such as extreme quantile and tail index. Please elaborate more on this.} 
 
-{\color{red} Menglin: I read a bit on bootstrap for heavy-tailed data and extreme value problems. One should not use the sample bootstrap sample size $n_{boot}$ as the original sample size $n$. A rule of thumb is to take $n_{boot}\approx n^{\alpha/(1+\alpha)}=n^{1/(1+\gamma)}$, where $\alpha=1/\gamma$, and use $k_{boot}=\Big\lfloor k\dfrac{n_{boot}}{n}\Big\rfloor$ to preserve the tail fraction. I think this is more of an issue for infinite mean and variance models ($\gamma>1/2$). Do you remember what was $\hat\gamma$ in our data analysis?  If $\hat\gamma\approx 0.3$ (I checked the value, it is 0.28 in our application), then one can consider $n_{boot}\approx n^{1/(1+\hat\gamma)}= 3078^{1/1.3}\approx 480$ (hmm, quite a bit smaller, which may cause an issue for our estimation method??). We may need to re-run confidence region estimation in the Application, and coverage probabilities in the simulation study.}
+This is an interesting point that we did not consider originally as we were not conducting inference completely relying on bootstrap but using it only to estimate the asymptotic covariance matrix. We have now looked at the coverage probabilities of confidence intervals resulting from our approach (see Fig.~3 in new Section~4.1).  These look reassuringly reasonable matching the nominal level fairly accurately for small values of $k$. We've also redone this analysis with subsampling as is usually recommended in heavy-tailed settings following a rule-of-thumb with $n_{boot}\approx n^{1/(1+\gamma)}$ and using $k_{boot}=\Big\lfloor k\dfrac{n_{boot}}{n}\Big\rfloor$ to preserve the tail fraction, but this led to over-coverage. We added a further explanation to what is now Remark~3.5.
+
+
+
+%{\color{red} Menglin: I read a bit on bootstrap for heavy-tailed data and extreme value problems. One should not use the sample bootstrap sample size $n_{boot}$ as the original sample size $n$. A rule of thumb is to take $n_{boot}\approx n^{\alpha/(1+\alpha)}=n^{1/(1+\gamma)}$, where $\alpha=1/\gamma$, and use $k_{boot}=\Big\lfloor k\dfrac{n_{boot}}{n}\Big\rfloor$ to preserve the tail fraction. I think this is more of an issue for infinite mean and variance models ($\gamma>1/2$). Do you remember what was $\hat\gamma$ in our data analysis?  If $\hat\gamma\approx 0.3$ (I checked the value, it is 0.28 in our application), then one can consider $n_{boot}\approx n^{1/(1+\hat\gamma)}= 3078^{1/1.3}\approx 480$ (hmm, quite a bit smaller, which may cause an issue for our estimation method??). We may need to re-run confidence region estimation in the Application, and coverage probabilities in the simulation study.}
 
 \item {\it The asymptotic bias is zero because of Condition 6(b). I understand that this condition is commonly
 imposed in the literature. It would be helpful to provide some discussions. Also, the simulation figures
 clearly show a bias.} 
 
-We have added a comment just before Condition~6 on the asymptotic and practical implications of this condition.
+We have added a comment just before Condition~6 on the asymptotic bias and practical implications of this condition.
 
 \end{enumerate}
 
@@ -143,8 +146,8 @@ We have added a comment just before Condition~6 on the asymptotic and practical 
 \item {\it  The results introduced in this paper are obtained under the assumption that $(\mathbf{X},Y)$ is multivariate regularly varying. In the paper (p.4), the authors also use the term ``tail equivalent", without defining it. Does it mean that all the tail indices of the marginals are equal, or the quantile functions of the marginals are asymptotically equivalent ? In the second case, this assumption seems to be very strong, and I am wondering if the latter may be relaxed to the case where only the
 tail indices are equal ?}
 
-We add the clarification that by tail equivalence we mean that $\lim_{t\to \infty}\dfrac{\mathbb{P}(X_i > t)}{\mathbb{P}(X_j > t)}\to c_{i,j} \in [0, \infty]$ for $i,j\in\{1,\ldots,d\}$. 
-So we exclude cases where some marginals have heavier or lighter tails (i.e., with $c_{i,j}=0$ or  $c_{i,j}=\infty$).
+We added the definition of tail equivalence following eq.(2.3): $\lim_{t\to \infty}\dfrac{\mathbb{P}(X_i > t)}{\mathbb{P}(X_j > t)}\to c_{i,j} \in [0, \infty]$ for $i,j\in\{1,\ldots,d\}$. 
+So we do require only tail indices to be the same across the marginal components.
 
 \item {\it The paper is not always pleasant to read. For instance, in Section 3.3, many conditions are
 given in succession without much explanation. More discussions and examples would make the
@@ -153,7 +156,7 @@ and Theorem 3.5) of p.15 may be more discussed, or some of them may be postponed
 Appendix (Lemmas 3.3 and 3.4). A focus on the case $d=1$ may also be a good illustration (and
 lead to the construction of confidence intervals?).}
 
-We have provided additional motivation and interpretations of the technical conditions, and illustrated some of them for a bivariate t distribution (the changes are indicated in blue). As suggested, Lemmas~3.3 and~3.4 have been relegated to the Appendix S1.3 as precursors to the main theorem (Theorem~3.4 now). Unfortunately, even with $d=1$, we are not able to obtain explicit analytic expressions for the asymptotic variances. 
+We have provided additional motivation and interpretations of the technical conditions, and illustrated some of them for a bivariate t distribution (the changes are indicated in blue). As suggested, Lemmas~3.3 and~3.4 have been relegated to the Supplementary Material Section S1.3 as precursors to the main theorem (Theorem~3.4 now). Unfortunately, even with $d=1$, we are not able to obtain explicit analytic expressions for the asymptotic variances. 
 
 %{\color{red} Added t distribution as an example to illustrate some conditions in Section 3.3. However, the construction of confidence interval is hard to achieve, as the covariance matrix of $\mathbf{G}_{\theta}$ and does not have anlytical form and the cross-covariance matrix of $\mathbf{G}_{\theta}$ and $\mathbf{G}_{\gamma}$ are unknown.}
 
@@ -184,17 +187,42 @@ We have made the following changes to the notation:
 %{\color{red} We use $\widehat{\cdot}$ as a general representation of "estimated". And we use $h_k$ for bandwidth and $h$ as the limit function. @Natalia: I may think the $h$, $h_k$ somehow overlap, do you think we need to replace $h$ with another symbol to represent the limit function?}
 
 
-\item {\it The simulation study may, I think, be improved. Firstly, no competitors are considered as
-comparisons (this is done in the supplementary material, but not in the main paper). Moreover,
+\item {\it The simulation study may, I think, be improved.}
+
+Thank you for the suggestions below. We have conducted an additional simulation study, summarized now in Section~4.1,  to address the points you raise. 
+
+\begin{itemize}
+\item {\it Firstly, no competitors are considered as
+comparisons (this is done in the supplementary material, but not in the main paper).}
+
+The main part of the paper focuses on the setting in which the conditioning variable $Y$ is assumed to have an association with $\mathbf{X}$, but is not necessarily a deterministic function of~$\mathbf{X}$. We have now included the kernel mode estimator (used on a subset of the data for which the $Y$ component exceeds a threshold) as a non-parametric competitor to our method. 
+
+The method from Glasserman et al.  (2015) does not apply in this case and hence was not included in the simulation study presented in the paper, but it is a direct competitor in the context of reserve stress testing where $Y$ is a function of $\mathbf{X}$. We relegated comparisons in this particular setting to the Supplementary Material in the interests of space.
+
+
+\item {\it Moreover,
 only one value of $\gamma$ is considered ($\gamma = 1/4$). Make $\gamma$ vary may be interesting, since the quality
 of the extrapolation trick may be less good for smaller values of $\gamma$ (since $\rho=-2\gamma$ in the case
-of the Student distribution). Moreover, the optimal choice of $k$ is made by analyzing the MSE,
-unknown in practice. Finally, a confidence region $C_{1-\beta}$ is constructed in the real data example,
+of the Student distribution). }
+
+This is indeed the case; in the new simulation study we consider four (bivariate) t distributions with degrees of freedom parameter $\nu\in\{2,3,4,5\}$. 
+
+\item {\it Moreover, the optimal choice of $k$ is made by analyzing the MSE,
+unknown in practice.}
+
+The new simulation study looks at the performance of the estimator across a range of $k$ values giving a sense how point estimation and coverage probabilities are affected by the choice of $k$. In practice, we suggest relying on sensitivity plots and looking for a stable region. This would be similar to the use of the Hill plot when estimating the tail index. We added a discussion on the choice of $k$ in Section~3.4 and Fig.~7 in the Application to illustrate sensitivity plots. 
+
+
+\item {\it Finally, a confidence region $C_{1-\beta}$ is constructed in the real data example,
 but is not considered in the simulation study. Is it possible to compute it and report the empirical
 coverage probabilities of $C_{1-\beta}$? If this is too expensive in terms of computation time, maybe a
 simulation with $d=1$ (as suggested above) may allow the construction of confidence intervals?}
 
-{\color{red} TO DO}
+Yes, this analysis has been added to Section~4.1.
+
+\end{itemize}
+
+
 
 \item {\it In the application of Section 5, the real data used (daily losses of financial time series) are clearly
 dependent, when the theory also holds for i.i.d. data in this paper. Pre-filtering the data with a

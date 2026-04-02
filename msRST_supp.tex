@@ -144,8 +144,7 @@ $$\sup_{\xb\in \rbb^d}\frac{1}{nh_n^{d+j}}\left|\sum_{i = 1}^n T\left(\frac{\xb 
 \label{lemma::con_exp}
 Let $a_n\to 0$ as $n\to \infty$ and $T$ be a twice continuously differentiable function in $\rbb^d$. Assume for any $i,j\in\{1,...,d\}$, $T(\zb)$, $\dfrac{\partial T}{\partial z_i}(\zb)$, $\dfrac{\partial^2 T}{\partial z_i \partial z_j}(\zb)$ are integrable and for every $\delta > 0$,
 $$\int_{\zb:||\zb|| > \delta/a_n}\left|T(\zb)\right|\rmd \zb \to 0,\quad \frac{1}{a_n}\int_{\zb:||\zb|| > \delta/a_n}\left|\frac{\partial T(\zb)}{\partial z_i}\right|\rmd \zb \to 0, \quad\frac{1}{a_n^2}\int_{\zb:||\zb|| > \delta/a_n}\left|\frac{\partial^2 T(\zb)}{\partial z_i\partial z_j}\right|\rmd \zb \to 0.$$
-Suppose %there exist $\delta_0 > 0$ and 
-density functions $r_n$ and $r$ satisfying:
+Suppose density functions $r_n$ and $r$ satisfying:
 \begin{enumerate}
     \item $r$ is twice continuously differentiable in set $C_1$.
     \item $r_n, \dfrac{\partial r_n}{\partial x_i},  \dfrac{\partial^2 r_n}{\partial x_i\partial x_j}$ converge to $r, \dfrac{\partial r}{\partial x_i},  \dfrac{\partial^2 r}{\partial x_i\partial x_j}, i,j\in \{1,...,d\}$ uniformly in set $C_2$, respectively.
@@ -163,12 +162,8 @@ Then for all $i,j\in\{1,...,d\}$, as $n\to \infty$,
 
 \begin{proof}
 For simplicity of notation, define $u_n = U(n/k)$. Recall
-%\begin{itemize}
     $$\hat{f}_{k/n}(\zb) = \frac{1}{kh_k^d}\sum_{i = 1}^n K\left(\frac{\zb - \Xb_i/Y_{n-k,n}}{h_k}\right)\cdot \onebb\{Y_i\geq Y_{n-k,n}\}$$ and
     $$\hat{\tb}_{k/n} = \argmax_{\zb\in\rbb^d}\hat{f}_{k/n}(\zb).$$
-    %and
-    %$$\tilde{\tb}_{k/n} = \argmax_{\zb\in\rbb^d}\tilde{f}_{k/n}(\zb).$$
-%\end{itemize}
 We write
 $$
 \begin{aligned}
@@ -178,11 +173,6 @@ $$
 \end{aligned}
 $$
 
-%\begin{mdframed}[backgroundcolor=red!20]
-%\begin{enumerate}
-%    \item Need $\hat{\tb}_{k/n}$ contained in $\AC$ almost surely/in probability. We only have $\tb_{k/n}$ contained in $\AC$. Thus I still keep Lemma~\ref{lemma::con_exp} and all the conditions in~\citet{MokkademPelletier2003} to get $\hat{\tb}_{k/n} - \tb_{k/n}\stackrel{a.s.}{\to} \zerob$. 
-%\end{enumerate}
-%\end{mdframed}
 
 First we prove the consistency and deal with $I_1$. From the continuity of function $g$ and the fact that $\sup_{\zb\notin B_{\delta}(\tb^*)}g(\zb) < g(\tb^*)$, to show $I_1\stackrel{\pbb}{\to} \oneb$, it is equivalent to show
 $$
@@ -261,16 +251,6 @@ Letting $\epsilon'\to 0$, we have $|J_1|\stackrel{\pbb}{\to} 0$.
 
 Proposition~\ref{key_prop} implies $I_2\to \oneb$ as $n\to \infty$. For $I_3$, from Section 2 in \citet{DeFerreira2006}, we have $I_3\stackrel{\pbb}{\to} \oneb$ as $n\to \infty$. 
  
-%\begin{mdframed}[backgroundcolor=red!20]
-%\begin{enumerate}
-%\item Do not use Lemma~\ref{lemma::con_kde}, no need the condition of covering number condition.
-%\item Change condition $kh_k^{d+4}[\log n]^{-1}\to\infty$ to $kh_k^{d+4}\to\infty$.
-%\item Add condition: $K$ is twice continuously differentiable.
-%\item Add condition: for any $i,j\in\{1,...,d\}$, $\left[\dfrac{\partial^2 K}{\partial z_i\partial z_j}(\zb)\right]^2$ is integrable.
-%\item Add Condition for any $i\in \{1,...,d\}$, $\dfrac{\partial K}{\partial x_i}(\xb)$ is absolutely integrable.
-%\end{enumerate}
-%\end{mdframed}
-
 Next we prove asymptotic normality. We first deal with $I_1$. By definition of $\hat{\tb}_{k/n}$, we have
 $$\nabla \hat{f}_{k/n}(\hat{\tb}_{k/n}) - \nabla \hat{f}_{k/n}(\tb^*) = -\nabla \hat{f}_{k/n}(\tb^*).$$
 Taylor's expansion for $\dfrac{\partial \hat{f}_{k/n}}{\partial z_i}$ at $\tb^*$ implies:
@@ -310,7 +290,6 @@ Combining with the fact that $\hat{\tb}_{k/n}\stackrel{\pbb}{\to}\tb^*$, we obta
 For the second step, it is equivalent to show that for any $j = 1,...,d$
 $$\sqrt{kh_k^{d+2}}\left|\frac{\partial \hat{f}_{k/n}(\tb^*)}{\partial x_j} - \frac{\partial \tilde{f}_{k/n}(\tb^*)}{\partial x_j}\right|\stackrel{\pbb}{\to} 0.$$
 Define $K_j^{(1)}(\xb) = \dfrac{\partial K}{\partial x_j}(\xb)$, $j = 1,...,d$,
-%$$\tilde{f}_{k/n}(\zb) = \frac{1}{kh_k^d}\sum_{i = 1}^n K\left(\frac{\zb - \Xb_i/u_n}{h_k}\right)\cdot \onebb\{Y_i\geq u_n\},$$
 $$
 \begin{aligned}
 A_{n,j}(s) &= \frac{n}{kh_k^{d+1}}\int_{\rbb^d}K_j^{(1)}\left(\frac{\tb^* - \xb/(su_n)}{h_k}\right)\int_{su_n}^{\infty}f(\xb,y)\rmd y \rmd\xb\\
@@ -408,7 +387,7 @@ Furthermore, note
 $$\sum_{i=1}^n \ebb\left[\left|\sqrt{kh_k^{d+2}}\left(\Vb_k^{(i)} - \ebb(\Vb_k^{(i)})\right)\right|^{2+\epsilon}\right] \sim \sum_{i=1}^n \ebb\left[\left|\sqrt{kh_k^{d+2}}\Vb_k^{(i)}\right|^{2+\epsilon}\right]= O\big((kh_k^d)^{-\epsilon/2}\cdot \oneb\big)\to \zerob.$$
 Hence, by Lyapounov's theorem, we have
 $$\sqrt{kh_k^{d+2}}\nabla \tilde{f}_{k/n}(\tb^*)\stackrel{d}{\to} \mathcal{N}_d\big(\zerob, g(\tb^*)M\big).$$
-%which indicate $\sqrt{kh_k^{d+2}}\nabla \hat{f}_{k/n}(\tb^*)\stackrel{d}{\to} \mathcal{N}_d\left(\zerob, g(\tb^*)G\right)$.
+
 
 Combining with the results in steps 1 and 2, we have
 $$\sqrt{kh_k^{d+2}}\left(\hat{\tb}_{k/n} - \tb^*\right)\stackrel{d}{\to} \mathcal{N}_d\left(\zerob, g(\tb^*)[D^2g(\tb^*)]^{-1}M[D^2g(\tb^*)]^{-1}\right).$$
@@ -481,9 +460,7 @@ Let $\Psi_p$ be a $d\times d$ matrix with entries
 $$\Psi_{p,i,j} = \frac{\partial^2 f_{p}}{\partial z_i \partial z_j}(\zeb_p^{(i)}).$$
 Due to the fact that $\dfrac{\mb(p)}{U(1/p)}\to \tb^*$, $\Psi_{p}$ converges to $D^2 g(\tb^*)$. Thus the convergence rate of $\dfrac{\mb(p)}{U(1/p)} - \tb^*$ is given by that of $\left[D^2 g(\tb^*)\right]^{-1}\left[\nabla g(\tb^*)  - \nabla f_{p}(\tb^*)\right]$.
 
-%\begin{mdframed}[backgroundcolor=red!20]
 Based on Condition~\ref{ass_conHF}, we have each entry of $\left[\nabla g(\tb^*)  - \nabla f_{p}(\tb^*)\right]$ smaller than $\xi(\tb^*)O\big(U^{-\tau}(1/p)\big)$. Due to the fact that $\sqrt{k}O\big(U^{-\tau}(n/k)\big)\to 0$, $\sqrt{k}\left[\nabla g(\tb^*)  - \nabla f_{p}(\tb^*)\right]\to 0$ and thus $I_3 \to 0$. Letting $p = k/n$, we also get $I_2\to 0$.
-%\end{mdframed}
 
 \end{proof}
 
@@ -504,20 +481,6 @@ Write
 
 
 \noindent{\bf Asymptotic normality: } 
-%From \eqref{decom}, we can write
-%\begin{equation}
-%    \begin{aligned}
-%    \log \widehat{\mb}(p) - \log \mb(p) &= \log L_1 + \log L_2 + \log L_3\\
-%    & = \log \widehat{\mb}(k/n) - \log \mb(k/n) + \log L_2 + \log\left(\frac{k}{np}\right)(\hat{\gamma} - \gamma)\cdot \oneb.
-%    \end{aligned}
-%\end{equation}
-
-%$$\sqrt{kh_k^{d+2}}\log L_1\stackrel{d}{\to} \mathcal{N}_d\left(\zerob, g(\tb^*)\left[D^2g(\tb^*)\text{diag}(\tb^*)\right]^{-1}G\left[\text{diag}(\tb^*)D^2g(\tb^*)\right]^{-1}\right).$$
-%Defining random vector
-%\begin{equation}
-%    \Gb_{\theta}\sim \mathcal{N}_d\left(\zerob, g(\tb^*)\left[D^2g(\tb^*)\text{diag}(\tb^*)\right]^{-1}G\left[\text{diag}(\tb^*)D^2g(\tb^*)\right]^{-1}\right),
-%\label{def::theta}
-%\end{equation}
 From \eqref{lemma:normal}, we have
 $$L_1 - \oneb = \frac{\Gb_{\theta}}{\sqrt{kh_k^{d+2}}} + o_p\left(\frac{\oneb}{\sqrt{kh_k^{d+2}}}\right).$$
 From~\eqref{eq::con_rate}, we have $L_2 - \oneb = o\big(\oneb/\sqrt{k}\big)$.
@@ -547,23 +510,11 @@ where $\nu(\cdot)$ is homogeneous of degree $-1/\gamma$.
 
 Define transformation $T(\xb) = \left(\LC(\xb), \dfrac{\xb}{\LC(\xb)}\right)$. Let $\widetilde{\mathbf{E}} = \mathbf{E}\backslash \{0\}$ and $\aleb = \big\{\xb/\LC(\xb): 
 \xb\in [-\infty, \infty]^d\backslash \{\zerob\}\big\}$. Note that the transformation $T$ is continuous and bijective from $[-\infty,\infty]^d\backslash \{\zerob\}$ to $\widetilde{\mathbf{E}}\times \aleb$.  
-%Due to assumptions on $g$, we have for any compact subset $A\in [-\infty,\infty]\backslash \{0\}$, $g^{-1}(A)$ is a compact subset in $[-\infty, \infty]^d\backslash \{\zerob\}$. 
-From Proposition~5.5 in \citet{Resnick2007},
-%$$\lim_{t\to\infty}t\ \pbb\left(\frac{L}{b(t)}\in A\right)=\nu\circ g^{-1}(A) := \nu_{1/\gamma}(A).$$
-%From the homogeneity of measure $\nu$ and function $g$, we have for any $y\in [-\infty,\infty]\backslash \{0\}$,
-%$$
-%\begin{aligned}
-%\nu_{1/\gamma}(y,\infty] &= \nu\{\xb: \LC(\xb) \geq y\} = \nu\{\xb: y^{-1}\LC(\xb)\geq 1\}\\
-%& = \nu\{\xb:g(y^{-1}\xb)\geq 1\} = \nu\{y\zb: \LC(\zb)\geq 1\}\\
-%& = y^{-1/\gamma}\cdot \nu\{\zb:\LC(\zb)\geq 1\}.
-%\end{aligned}
-%$$
-for every Borel set $B$ in $\aleb$ and $y> 0$, we have
+From Proposition~5.5 in \citet{Resnick2007}, for every Borel set $B$ in $\aleb$ and $y> 0$, we have
 \begingroup
 \allowdisplaybreaks
 \begin{align*}
 \lim_{t\to\infty}t\ \pbb\left(\frac{\LC(\Xb)}{b(t)}\geq y, \frac{\Xb}{\LC(\Xb)}\in B\right)
-%=& \nu\circ T^{-1}\big([y,\infty]\times B\big)\\
 =&\nu\left\{\xb\in [-\infty, \infty]^d\backslash \{\zerob\}: \LC(\xb)\geq y, \frac{\xb}{\LC(\xb)}\in B\right\}\\
 =&\nu\left\{\xb: \LC(y^{-1}\xb)\geq 1, \frac{y^{-1}\xb}{\LC(y^{-1}\xb)}\in B\right\}\\
 =&\nu\left\{y\zb: \LC(\zb)\geq 1, \frac{\zb}{\LC(\zb)}\in B\right\}\\
@@ -584,21 +535,6 @@ $$
 where $C_{\zb} = \big\{\xb\in \prod_{j=1}^d [-\infty, z_j]: \LC(\xb) \geq 1\big\}$. Note that $$\nu\big(\{\xb:\LC(\xb)\geq 1\}\big) = \lim_{t\to\infty}t\pbb\Big(\LC\big(\Xb/U_L(t)\big) \geq 1\Big) = \lim_{t\to\infty}t\pbb\Big(L \geq U_L(t)\Big) = 1.$$ As a consequence, we obtain (b).
 \end{proof}
 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\section{Sensitivity analysis on $k$}
-%\label{appen::sen_analy}
-%
-%\begin{figure}[H]
-%\centering
-%\subfigure[t distribution]{\includegraphics[scale=0.3]{msRST_simplot/t_bias.pdf}}
-%\subfigure[t distribution]{\includegraphics[scale=0.3]{msRST_simplot/t_mse.pdf}}
-%\subfigure[skew-t distribution]{\includegraphics[scale=0.3]{msRST_simplot/st_bias.pdf}}
-%\subfigure[skew-t distribution]{\includegraphics[scale=0.3]{msRST_simplot/st_mse.pdf}}
-%\caption{Bias and MSE plots for $\widehat{\mb}(p)$ at $p = 3/3000$.}
-%\label{fig:kplot}
-%\end{figure}
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Simulation study: Stress scenario estimation}
@@ -614,10 +550,6 @@ We generate 1000 random samples of size $n=3000$ from the following probability 
 
 \item Bivariate logistic model (\citet{Gumbel1960}) with dependence parameter $\theta\in\{0.15, 0.35, 0.55\}$ and Fr\'{e}chet margins with shape parameter set to 3. The portfolio weight vector is set to $\wb = (0.7,0.3)^\top$. 
 
-%\item a mixture model of two bivariate skew-t distributions with the $i^{{\rm th}}$ component ($i=1,2$) having location parameter $\zerob$, degrees of freedom parameter $\nu = 4$,  shape parameter~$\alb_i$ and  scale matrix $\Omega_i = \left(\begin{matrix}
-%   1 & \rho_i \\
-%   \rho_i & 1
-%\end{matrix}\right)$, where $\alb_1 = (3,1)^\top $, $\alb_2 = (3,-1)^\top$, $\rho_1 = 0.1$, $\rho_2 = 0.9$; the mixture weights are 0.3 and 0.7 for the first and second component, respectively. The portfolio loss is set to $L = wX_1 + (1-w)X_2$ and we consider $w\in \{0.2, 0.4, 0.6, 0.8\}$.
 \end{itemize}
 
 In addition to assessing the bahavior of the proposed conditional mode estimator~\eqref{eq::est}, which we refer to as the `EVT' estimator, we also include for comparison the stress scenario estimator of \citet{Glasserman_etal2015}, referred to as the `GKK' estimator. 
@@ -629,30 +561,6 @@ Similar results for the 4-dimensional skew-t distribution are presented in Figur
 
 Finally, Figure~\ref{fig:log_d2} displays results for the logistic model with Fr\'echet margins. Here the EVT method tends to overestimate the marginal stress scenario components with better performance under stronger dependence among risk factors ($\theta=0.15$) for a given risk level $p$. In contrast, the GKK method mostly underestimates stress scenario values. 
 
-
-%\subsection{Model description}
-
-%For t distribution, we set mean vector $\mub = \zerob$, degrees of freedom parameter $\nu = 4$ and scale matrix $\Sigma$ to be $\Sigma_{ii} = 1$ and $\Sigma_{ij(i \neq j)} = \rho$, where $\rho \in \{0.1, 0.5, 0.9\}$. The portfolio weight vector is given as $\wb = (0.5,0.2,0.2,0.1)^\top$. 
-%  
-%For skew-t distribution (\citet{Fang_etal1990}), we set the location parameter $\zerob$, degrees of freedom parameter $\nu = 4$, the scale parameter $\Omega = \Sigma$ and the shape parameter $\alb = (3,1,3,-1)^\top$. The weight vector $\wb$ is the same as above.
-
-%For the bivariate logistic model with Fr\'{e}chet margins. We set the shape parameter of Fr\'{e}chet margins to be 3. For the dependence parameter in the logistic model, we consider $\theta\in\{0.15, 0.35, 0.55\}$. The portfolio weight vector is given as $\wb = (0.7,0.3)^\top$. 
-
-%For the mixture of two skew-t distributions, we set $\pi_1 = 0.3$, $\rho_1 = 0.1$, $\rho_2 = 0.9$, $\alb_1 = (3,1)^\top$ and $\alb_2 = (3,-1)^\top$. The portfolio loss is also given as $L = w_1X_1 + (1-w_1)X_2$, where $w_1\in \{0.2, 0.4, 0.6, 0.8\}$.
-
-%\subsection{Density plots and summary statistics}
-
-%\begin{figure}[H]
-%\centering
-%\subfigure[$\nu = 4, \rho = 0.1$] 
-%{\includegraphics[scale=0.45]{msRST_simplot/t_d4_1_b.pdf}}
-%\subfigure[$\nu = 4, \rho = 0.5$] 
-%{\includegraphics[scale=0.45]{msRST_simplot/t_d4_5_b.pdf}}
-%\subfigure[$\nu = 4, \rho = 0.9$] 
-%{\includegraphics[scale=0.45]{msRST_simplot/t_d4_9_b.pdf}}
-%\caption{The sampling densities of estimates of $\mb(p)$ at $p = 0.01$ for data simulated from the 4-dimensional t distributions with sample size 1000. The vertical lines represent true values.}
-%\label{fig:t_d4_b}
-%\end{figure}
 
 \begin{figure}[h]
 \centering
@@ -679,42 +587,6 @@ Finally, Figure~\ref{fig:log_d2} displays results for the logistic model with Fr
 \label{fig:t_d4_s}
 \end{figure}
 
-
-%\begin{table}[H]
-%\footnotesize
-%\centering
-%\caption{Summary statistics for the EVT and GKK estimators of $\mb(p)$ based on 1000 random samples of size $n=3000$ simulated from the 4-dimensional t distributions with different scale matrices. $E_n$ is defined as the percentage of random samples with no observations for which the portfolio loss exceeds the specified threshold $U_L(1/p)$. {\color{red}(Still need to replace bias and MSE with relative bias and relative MSE = MSE/true$^2$)}}
-%\begin{tabular}{ccccccccccccc}
-%\hline
-%                                           &                      &             & True & \multicolumn{2}{c}{Median}      & \multicolumn{2}{c}{SD}   & \multicolumn{2}{c}{Bias} & \multicolumn{2}{c}{MSE}      & $E_n$                  \\
-%                                           &                      &             &       & EVT    & GKK  & EVT  & GKK  & EVT   & GKK   & EVT  & GKK   &                        \\ \hline
-%\multirow{12}{*}{\begin{tabular}[c]{@{}c@{}}$p = 3/3000$\end{tabular}} & \multirow{4}{*}{$\rho = 0.1$} & $\widehat{m}_1$ & 6.21 & 6.10         & 5.92        & 0.72       & 1.94      & -0.06       & -0.03      & 0.52       & 3.78       & \multirow{4}{*}{4.67}  \\ 
-%                                           &                      & $\widehat{m}_2$ & 3.15 & 3.12         & 3.10        & 0.91       & 2.54      & 0.01        & -0.09      & 0.82       & 6.43       &                        \\ 
-%                                           &                      & $\widehat{m}_3$ & 3.13 & 3.16         & 3.08        & 0.91       & 2.54      & 0.03        & 0.04       & 0.83       & 6.46       &                        \\ 
-%                                           &                      & $\widehat{m}_4$ & 2.10 & 2.14         & 2.08        & 0.92       & 2.61      & 0.04        & 0.05       & 0.84       & 6.81       &                        \\ \cline{2-13} 
-%                                           & \multirow{4}{*}{$\rho = 0.5$} & $\widehat{m}_1$ & 6.59 & 6.59         & 6.16        & 0.69       & 1.78      & 0.06        & -0.14      & 0.48       & 3.17       & \multirow{4}{*}{4.49}  \\ 
-%                                           &                      & $\widehat{m}_2$ & 5.27 & 5.32         & 4.99        & 0.76       & 2.11      & 0.08        & -0.15      & 0.58       & 4.47       &                        \\ 
-%                                           &                      & $\widehat{m}_3$ & 5.23 & 5.32         & 4.95        & 0.75       & 2.20      & 0.13        & -0.08      & 0.58       & 4.83       &                        \\ 
-%                                           &                      & $\widehat{m}_4$ & 4.80 & 4.86         & 4.51        & 0.79       & 2.13      & 0.10        & -0.16      & 0.63       & 4.58       &                        \\ \cline{2-13} 
-%                                           & \multirow{4}{*}{$\rho = 0.9$} & $\widehat{m}_1$ & 7.04 & 6.83         & 6.62        & 0.59       & 1.60      & -0.17       & -0.10      & 0.38       & 2.56       & \multirow{4}{*}{4.31}  \\ 
-%                                           &                      & $\widehat{m}_2$ & 6.84 & 6.62         & 6.43        & 0.60       & 1.73      & -0.19       & -0.13      & 0.40       & 3.00       &                        \\ 
-%                                           &                      & $\widehat{m}_3$ & 6.83 & 6.63         & 6.42        & 0.60       & 1.74      & -0.17       & -0.11      & 0.39       & 3.03       &                        \\ 
-%                                           &                      & $\widehat{m}_4$ & 6.76 & 6.52         & 6.38        & 0.61       & 1.65      & -0.18       & -0.16      & 0.40       & 2.75       &                        \\ \hline
-%\multirow{12}{*}{\begin{tabular}[c]{@{}c@{}}$p = 1/3000$\end{tabular}} & \multirow{4}{*}{$\rho = 0.1$} & $\widehat{m}_1$ & 8.29 & 8.24         & 7.65        & 1.05       & 3.57      & 0.03        & -0.05      & 1.10       & 12.75      & \multirow{4}{*}{36.47} \\ 
-%                                           &                      & $\widehat{m}_2$ & 4.08 & 4.23         & 4.03        & 1.23       & 5.01      & 0.18        & 0.07       & 1.55       & 25.07      &                        \\ 
-%                                           &                      & $\widehat{m}_3$ & 4.25 & 4.26         & 3.85        & 1.25       & 4.73      & 0.00        & -0.20      & 1.56       & 22.35      &                        \\ 
-%                                           &                      & $\widehat{m}_4$ & 2.87 & 2.87         & 2.59        & 1.24       & 4.79      & 0.04        & -0.24      & 1.53       & 22.97      &                        \\ \cline{2-13} 
-%                                           & \multirow{4}{*}{$\rho = 0.5$} & $\widehat{m}_1$ & 8.74 & 9.03         & 7.93        & 1.07       & 3.08      & 0.37        & -0.31      & 1.28       & 9.55       & \multirow{4}{*}{35.77} \\ 
-%                                           &                      & $\widehat{m}_2$ & 7.02 & 7.28         & 6.49        & 1.13       & 4.05      & 0.29        & -0.22      & 1.35       & 16.40      &                        \\ 
-%                                           &                      & $\widehat{m}_3$ & 7.06 & 7.27         & 6.31        & 1.13       & 3.79      & 0.27        & -0.35      & 1.35       & 14.47      &                        \\ 
-%                                           &                      & $\widehat{m}_4$ & 6.46 & 6.67         & 5.93        & 1.15       & 3.85      & 0.28        & -0.41      & 1.41       & 14.97      &                        \\ \cline{2-13} 
-%                                           & \multirow{4}{*}{$\rho = 0.9$} & $\widehat{m}_1$ & 9.42 & 9.32         & 8.47        & 0.99       & 2.84      & -0.03       & -0.25      & 0.98       & 8.11       & \multirow{4}{*}{36.79} \\ 
-%                                           &                      & $\widehat{m}_2$ & 9.10 & 9.00         & 8.33        & 1.00       & 3.15      & -0.01       & -0.19      & 0.99       & 9.92       &                        \\ 
-%                                           &                      & $\widehat{m}_3$ & 9.08 & 9.04         & 8.25        & 0.99       & 3.03      & 0.02        & -0.22      & 0.98       & 9.25       &                        \\ 
-%                                           &                      & $\widehat{m}_4$ & 9.02 & 8.86         & 8.28        & 1.00       & 2.94      & -0.03       & -0.29      & 1.00       & 8.69       &                        \\ %\hline                        
-%\end{tabular}
-%\label{tab:t_d4}
-%\end{table}
 
 \begin{table}[h]
 \footnotesize
@@ -761,17 +633,6 @@ Finally, Figure~\ref{fig:log_d2} displays results for the logistic model with Fr
 \end{table}
 
 
-
-
-%\begin{figure}[H]
-%\centering
-%\subfigure[$\nu = 4, \rho = 0.1$] {\includegraphics[scale=0.45]{msRST_simplot/st_d4_1_b.pdf}}
-%\subfigure[$\nu = 4, \rho = 0.5$] {\includegraphics[scale=0.45]{msRST_simplot/st_d4_5_b.pdf}}
-%\subfigure[$\nu = 4, \rho = 0.9$] {\includegraphics[scale=0.45]{msRST_simplot/st_d4_9_b.pdf}}
-%\caption{The sampling densities of estimates of $\mb(p)$ at $p = 0.01$ for data simulated from the 4-dimensional skew-t distributions with sample size 1000. The vertical red lines represent true values.}
-%\label{fig:st_d4_b}
-%\end{figure}
-
 \begin{figure}[h]
 \centering
 \subfigure[$\nu = 4, \rho = 0.1$] {\includegraphics[scale=0.45]{msRST_simplot/st_d4_1_m.pdf}}
@@ -790,41 +651,6 @@ Finally, Figure~\ref{fig:log_d2} displays results for the logistic model with Fr
 \label{fig:st_d4_s}
 \end{figure}
 
-%\begin{table}[H]
-%\footnotesize
-%\centering
-%\caption{Summary statistics for the EVT and GKK estimators of $\mb(p)$ based on 1000 random samples of size $n=3000$ simulated from the 4-dimensional skew-t distributions with different scale matrices. $E_n$ is defined as the percentage of random samples with no observations for which the portfolio loss exceeds the specified threshold $U_L(1/p)$.}
-%\begin{tabular}{ccccccccccccc}
-%\hline
-%                                           &                      &             & True  & \multicolumn{2}{c}{Median} & \multicolumn{2}{c}{SD} & \multicolumn{2}{c}{Bias} & \multicolumn{2}{c}{MSE} & $E_n$                  \\ 
-%                                           &                      &             &       & EVT          & GKK         & EVT        & GKK       & EVT         & GKK        & EVT        & GKK        &                        \\ \hline
-%\multirow{12}{*}{\begin{tabular}[c]{@{}c@{}}$p = 3/3000$\end{tabular}} & \multirow{4}{*}{$\rho = 0.1$} & $\widehat{m}_1$ & 7.38  & 7.26         & 7.08        & 0.84       & 2.65      & -0.10       & 0.08       & 0.71       & 7.01       & \multirow{4}{*}{4.76}  \\ 
-%                                           &                      & $\widehat{m}_2$ & 3.84  & 3.56         & 3.65        & 0.99       & 3.54      & -0.29       & -0.09      & 1.07       & 12.52      &                        \\ 
-%                                           &                      & $\widehat{m}_3$ & 3.75  & 3.52         & 3.49        & 1.01       & 3.40      & -0.22       & -0.11      & 1.07       & 11.53      &                        \\ 
-%                                           &                      & $\widehat{m}_4$ & 2.65  & 2.16         & 2.42        & 1.03       & 3.67      & -0.50       & -0.27      & 1.30       & 13.51      &                        \\ \cline{2-13} 
-%                                           & \multirow{4}{*}{$\rho = 0.5$} & $\widehat{m}_1$ & 7.92  & 7.93         & 7.35        & 0.84       & 2.47      & 0.06        & -0.12      & 0.71       & 6.13       & \multirow{4}{*}{4.76}  \\ 
-%                                           &                      & $\widehat{m}_2$ & 6.29  & 6.19         & 5.92        & 0.93       & 2.80      & -0.06       & -0.16      & 0.86       & 7.87       &                        \\ 
-%                                           &                      & $\widehat{m}_3$ & 6.28  & 6.19         & 5.91        & 0.94       & 2.92      & -0.07       & -0.18      & 0.88       & 8.57       &                        \\ 
-%                                           &                      & $\widehat{m}_4$ & 5.73  & 5.51         & 5.45        & 0.98       & 3.11      & -0.21       & -0.13      & 1.00       & 9.69       &                        \\ \cline{2-13} 
-%                                           & \multirow{4}{*}{$\rho = 0.9$} & $\widehat{m}_1$ & 8.45  & 8.15         & 7.79        & 0.74       & 2.25      & -0.28       & -0.09      & 0.63       & 5.05       & \multirow{4}{*}{4.21}  \\ 
-%                                           &                      & $\widehat{m}_2$ & 8.21  & 7.81         & 7.66        & 0.77       & 2.32      & -0.36       & -0.15      & 0.72       & 5.40       &                        \\ 
-%                                           &                      & $\widehat{m}_3$ & 8.20  & 7.80         & 7.69        & 0.76       & 2.35      & -0.35       & -0.13      & 0.70       & 5.52       &                        \\ 
-%                                           &                      & $\widehat{m}_4$ & 8.12  & 7.69         & 7.48        & 0.77       & 2.44      & -0.40       & -0.16      & 0.75       & 5.98       &                        \\ \hline
-%\multirow{12}{*}{\begin{tabular}[c]{@{}c@{}}$p = 1/3000$\end{tabular}} & \multirow{4}{*}{$\rho = 0.1$} & $\widehat{m}_1$ & 9.89  & 9.84         & 9.05        & 1.23       & 4.73      & -0.02       & -0.04      & 1.52       & 22.31      & \multirow{4}{*}{37.34} \\ 
-%                                           &                      & $\widehat{m}_2$ & 5.00  & 4.77         & 4.72        & 1.41       & 6.22      & -0.22       & -0.12      & 2.04       & 38.70      &                        \\ 
-%                                           &                      & $\widehat{m}_3$ & 4.97  & 4.79         & 4.52        & 1.44       & 6.24      & -0.18       & 0.03       & 2.12       & 38.86      &                        \\ 
-%                                           &                      & $\widehat{m}_4$ & 3.35  & 2.90         & 3.09        & 1.39       & 6.57      & -0.43       & -0.06      & 2.12       & 43.16      &                        \\ \cline{2-13} 
-%                                           & \multirow{4}{*}{$\rho = 0.5$} & $\widehat{m}_1$ & 10.47 & 10.79        & 9.40        & 1.30       & 4.41      & 0.44        & -0.13      & 1.87       & 19.46      & \multirow{4}{*}{37.34} \\ 
-%                                           &                      & $\widehat{m}_2$ & 8.33  & 8.44         & 7.57        & 1.33       & 5.09      & 0.17        & -0.31      & 1.81       & 25.96      &                        \\ 
-%                                           &                      & $\widehat{m}_3$ & 8.39  & 8.48         & 7.59        & 1.40       & 5.36      & 0.11        & -0.27      & 1.96       & 28.80      &                        \\ 
-%                                           &                      & $\widehat{m}_4$ & 7.81  & 7.55         & 6.99        & 1.44       & 5.75      & -0.22       & -0.35      & 2.11       & 33.17      &                        \\ \cline{2-13} 
-%                                           & \multirow{4}{*}{$\rho = 0.9$} & $\widehat{m}_1$ & 11.24 & 11.09        & 9.96        & 1.19       & 3.95      & -0.09       & -0.20      & 1.44       & 15.59      & \multirow{4}{*}{36.06} \\ 
-%                                           &                      & $\widehat{m}_2$ & 10.89 & 10.62        & 9.72        & 1.21       & 3.87      & -0.19       & -0.32      & 1.49       & 15.07      &                        \\ 
-%                                           &                      & $\widehat{m}_3$ & 10.89 & 10.58        & 9.86        & 1.21       & 4.23      & -0.19       & -0.21      & 1.50       & 17.91      &                        \\ 
-%                                           &                      & $\widehat{m}_4$ & 10.77 & 10.43        & 9.58        & 1.22       & 4.49      & -0.25       & -0.31      & 1.55       & 20.26      &                        \\ \hline
-%\end{tabular}
-%\label{tab:st_d4}
-%\end{table} 
 
 \begin{table}[h]
 \footnotesize
@@ -878,9 +704,6 @@ Finally, Figure~\ref{fig:log_d2} displays results for the logistic model with Fr
 
 \begin{figure}[h]
 \centering
-%\subfigure[$\theta = 0.15$] {\includegraphics[scale=0.22]{msRST_simplot/log_d2_1_b.pdf}}
-%\subfigure[$\theta = 0.35$] {\includegraphics[scale=0.22]{msRST_simplot/log_d2_3_b.pdf}}
-%\subfigure[$\theta = 0.55$] {\includegraphics[scale=0.22]{msRST_simplot/log_d2_5_b.pdf}}
 \subfigure[$\theta = 0.15$] {\includegraphics[scale=0.31]{msRST_simplot/log_d2_1_m.pdf}}
 \subfigure[$\theta = 0.15$] {\includegraphics[scale=0.31]{msRST_simplot/log_d2_1_s.pdf}}
 
@@ -892,30 +715,6 @@ Finally, Figure~\ref{fig:log_d2} displays results for the logistic model with Fr
 \caption{Sampling densities of estimates of the marginal components of stress scenario $\mb(p)$ for $p = 3/3000$ (left panel) and $p = 1/3000$ (right  panel)  based on 1000 random samples of size $n=3000$ simulated from the bivariate logistic model with different values of the dependence parameter $\theta$ and Fr\'{e}chet margins. Two estimators are considered: the conditional mode estimator in \eqref{eq::est} (referred to as `EVT') and the estimator proposed by \citet{Glasserman_etal2015} (referred to as `GKK'). The vertical lines indicate true values of stress scenario marginal components.}
 \label{fig:log_d2}
 \end{figure}
-
-%\begin{table}[H]
-%\footnotesize
-%\centering
-%\caption{Summary statistics for the EVT and GKK estimators of $\mb(p)$ based on 1000 random samples of size $n=3000$ simulated from the bivariate logistic models with different values of dependence parameter~$\theta$ and Fr\'{e}chet margins. $E_n$ is defined as the percentage of random samples with no observations for which the portfolio loss exceeds the specified threshold $U_L(1/p)$.}
-%\begin{tabular}{ccccccccccccc}
-%\hline
-%                                            &                      &             & True  & \multicolumn{2}{c}{Median} & \multicolumn{2}{c}{SD} & \multicolumn{2}{c}{Bias} & \multicolumn{2}{c}{MSE} & $E_n$                  \\
-%                                            &                      &             &       & EVT          & GKK         & EVT        & GKK       & EVT         & GKK        & EVT        & GKK        &                        \\ \hline
-%\multirow{6}{*}{\begin{tabular}[c]{@{}c@{}}$p = 3/3000$\end{tabular}}  & \multirow{2}{*}{$\theta = 0.15$} & $\widehat{m}_1$ & 10.00   & 10.67  & 9.28  & 1.48 & 3.18 & 0.84 & 0.08  & 2.89  & 10.09 & \multirow{2}{*}{5.21}  \\
-%                         &                      & $\widehat{m}_2$ & 9.94  & 10.59  & 9.25  & 1.47 & 3.23 & 0.84 & 0.10   & 2.87  & 10.43 &                        \\ \cline{2-13}
-%                         & \multirow{2}{*}{$\theta = 0.35$} & $\widehat{m}_1$ & 9.97  & 10.77  & 9.14  & 1.44 & 2.78 & 0.95 & -0.12 & 2.99  & 7.72  & \multirow{2}{*}{5.03}  \\
-%                         &                      & $\widehat{m}_2$ & 9.64  & 10.4   & 8.87  & 1.40  & 3.05 & 0.92 & -0.06 & 2.81  & 9.30   &                        \\ \cline{2-13}
-%                         & \multirow{2}{*}{$\theta = 0.55$} & $\widehat{m}_1$ & 9.92  & 10.87  & 9.12  & 1.50  & 3.07 & 1.05 & -0.07 & 3.34  & 9.41  & \multirow{2}{*}{3.75}  \\
-%                         &                      & $\widehat{m}_2$ & 8.92  & 9.77   & 8.41  & 1.36 & 3.42 & 0.92 & 0.14  & 2.69  & 11.69 &                        \\ \hline
-%\multirow{6}{*}{\begin{tabular}[c]{@{}c@{}}$p = 1/3000$\end{tabular}} & \multirow{2}{*}{$\theta = 0.15$} & $\widehat{m}_1$ & 14.42 & 15.91  & 12.55 & 2.70  & 7.28 & 1.82 & 0.17  & 10.62 & 52.94 & \multirow{2}{*}{37.77} \\
-%                         &                      & $\widehat{m}_2$ & 14.34 & 15.81  & 12.55 & 2.69 & 7.42 & 1.81 & 0.22  & 10.53 & 54.99 &                        \\ \cline{2-13}
-%                         & \multirow{2}{*}{$\theta = 0.35$} & $\widehat{m}_1$ & 14.39 & 16.03  & 12.45 & 2.60  & 6.09 & 1.95 & -0.30  & 10.56 & 37.17 & \multirow{2}{*}{36.39} \\
-%                         &                      & $\widehat{m}_2$ & 13.9  & 15.51  & 12.28 & 2.51 & 6.41 & 1.90  & -0.14 & 9.91  & 41.05 &                        \\ \cline{2-13}
-%                         & \multirow{2}{*}{$\theta = 0.55$} & $\widehat{m}_1$ & 14.30  & 16.05  & 12.42 & 2.59 & 6.20  & 2.01 & -0.31 & 10.71 & 38.44 & \multirow{2}{*}{33.82} \\
-%                         &                      & $\widehat{m}_2$ & 12.87 & 14.43  & 11.53 & 2.34 & 7.27 & 1.77 & 0.13  & 8.61  & 52.81 & \\ \hline                        
-%\end{tabular}
-%\label{tab:log_d2}
-%\end{table}
 
 
 \begin{table}[h]
@@ -944,6 +743,7 @@ Finally, Figure~\ref{fig:log_d2} displays results for the logistic model with Fr
 
 
 \clearpage
+
 \section{Reverse stress testing when some risk factors are weakly dependent with portfolio losses: a simulation study}\label{suppl:hybrid_approach}
 \label{supp::weakly_dep_analysis}
 
@@ -999,14 +799,8 @@ Based on these results, we can make several observations. The use of the hybrid 
 
 As expected, the two approaches will impact stress scenario estimates of the weakly dependent risk factors, represented by component $X_3$ in the considered simulation settings. The degree of the difference in the two approaches and their performance are determined by the degree of (tail) dependence. Under Case~(i), where $X_3$ is mildly dependent with $L$, we observe a clear bias in $\widehat m_3(p)$ under the hybrid approach, where the sampling densities do not even overlap with the true value of $m_3(p)$ (see Figure~\ref{fig:case1_den}, right panels), while the joint approach results in sampling densities well centred around the true value of $m_3(p)$. Under Case~(ii), $X_3$ has slightly weaker dependence with $L$ compared to Case~(i). This manifests in a reduction in bias under the hybrid approach and an increase in bias under the joint approach. Figure~\ref{fig:case2_den} clearly shows a tendency for the hybrid approach to underestimate stress scenarios, while the joint approach tends to overestimate them. Case~(iii) corresponds to the weakest association between $X_3$ and $L$. Here, the patterns observed under Case~(ii) overall remain, but with a little more accuracy for the hybrid approach. These phenomena in the behaviour of the bias are amplified for smaller/more extreme values of $p$. What is interesting about the hybrid approach for the weakly dependent risk factor across the three simulation settings is a substantial drop in the variance leading to several fold decrease in the MSE (see Tables~\ref{tab:case1} -- \ref{tab:case3}).
 
-%degree of dependence, how close to independence
 
 Overall, from the above analysis, we conclude that the hybrid approach offers a reasonable compromise when a portfolio contains risk factors which are very weakly dependent with portfolio losses. The efficacy of the hybrid approach is determined by how close to (tail) independence the risk factors selected to be excluded are. The weaker the dependence, the more accurate the stress scenario estimates based on just the marginal modes are, without much impact on the accuracy for the other risk factors. When the hybrid approach is warranted, it comes with a substantial reduction in estimation uncertainty but also computational costs due to lower dimensional optimization required for the kernel mode estimation of  $\mb(k/n)$.
-
-
-%There is a risk of introducing a bias due to model misspecification
-
-%The results above suggest that when encountering weakly dependent risk factor changes, it is better and worthwhile for us to remove them before applying the proposed methodology and just estimate their corresponding stress scenario as marginal mode. By using this removing strategy, the accuracy of the estimates of the remaining components is kept. Nevertheless, we could decrease the dimension and improve the kernel mode estimation of $\mb(k/n)$. Furthermore, estimates from marginal estimation show much smaller variability, which is less risky in real data analysis. Last but least, in the case where some risk factor changes are very weakly dependent and tail independent with portfolio losses, the removing strategy makes the proposed methodology applicable and improves the performance of all risk factor changes. 
 
 
 \begin{figure}[ht]
@@ -1018,26 +812,6 @@ Overall, from the above analysis, we conclude that the hybrid approach offers a 
 \label{fig:case1_den}
 \end{figure}
 
-%\begin{table}[H]
-%\centering
-%\footnotesize
-%\caption{Summary statistics for the joint and removing estimators of $\mb(p)$ under Case (i)}
-%\begin{tabular}{ccccccccccc}
-%\hline
-%                              &             & True  & \multicolumn{2}{c}{Median} & \multicolumn{2}{c}{SD} & \multicolumn{2}{c}{Bias} & \multicolumn{2}{c}{MSE} \\
-%                              &             &       & Joint      & Hybrid      & Joint    & Hybrid    & Joint      & Hybrid    & Joint     & Hybrid    \\ \hline
-%\multirow{3}{*}{$p = 0.01$}   & $\widehat{m}_1$ & 3.613 & 3.713      & 3.720         & 0.229    & 0.222       & 0.101      & 0.106       & 0.063     & 0.060       \\
-%                              & $\widehat{m}_2$ & 0.964 & 1.002      & 1.012         & 0.489    & 0.462       & 0.037      & 0.052       & 0.241     & 0.215       \\
-%                              & $\widehat{m}_3$ & 0.241 & 0.253      & -0.003        & 0.487    & 0.062       & 0.012      & -0.245      & 0.237     & 0.064       \\ \hline
-%\multirow{3}{*}{$p = 3/3000$} & $\widehat{m}_1$ & 6.917 & 6.805      & 6.778         & 0.583    & 0.580       & -0.102     & -0.113      & 0.350     & 0.349       \\
-%                              & $\widehat{m}_2$ & 1.844 & 1.836      & 1.839         & 0.906    & 0.855       & -0.008     & 0.013       & 0.819     & 0.730       \\
-%                              & $\widehat{m}_3$ & 0.461 & 0.457      & -0.003        & 0.894    & 0.062       & 0.002      & -0.465      & 0.799     & 0.220       \\ \hline
-%\multirow{3}{*}{$p = 1/3000$} & $\widehat{m}_1$ & 9.226 & 9.063      & 9.031         & 0.913    & 0.912       & -0.117     & -0.145      & 0.847     & 0.853       \\
-%                              & $\widehat{m}_2$ & 2.460 & 2.450      & 2.441         & 1.219    & 1.151       & -0.005     & 0.019       & 1.483     & 1.324       \\
-%                              & $\widehat{m}_3$ & 0.615 & 0.614      & -0.003        & 1.197    & 0.062       & 0.004      & -0.619      & 1.432     & 0.387    \\ \hline
-%\end{tabular}
-%\label{tab:case1}
-%\end{table}
 
 \begin{table}[H]
 \centering
@@ -1061,11 +835,6 @@ Overall, from the above analysis, we conclude that the hybrid approach offers a 
 \end{table}
 
 
-
-
-%From Figure~\ref{fig:case1_den} and Table~\ref{tab:case1}, we can see that the joint and removing strategies show similar performance in the first two components (similar values of bias and MSE). Both strategies show larger SD and MSE as $p$ decreases. For the third component, which is weakly dependent with the portfolio losses, the joint estimates concentrates around the true value, while the marginal estimate in the removing under-estimate the true value. However, although the marginal estimation show larger bias, its variability is much smaller than the joint estimation and does not increase as $p$ decreases. This leads to a smaller value of MSE for the third component when compared with the joint estimation, especially when $p$ is small. For the results of Case (ii) in Figure~\ref{fig:case2_den} and Table~\ref{tab:case2}, we have the same conclusion for the first two components. Compared with Case (i), the third component here is more weakly dependent with the portfolio losses. This can be seen from the column of true value. In Table~\ref{tab:case2}, the true value of $m_3(p)$ increases slowly as $p$ decreases and they are more close to the marginal mode of $X_3$. Under this situation, the joint estimation would overestimates the true value, while the marginal estimates in removing estimation are under-estimated. In this case, the removing strategy show both smaller bias and MSE for the third component.
-%
-
 \begin{figure}[ht]
 \centering
 \subfigure[$p = 30/3000$]{\includegraphics[scale=0.37]{msRST_supplot/case2_b.pdf}}
@@ -1075,26 +844,6 @@ Overall, from the above analysis, we conclude that the hybrid approach offers a 
 \label{fig:case2_den}
 \end{figure}
 
-%\begin{table}[H]
-%\centering
-%\footnotesize
-%\caption{Summary statistics for the joint and removing estimators of $\mb(p)$ under Case (ii)}
-%\begin{tabular}{ccccccccccc}
-%\hline
-%                              &             & True  & \multicolumn{2}{c}{Median} & \multicolumn{2}{c}{SD} & \multicolumn{2}{c}{Bias} & \multicolumn{2}{c}{MSE} \\
-%                              &             &       & Joint      & Hybrid      & Joint    & Hybrid    & Joint      & Hybrid    & Joint     & Hybrid    \\ \hline
-%\multirow{3}{*}{$p = 0.01$}   & $\widehat{m}_1$ & 3.568 & 3.664      & 3.673         & 0.237    & 0.231       & 0.091      & 0.112       & 0.064     & 0.066       \\
-%                              & $\widehat{m}_2$ & 1.142 & 1.189      & 1.206         & 0.476    & 0.459       & 0.034      & 0.062       & 0.228     & 0.214       \\
-%                              & $\widehat{m}_3$ & 0.548 & 0.810      & 0.497         & 0.482    & 0.062       & 0.258      & -0.051      & 0.299     & 0.007       \\ \hline
-%\multirow{3}{*}{$p = 3/3000$} & $\widehat{m}_1$ & 6.831 & 6.642      & 6.736         & 0.578    & 0.589       & -0.177     & -0.097      & 0.365     & 0.356       \\
-%                              & $\widehat{m}_2$ & 2.186 & 2.156      & 2.206         & 0.878    & 0.854       & -0.046     & 0.017       & 0.772     & 0.729       \\
-%                              & $\widehat{m}_3$ & 0.591 & 1.465      & 0.497         & 0.881    & 0.062       & 0.873      & -0.095      & 1.536     & 0.013       \\ \hline
-%\multirow{3}{*}{$p = 1/3000$} & $\widehat{m}_1$ & 9.112 & 8.797      & 8.978         & 0.893    & 0.921       & -0.256     & -0.124      & 0.863     & 0.862       \\
-%                              & $\widehat{m}_2$ & 2.916 & 2.872      & 2.934         & 1.179    & 1.154       & -0.067     & 0.025       & 1.393     & 1.332       \\
-%                              & $\widehat{m}_3$ & 0.622 & 1.950      & 0.497         & 1.177    & 0.062       & 1.326      & -0.125      & 3.140     & 0.020     \\ \hline 
-%\end{tabular}
-%\label{tab:case2}
-%\end{table}
 
 \begin{table}[H]
 \centering
@@ -1117,7 +866,6 @@ Overall, from the above analysis, we conclude that the hybrid approach offers a 
 \label{tab:case2}
 \end{table}
 
-%The third case shows slight different results as above two cases (see Figure~\ref{fig:case3_den} and Table~\ref{tab:case3}). As we mentioned before, the joint estimation strategy is inapplicable due to the tail independence. The removing strategy here does not only show better performance (smaller bias and MSE) in the third component but also show smaller SD and MSE in the first two components. It seems that we can see larger variability of the estimates for the first two components when compared with the results of above two cases. This may due to the fact that we need to estimate the probability $\pbb(L\geq \ell)$ in this case.
 
 \begin{figure}[ht]
 \centering
@@ -1128,26 +876,6 @@ Overall, from the above analysis, we conclude that the hybrid approach offers a 
 \label{fig:case3_den}
 \end{figure}
 
-%\begin{table}[H]
-%\centering
-%\footnotesize
-%\caption{Summary statistics for joint and removing estimators of $\widetilde{\mb}(\ell)$ under Case (iii)}
-%\begin{tabular}{ccccccccccc}
-%\hline
-%                              &             & TRUE  & \multicolumn{2}{c}{Median} & \multicolumn{2}{c}{SD} & \multicolumn{2}{c}{Bias} & \multicolumn{2}{c}{MSE} \\
-%                              &             &       & Joint      & Hybrid      & Joint    & Hybrid    & Joint      & Hybrid    & Joint     & Hybrid    \\ \hline
-%\multirow{3}{*}{$\ell = 4.608$}   & $\widehat{m}_1$ & 3.653 & 3.553      & 3.536         & 0.191    & 0.153       & -0.086     & -0.111      & 0.044     & 0.036       \\
-%                              & $\widehat{m}_2$ & 3.471 & 3.389      & 3.367         & 0.255    & 0.203       & -0.072     & -0.095      & 0.070     & 0.050       \\
-%                              & $\widehat{m}_3$ & 0.506 & 0.721      & 0.497         & 0.389    & 0.065       & 0.212      & -0.006      & 0.196     & 0.004       \\ \hline
-%\multirow{3}{*}{$\ell = 8.597$} & $\widehat{m}_1$ & 6.786 & 6.598      & 6.540         & 0.806    & 0.768       & -0.054     & -0.101      & 0.652     & 0.599       \\
-%                              & $\widehat{m}_2$ & 6.448 & 6.285      & 6.248         & 0.851    & 0.790       & -0.031     & -0.075      & 0.725     & 0.628       \\
-%                              & $\widehat{m}_3$ & 0.563 & 1.338      & 0.497         & 0.757    & 0.065       & 0.791      & -0.063      & 1.198     & 0.008       \\ \hline
-%\multirow{3}{*}{$\ell = 11.470$} & $\widehat{m}_1$ & 9.042 & 9.428      & 9.376         & 2.081    & 2.040       & 0.873      & 0.804       & 5.090     & 4.803       \\
-%                              & $\widehat{m}_2$ & 8.591 & 9.020      & 8.969         & 2.079    & 2.011       & 0.863      & 0.796       & 5.064     & 4.676       \\
-%                              & $\widehat{m}_3$ & 0.586 & 1.926      & 0.497         & 1.189    & 0.065       & 1.406      & -0.086      & 3.388     & 0.012   \\ \hline   
-%\end{tabular}
-%\label{tab:case3}
-%\end{table}
 
 \begin{table}[H]
 \centering
@@ -1172,9 +900,9 @@ Overall, from the above analysis, we conclude that the hybrid approach offers a 
 
 
 
-%\clearpage
+\clearpage
 %\bibliography{biblio}
 %\bibliographystyle{plainnat} 
 
-\printbibliography[title={Supplementary References}] % Prints only citations from this refsection
+\printbibliography[title={References}] % Prints only citations from this refsection
 %\end{refsection}
