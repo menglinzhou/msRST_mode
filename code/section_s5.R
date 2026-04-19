@@ -1,7 +1,7 @@
 ####################################################################
-#### Analysis for weakly dependent cases ###########################
-path = ".../"
-source(paste(path, "Functions.R", sep = ""))
+#### Analysis for weakly dependent cases in S5 #####################
+path = getwd()
+source(paste(path, "/code/Functions.R", sep = ""))
 
 #### Case (i) ######################################################
 
@@ -125,11 +125,11 @@ out = foreach::foreach(i=1:nrow(set),
                               sample = cbind(sample, L)
                               joint[j,] = EVT_est(dat = sample, 
                                                   k = 150, 
-                                                  p = set[i,5])[4:6]
+                                                  p = set[i,5])[(d+2):(2*d+1)]
                               
                               remove[j,1:2] = EVT_est(dat = sample[,-3], 
                                                 k = 150, 
-                                                p = set[i,5])[3:4]
+                                                p = set[i,5])[(d+1):(2*d-1)]
                               remove[j,3] = emp_argmax(sample[,3])
                             
                             }
@@ -201,11 +201,11 @@ out = foreach::foreach(i=1:nrow(set),
                            sample = cbind(sample, L)
                            joint[j,] = EVT_est(dat = sample, 
                                                k = 150, 
-                                               p = set[i,5])[4:6]
+                                               p = set[i,5])[(d+2):(2*d+1)]
                            
                            remove[j,1:2] = EVT_est(dat = sample[,-3], 
                                                    k = 150, 
-                                                   p = set[i,5])[3:4]
+                                                   p = set[i,5])[(d+1):(2*d-1)]
                            remove[j,3] = emp_argmax(sample[,3])
                            
                          }
@@ -289,6 +289,17 @@ get_true = function(thred, RVM, nu, mu = 0, weight){
 
 ##############################################################
 
+generate_points = function(N, RVM, nu, mu = 0, seed = 2020){
+  set.seed(seed)
+  simudata <- RVineSim(N = N, RVM = RVM)
+  d = ncol(RVM$names)
+  if(length(mu) == 1) mu = rep(mu, d)
+  colnames(simudata) = RVM$names
+  data = qt(simudata, df = nu) + matrix(rep(mu, N), nrow = N, byrow = T)
+  return(data)
+}
+
+
 mat = matrix(c(1,1,1,0,2,2,0,0,3),3,3, byrow = T)
 family = matrix(c(0,2,1,0,0,1,0,0,0), 3, 3, byrow = T)
 par = matrix(c(0,0.8,0.05,0,0,0,0,0,0), 3, 3, byrow = T)
@@ -310,7 +321,7 @@ rm(X)
 set = expand.grid(N = 3000, nu = 4, 
                   thred = quantile(L, prob = 1-c(0.01,3/3000, 1/3000)))
 
-cl = parallel::makeCluster(getOption('cl.cores', 8))
+cl = parallel::makeCluster(getOption('cl.cores', 3))
 doParallel::registerDoParallel(cl)
 true_d3 = foreach::foreach(i=1:nrow(set), .export = ls(envir = globalenv()), 
                             .packages = c("mvtnorm", "VineCopula", "DEoptim"), 
@@ -372,11 +383,11 @@ out = foreach::foreach(i=1:nrow(set),
                            
                            joint[j,] = EVT_est(dat = sample, 
                                                k = 150, 
-                                               p = GPD_prob(L,true_d3[i,4]))[4:6]
+                                               p = GPD_prob(L,true_d3[i,4]))[(d+2):(2*d+1)]
                            
                            remove[j,1:2] = EVT_est(dat = sample[,-3], 
                                                    k = 150, 
-                                                   p = GPD_prob(L,true_d3[i,4]))[3:4]
+                                                   p = GPD_prob(L,true_d3[i,4]))[(d+1):(2*d-1)]
                            remove[j,3] = emp_argmax(sample[,3])
                            
                          }

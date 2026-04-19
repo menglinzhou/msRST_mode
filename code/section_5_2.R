@@ -1,14 +1,14 @@
 ##############################################################
-############## Dynamic forecast ##############################
+############## Application in Section 5.2#####################
 path = getwd()
-source(paste(path, "/Functions.R", sep = ""))
+source(paste(path, "/code/Functions.R", sep = ""))
 
 ##############################################################
 #### Estimation of upper tail dependence coefficient using 
 #### tail-weighted dependence measure in Lee et al. (2018)
 ##############################################################
-source(paste(path, "/semicor.R", sep = ""))
-source(paste(path, "/zeta-twdm.R", sep = ""))
+source(paste(path, "/code/semicor.R", sep = ""))
+source(paste(path, "/code/zeta-twdm.R", sep = ""))
 ## this two R scripts are from Joe Harry
 ##############################################################
 
@@ -18,8 +18,8 @@ library(tidyverse)
 library(data.table)
 
 ###### Loading data ############################
-PnL = fread(paste(path,"/FX_PnL_partial.csv",sep=""))
-shocks = fread(paste(path,"/FX_shocks.csv",sep=""))
+PnL = fread(paste(path,"/data/FX_PnL_partial.csv",sep=""))
+shocks = fread(paste(path,"/data/FX_shocks.csv",sep=""))
 PnL = na.omit(PnL)
 PnL$Scenario = as.Date(PnL$Scenario)
 shocks$Scenario = as.Date(shocks$Scenario)
@@ -79,25 +79,11 @@ PA_ind = foreach(i=1:length(p_seq),
                         .combine = rbind, 
                         .errorhandling = "pass") %dopar% {
                           est = EVT_est(dat = cbind(PA_scale[,2:4], PA_scale$PnL),
-                                        k = 350, p = p_seq[i])[4:6]
+                                        k = 350, p = p_seq[i])[5:7]
                         }
 stopCluster(cl)
 PA_ind = cbind(PA_ind, rep(emp_argmax(PA_scale$HKD), length(p_seq)))
 colnames(PA_ind) = colnames(PA_scale)[-1]
-
-
-####### Treat HKD as dependent and tail dependent
-#cl = parallel::makeCluster(getOption('cl.cores', 5))
-#PA_all = foreach(i=1:length(p_seq), 
-#                  .export = ls(envir = globalenv()), 
-#                  .packages = c("mvtnorm", "ismev","purrr"), 
-#                  .combine = rbind, 
-#                  .errorhandling = "pass") %dopar% {
-#                    est = EVT_est(dat = cbind(PA_scale[,2:5], PA_scale$PnL),
-#                                  k = 350, p = p_seq[i])[5:8]
-#                  }
-#stopCluster(cl)
-#colnames(PA_all) = colnames(PA_scale)[-1]
 #################################################
 
 
@@ -142,8 +128,7 @@ RST_boot = function(L, rf, k, level = NA, ind = NA,
                                                     seed = i)
                                 est = rep(NA, ncol(rf))
                                 re = EVT_est(dat = sample[,-ind], k = k, 
-                                             p = level)
-                                re = re[-c(1:(length(re)/2))]
+                                             p = level)[5:7]
                                 est[-ind] = re
                                 if(ind <= ncol(rf)) 
                                   est[ind] = emp_argmax(sample[,ind])

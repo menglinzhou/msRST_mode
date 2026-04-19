@@ -1,7 +1,7 @@
 ####################################################################
-#### Simulation study in Section 4##################################
+#### Simulation study in Section 4.2 ###############################
 path = getwd()
-source(paste(path, "/Functions.R", sep = ""))
+source(paste(path, "/code/Functions.R", sep = ""))
 
 #### Multivariate t distribution ###################################
 
@@ -102,7 +102,7 @@ out_d4 = foreach::foreach(i=1:nrow(set),
                            .packages = c("mvtnorm","purrr"), 
                            .errorhandling = "pass") %dopar% {
                              est = matrix(NA, nrow = B, 
-                                          ncol = (2*d-2))
+                                          ncol = (2*d-1))
                              for(j in 1:B){
                                
                               sample = generate_points(N = set[i,1], 
@@ -218,12 +218,12 @@ d = 4
 
 cl = parallel::makeCluster(getOption('cl.cores', 2))
 doParallel::registerDoParallel(cl)
-out_d3 = foreach::foreach(i=1:nrow(set), 
+out_d4 = foreach::foreach(i=1:nrow(set), 
                           .export = ls(envir = globalenv()), 
                           .packages = c("mvtnorm", "sn","purrr"), 
                           .errorhandling = "pass") %dopar% {
                             est = matrix(NA, nrow = B, 
-                                         ncol = (2*d-2))
+                                         ncol = (2*d-1))
                             for(j in 1:B){
                               
                               sample = generate_points(N = set[i,1], 

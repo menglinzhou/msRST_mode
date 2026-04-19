@@ -1,7 +1,7 @@
 ####################################################################
 #### Sensitivity analysis in Supplementary S2##################################
 path = getwd()
-source(paste(path, "/Functions.R", sep = ""))
+source(paste(path, "/code/Functions.R", sep = ""))
 
 #### Multivariate t distribution ###################################
 
@@ -230,7 +230,7 @@ stopCluster(cl)
 #### Bias and MSE plots ###########################################
 bias = mse = sd = matrix(0, ncol = 2, nrow = length(k_set))
 for(i in 1:length(k_set)){
-  re = out[[i]][,3:4]
+  re = out[[i]][,4:5]
   bias[i,] = colMeans(re - matrix(rep(true_v[-d], B), ncol = 2, byrow = T))
   mse[i,] = colMeans((re - matrix(rep(true_v[-d], B), ncol = 2, byrow = T))^2)
 }

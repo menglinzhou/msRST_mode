@@ -8,8 +8,32 @@ library(doParallel)
 library(DEoptim)
 library(VineCopula)
 
+library(future)
+library(future.apply)
+library(purrr)  # only if used in your functions
+
+library(progressr)
+
 ##############################################################
 
+## Hill estimator for a sequence of k values
+## Modification of evir:: hill function to omit plotting and restrict to 'xi' form
+
+hill_xi <- function(data, start=15, end=NA)
+{
+  data <- as.numeric(data)
+  ordered <- rev(sort(data))
+  ordered <- ordered[ordered > 0]
+  n <- length(ordered)
+  k <- 1:n
+  loggs <- logb(ordered)
+  avesumlog <- cumsum(loggs)/(1:n)
+  xihat <- c(NA, (avesumlog - loggs)[2:n])
+  y<-xihat
+  x <- trunc(seq(from = min(end, length(data)), to = start))
+  y <- y[x]
+  return(list(x=x, y=y))
+}
 
 ##############################################################
 ## This function estimate the tail index with method in 
@@ -28,7 +52,10 @@ Hill_small = function(Z, start, end, weight = FALSE){
   for(i in 1:n){
     p[i] = sqrt(sum(Z[i,]^2))
   }
-  v_temp = evir::hill(p, start = start,end = end, option = "xi")
+  
+  # v_temp = evir::hill(p, start = start,end = end, option = "xi")
+  v_temp = hill_xi(p, start = start,end = end)
+  
   gamma = v_temp$y
   Num = end-start +1
   
@@ -81,8 +108,8 @@ emp_argmax = function(Y){
       f = dnorm(x-Y, sd = h)
       return(-log(mean(f)))
     }
-    re = optim(par = median(Y), fn = den, lower = quantile(Y,0.25), 
-               upper = quantile(Y,0.75), method = "Brent")$par
+    re = optim(par = median(Y), fn = den, lower = min(Y),
+               upper = max(Y), method = "Brent")$par
   }
   
   return(re)
@@ -119,33 +146,34 @@ GKK_est = function(data, boundary){
 ## Inputs: dat: a matrix of (X,Y)
 ##         k: sample fraction for m(k/n)
 ##         p: probability level of upper quantile
-## Return: [estimated m(k/n), estimated m(p)]
+## Return: [estimated m(k/n), estimated m(p)] # MODIFIED!!
+## Return: [estimated gamma, estimated m(k/n), estimated m(p)]
 ##############################################################
 EVT_est =function(dat, k, p){
   n = nrow(dat)
-  start = 10
-  end = round(0.5*n)
+  start = 10 #start of range of k values for tail index estimate of Huisman et al.
+  end = round(0.5*n) #end of range of k values for tail index estimate of Huisman et al.
   d = ncol(dat)
   
   Y = dat[,d]
   
   ken = cor(Y, dat[,-d], method = "kendall")
-  dat[,-d] = dat[,-d]*matrix(rep(sign(ken), nrow(dat[,-d])), 
-                             nrow = nrow(dat[,-d]), byrow = T)
+  dat[,-d] = dat[,-d]*matrix(rep(sign(ken), n),nrow = n, byrow = T)
   
-  alpha = 1/Hill_small(Z = dat, start = start, end = end)
+  gam = Hill_small(Z = dat, start = start, end = end)
   
   thred = Y[which(rank(Y) == n-k)]
-  if(is_empty(thred))
-    thred = quantile(Y, 1-k/n)
+  if(length(thred)==0)
+  #if(is_empty(thred))
+     thred = quantile(Y, 1-k/n)
   
-  sub_dat = dat[which(Y > thred),-d]
+  ## EVT estimate
+  sub_dat = dat[which(Y > thred),-d] ## this step sometimes gives warning message: Y > thred : longer object length is not a multiple of shorter object length
   
   emp = emp_argmax(sub_dat)
-  
-  est = emp*(k/(n*p))^(1/alpha)
-  
-  return(c(emp, est*sign(ken)))
+  est = emp*(k/(n*p))^gam
+
+  return(c(gam, emp, est*sign(ken)))
 }
 
 
@@ -350,7 +378,7 @@ boot_se = function(x, y, B = 5000){
 
 
 ##############################################################
-## This function implement the block bootstrap
+## This function implements the block bootstrap
 ## Inputs: data: matrix of data
 ##         c: parameter to determine the probability of 
 ##         geometric distribution
@@ -375,4 +403,155 @@ block_boot = function(data, c = 1, seed = 100){
     j = j + 1
   }
   return(boot_dat[2:(N+1),])
+}
+
+############################################
+## This function implements the bootstrap 
+## estimation
+## Inputs: L: vector of Portfolio losses
+##         rf: matrix of risk factors
+##         k: sample fraction
+##         level: value of p
+##         ind: name of independent rf
+##         B: number of replications
+##         ncores: number of cores used in
+##                 parallel
+###########################################
+RST_boot = function(L, rf, k, level = NA, ind = NA, 
+                    B = 500, ncores = 5){
+  n = length(L)
+  if (is.null(dim(rf))) d=1 else d=ncol(rf)
+  #d = ncol(rf)
+  point_est = rep(NA, d)
+  if(!is.na(ind)){
+    ind = which(colnames(rf) == ind)
+    point_est[ind] = emp_argmax(rf[,ind])
+  }
+  if(is.na(ind)){
+    ind = d+2}
+  re = EVT_est(dat = cbind(rf[,-ind], L), 
+               k = k, p = level)
+  re = re[-c(1:(length(re)/2))]
+  point_est[-ind] = re
+  
+  cl = parallel::makeCluster(getOption('cl.cores', ncores))
+  doParallel::registerDoParallel(cl)
+  est_mat = foreach::foreach(i=1:B, 
+                             .export = ls(envir = globalenv()), 
+                             .packages = c("mvtnorm","purrr"), 
+                             .combine = rbind, 
+                             .errorhandling = "pass") %dopar% {
+                               sample = block_boot(data = cbind(rf, L), 
+                                                   seed = i)
+                               est = rep(NA, ncol(rf))
+                               re = EVT_est(dat = sample[,-ind], k = k, 
+                                            p = level)
+                               re = re[-c(1:(length(re)/2))]
+                               est[-ind] = re
+                               if(ind <= d) 
+                                 est[ind] = emp_argmax(sample[,ind])
+                               return(est)}
+  stopCluster(cl)
+  names(point_est) = colnames(rf)
+  colnames(est_mat) = colnames(rf)
+  return(list(point = point_est, boot_est = est_mat))
+}
+
+## Version of RST_boot adapted for one risk factor and iid sampling (with replacement)
+## remove 'ind' for weakly dependent factors
+
+# RST_boot_d2 = function(L, rf, k, level = NA, 
+#                     B = 500, ncores = 5){
+#   dat = cbind(rf, L)
+#   n = length(L)
+#   #d=1
+#   #if (is.null(dim(rf))) d=1 else d=ncol(rf)
+#   #d = ncol(rf)
+#   #point_est = rep(NA, d)
+#   point_est = EVT_est(dat = dat, k = k, p = level)[3]
+#   
+#   cl = parallel::makeCluster(getOption('cl.cores', ncores))
+#   doParallel::registerDoParallel(cl)
+#   est_mat = foreach::foreach(i=1:B, 
+#                              .export = ls(envir = globalenv()), 
+#                              .packages = c("mvtnorm","purrr"), 
+#                              .combine = rbind, 
+#                              .errorhandling = "pass") %dopar% {
+#                                #sample = block_boot(data = cbind(rf, L), seed = i)
+#                                boot_sample = dat[sample(nrow(dat), replace = TRUE), ]
+#                                #est = rep(NA, ncol(rf))
+#                                est=EVT_est(dat = boot_sample, k = k, p = level)[3]
+#                                #re = EVT_est(dat = sample, k = k, p = level)
+#                                #re = re[-c(1:(length(re)/2))]
+#                                #est[-ind] = re
+#                                #if(ind <= d) 
+#                                 # est[ind] = emp_argmax(sample[,ind])
+#                                return(est)}
+#   stopCluster(cl)
+#   # names(point_est) = colnames(rf)
+#   # colnames(est_mat) = colnames(rf)
+#   return(list(point = point_est, boot_est = est_mat))
+# }
+
+# RST_boot_d2 <- function(L, rf, k, level = NA, B = 500) {
+#   # Combine the data
+#   dat <- cbind(rf, L)
+#   
+#   # Point estimate using the full sample
+#   point_est <- EVT_est(dat = dat, k = k, p = level)[3]
+#   
+#   # Parallel bootstrap with future_lapply
+#   # - future.seed = TRUE ensures reproducible random numbers
+#   # - No need to manually create clusters
+#   est_mat <- future.apply::future_lapply(seq_len(B), function(i) {
+#     # Bootstrap sample
+#     boot_sample <- dat[sample(nrow(dat), replace = TRUE), ]
+#     
+#     # EVT estimate for bootstrap sample
+#     EVT_est(dat = boot_sample, k = k, p = level)[3]
+#     
+#   }, future.seed = TRUE)
+#   
+#   # Convert list to matrix (B × 1)
+#   est_mat <- do.call(rbind, est_mat)
+#   
+#   # Return point estimate + bootstrap estimates
+#   return(list(point = point_est, boot_est = est_mat))
+# }
+
+## Better optimized version of the code
+
+# RST_boot_d2 <- function(L, rf, k, level = NA, B = 500) {
+#   
+#   dat <- cbind(rf, L)
+#   n <- nrow(dat)
+#   
+#   # point estimate
+#   point_est <- EVT_est(dat = dat, k = k, p = level)[3]
+#   
+#   # preallocate
+#   boot_est <- numeric(B)
+#   
+#   for (b in seq_len(B)) {
+#     
+#     ind <- sample.int(n, n, replace = TRUE)
+#     boot_sample <- dat[ind, , drop = FALSE]
+#     
+#     boot_est[b] <- EVT_est(dat = boot_sample, k = k, p = level)[3]
+#   }
+#   
+#   list(point = point_est, boot_est = boot_est)
+# }
+
+RST_boot_d2_fast <- function(dat, boot_ind, k, level = NA) {
+  
+  B <- nrow(boot_ind)
+  boot_est <- numeric(B)
+  
+  for (b in seq_len(B)) {
+    boot_sample <- dat[boot_ind[b, ], , drop = FALSE]
+    boot_est[b] <- EVT_est(dat = boot_sample, k = k, p = level)[3]
+  }
+  
+  return(boot_est)
 }

@@ -1,7 +1,7 @@
 ####################################################################
-#### Simulation study: Stress scenario estimation ##################
-path = ".../"
-source(paste(path, "Functions.R", sep = ""))
+#### Stress scenario estimation ##################
+path = getwd()
+source(paste(path, "/code/Functions.R", sep = ""))
 
 #### Multivariate t distribution ###################################
 
@@ -55,9 +55,9 @@ argmax_fun = function(p,weight,rho,nu){
 
 
 ##############################################################
-set = cbind(rep(c(1000,3000,3000), each=3), 
-            rep(c(0.01,3/3000,1/3000), each = 3),
-            rep(c(0.1,0.5,0.9), 3))
+set = cbind(rep(c(3000,3000), each=3), 
+            rep(c(3/3000,1/3000), each = 3),
+            rep(c(0.1,0.5,0.9), 2))
 
 cl = parallel::makeCluster(getOption('cl.cores', 3))
 doParallel::registerDoParallel(cl)
@@ -106,9 +106,9 @@ out_d4 = foreach::foreach(i=1:nrow(set),
                           .packages = c("mvtnorm","purrr"), 
                           .errorhandling = "pass") %dopar% {
                             EVT = matrix(NA, nrow = 100000, 
-                                         ncol = 2*d)
+                                         ncol = d)
                             GKK = matrix(NA, nrow = 100000, 
-                                             ncol = d+1)
+                                             ncol = d)
                             for(j in 1:100000){
                               
                               sample = generate_points(N = set[i,1], d, 
@@ -118,11 +118,10 @@ out_d4 = foreach::foreach(i=1:nrow(set),
                               L = sample%*%matrix(weight, ncol = 1)
                               sample = cbind(sample, L)
                               GKK[j,] = GKK_est(data = sample, 
-                                              boundary = true_d4[i,5])
-                              
+                                              boundary = true_d4[i,5])[1:d]
                               EVT[j,] = EVT_est(dat = sample, 
                                                 k = round(150/3000*set[i,1]), 
-                                                p = set[i,2])
+                                                p = set[i,2])[(d+2):(2*d+1)]
                               
                               if(nrow(na.omit(GKK)) == B) {
                                 
@@ -185,9 +184,9 @@ argmax_fun = function(p, weight, rho, nu, alpha){
 }
 
 ##############################################################
-set = cbind(rep(c(1000,3000,3000), each=3), 
-            rep(c(0.01,3/3000,1/3000), each = 3),
-            rep(c(0.1,0.5,0.9), 3))
+set = cbind(rep(c(3000,3000), each=3), 
+            rep(c(3/3000,1/3000), each = 3),
+            rep(c(0.1,0.5,0.9), 2))
 
 cl = parallel::makeCluster(getOption('cl.cores', 3))
 doParallel::registerDoParallel(cl)
@@ -227,9 +226,9 @@ out_d4 = foreach::foreach(i=1:nrow(set),
                           .packages = c("mvtnorm", "sn","purrr"), 
                           .errorhandling = "pass") %dopar% {
                             EVT = matrix(NA, nrow = 100000, 
-                                         ncol = 2*d)
+                                         ncol = d)
                             GKK = matrix(NA, nrow = 100000, 
-                                         ncol = d+1)
+                                         ncol = d)
                             for(j in 1:100000){
                               
                               sample = generate_points(N = set[i,1], d, 
@@ -239,17 +238,13 @@ out_d4 = foreach::foreach(i=1:nrow(set),
                               L = sample%*%matrix(weight, ncol = 1)
                               sample = cbind(sample, L)
                               GKK[j,] = GKK_est(data = sample, 
-                                                boundary = true_d4[i,5])
-                              
+                                                boundary = true_d4[i,5])[1:d]
                               EVT[j,] = EVT_est(dat = sample, 
                                                 k = round(200/3000*set[i,1]), 
-                                                p = set[i,2])
-                              
+                                                p = set[i,2])[(d+2):(2*d+1)]
                               if(nrow(na.omit(GKK)) == B) {
-                                
                                 GKK = GKK[1:j, ]
                                 EVT = EVT[1:j, ]
-                                
                                 break
                               }
                             }
@@ -287,12 +282,11 @@ argmax_fun = function(p, theta, alpha, weight, thred){
 }
 
 ##############################################################
-set = cbind(rep(c(1000,3000,3000), each=3), 
-            rep(c(0.01,3/3000,1/3000), each = 3),
-            rep(c(0.15, 0.35, 0.55), 3))
+set = cbind(rep(c(3000,3000), each=3), 
+            rep(c(3/3000,1/3000), each = 3),
+            rep(c(0.15, 0.35, 0.55), 2))
 
-thred = c(4.62502, 4.57728, 4.46619,
-           9.97900, 9.87327, 9.61947,
+thred = c(9.97900, 9.87327, 9.61947,
            14.39377, 14.24097, 13.87315)  ## calculated from Matlab
 
 cl = parallel::makeCluster(getOption('cl.cores', 3))
@@ -332,9 +326,9 @@ out_d2 = foreach::foreach(i=1:nrow(set),
                           .packages = c("mvtnorm", "sn","purrr"), 
                           .errorhandling = "pass") %dopar% {
                             EVT = matrix(NA, nrow = 100000, 
-                                         ncol = 2*d)
+                                         ncol = d)
                             GKK = matrix(NA, nrow = 100000, 
-                                         ncol = d+1)
+                                         ncol = d)
                             for(j in 1:100000){
                               
                               sample = generate_points(N = set[i,1], d, 
@@ -344,141 +338,10 @@ out_d2 = foreach::foreach(i=1:nrow(set),
                               L = sample%*%matrix(weight, ncol = 1)
                               sample = cbind(sample, L)
                               GKK[j,] = GKK_est(data = sample, 
-                                                boundary = true_d2[i,3])
-                              
+                                                boundary = true_d2[i,3])[1:2]
                               EVT[j,] = EVT_est(dat = sample, 
                                                 k = round(450/3000*set[i,1]), 
-                                                p = set[i,2])
-                              
-                              if(nrow(na.omit(GKK)) == B) {
-                                
-                                GKK = GKK[1:j, ]
-                                EVT = EVT[1:j, ]
-                                
-                                break
-                              }
-                            }
-                            est = cbind(EVT,GKK)
-                            return(est)
-                          }
-stopCluster(cl)
-
-####################################################################
-
-
-
-
-
-#### Mixture of skew-t #############################################
-
-#### Compute true value ############################################
-
-con_den = function(x,l, weight, rho_1, rho_2,nu,alpha_1, 
-                    alpha_2, prob){
-  d = length(weight)
-  if(sum(weight*x) < l) f = -10^(100)
-  if(sum(weight*x) >= l) {
-    Sig_1 = Sig_2 = diag(d)
-    Sig_1[which(Sig_1 == 0)] = rho_1
-    Sig_2[which(Sig_2 == 0)] = rho_2
-    f = dmst(x, Omega = Sig_1, alpha = alpha_1, nu = nu, 
-             log = F)*prob + 
-      dmst(x, Omega = Sig_2, alpha = alpha_2, nu = nu, 
-           log = F)*(1-prob)
-  }
-  return(f)
-}
-
-argmax_fun = function(p,rho_1, rho_2,nu,alpha_1, alpha_2, weight, 
-                       thred, prob){
-  
-  d = length(weight)
-  
-  optim_fun = function(u) - con_den(u, thred, weight, rho_1, rho_2,nu,
-                                     alpha_1, alpha_2, prob)
-  
-  argmax_p = DEoptim::DEoptim(optim_fun, lower = rep(0,d), 
-                               upper = rep(1000,d))$optim$bestmem
-  
-  return(c(argmax_p, thred))
-}
-##############################################################
-
-set = expand.grid(rho_1 = 0.1, weight = c(0.2, 0.4, 0.6, 0.8), 
-                  level = 3/3000)
-
-thred = c(8.088146344567642, 7.922614540315806, 
-          7.935787702322404, 8.148571296498746)
-
-cl = parallel::makeCluster(getOption('cl.cores', 6))
-doParallel::registerDoParallel(cl)
-true_d2 = foreach::foreach(i=1:nrow(set), .export = ls(envir = globalenv()), 
-                            .packages = c("mvtnorm","sn"), 
-                            .combine = rbind, .errorhandling = "pass") %dopar% 
-  argmax_fun(p = set[i,3],rho_1 = set[i,1], rho_2 = (1-set[i,1]), nu = 4,
-             alpha_1 = c(3,1), alpha_2 = c(3,-1), 
-             weight = c(set[i,2], 1-set[i,2]), 
-             thred = thred[i], prob = 0.3)
-stopCluster(cl)
-
-
-
-####################################################################
-
-
-#### Data generation and estimation ################################
-
-generate_points = function(N, d, rho_1, rho_2, alpha_1, 
-                            alpha_2, nu, prob, seed){
-  set.seed(seed)
-  id = sample(1:2, size = N, prob = c(prob, 1-prob), 
-              replace = T)
-  Sig_1 = Sig_2 = diag(d)
-  Sig_1[which(Sig_1 == 0)] = rho_1
-  Sig_2[which(Sig_2 == 0)] = rho_2
-  set.seed(seed)
-  X = rmst(N, Omega = Sig_1, alpha = alpha_1, nu = nu)
-  ind = which(id == 2)
-  X[ind,] = rmst(length(ind), Omega = Sig_2, 
-                 alpha = alpha_2, nu = nu)
-  return(X)
-}
-
-##############################################################
-d = 2
-nu = 4
-B = 1000 ## number of replications
-
-
-cl = parallel::makeCluster(getOption('cl.cores', 3))
-doParallel::registerDoParallel(cl)
-out_d2 = foreach::foreach(i=1:nrow(set), 
-                          .export = ls(envir = globalenv()), 
-                          .packages = c("mvtnorm", "sn","purrr"), 
-                          .errorhandling = "pass") %dopar% {
-                            EVT = matrix(NA, nrow = 100000, 
-                                         ncol = 2*d)
-                            GKK = matrix(NA, nrow = 100000, 
-                                         ncol = d+1)
-                            for(j in 1:100000){
-                              
-                              sample = generate_points(N = 3000, d = d, 
-                                                       rho_1 = set[i,1], 
-                                                       rho_2 = (1-set[i,1]),
-                                                       alpha_1 = c(3,1), 
-                                                       alpha_2 = c(3,-1), 
-                                                       nu = nu, prob = 0.3, 
-                                                       seed = j)
-                              weight = c(set[i,2], 1-set[i,2])
-                              L = sample%*%matrix(weight, ncol = 1)
-                              sample = cbind(sample, L)
-                              GKK[j,] = GKK_est(data = sample, 
-                                                boundary = true_d2[i,3])
-                              
-                              EVT[j,] = EVT_est(dat = sample, 
-                                                k = 250, 
-                                                p = set[i,3])
-                              
+                                                p = set[i,2])[4:5]
                               if(nrow(na.omit(GKK)) == B) {
                                 
                                 GKK = GKK[1:j, ]
