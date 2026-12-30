@@ -101,15 +101,21 @@ emp_argmax = function(Y){
   
   else {
     n = length(Y)
-    sd = min(sd(Y), IQR(Y))
+    if (n < 2) return(Y[1])
+    s_sd = sd(Y)
+    if (is.na(s_sd) || s_sd <= 0) return(Y[1])
+    s_iqr = IQR(Y)
+    sd = if (s_iqr > 0) min(s_sd, s_iqr) else s_sd
     h = 1.06*sd*n^(-1/5)
     
+    d_est = density(Y, bw = h, n = 256)
+    x0 = d_est$x[which.max(d_est$y)]
+    
     den = function(x) {
-      f = dnorm(x-Y, sd = h)
-      return(-log(mean(f)))
+      -mean(dnorm(x - Y, sd = h))
     }
-    re = optim(par = median(Y), fn = den, lower = min(Y),
-               upper = max(Y), method = "Brent")$par
+    re = optim(par = x0, fn = den, lower = x0 - h,
+               upper = x0 + h, method = "Brent")$par
   }
   
   return(re)
@@ -168,7 +174,9 @@ EVT_est =function(dat, k, p){
      thred = quantile(Y, 1-k/n)
   
   ## EVT estimate
-  sub_dat = dat[which(Y > thred),-d] ## this step sometimes gives warning message: Y > thred : longer object length is not a multiple of shorter object length
+  exc_ind = which(Y > thred)
+  if (length(exc_ind) == 0) exc_ind = which(Y >= thred)
+  sub_dat = dat[exc_ind,-d]
   
   emp = emp_argmax(sub_dat)
   est = emp*(k/(n*p))^gam
